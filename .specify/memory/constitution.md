@@ -1,50 +1,112 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+# wos_dreamscape_event (Dreamscape Bot) Constitution
+
+Конституция проекта: правила, обязательные для всех сессий агента и всех
+изменений в репозитории.
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Data-Only Scope (NON-NEGOTIABLE)
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+Репозиторий содержит только пакированную сборку бота и его данные. Исходники
+неизвестны, код приложения встроен в `Dreamscape.exe`.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+- Любая работа MUST ограничиваться: файлами данных в корне,
+  `dreamscape_scenes/`, `logs/`, документацией и файлами спецификаций.
+- `_internal/`, `Dreamscape.exe`, `adb.exe`, `AdbWin*.dll` — артефакты
+  сборки: редактировать, «чистить» и «рефакторить» их MUST NOT.
+- Запрос на изменение логики бота MUST передаваться пользователю, а не
+  исполняться в этом репозитории.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+Последствия нарушения: поломка сборки или потеря данных, которую нельзя
+восстановить пересборкой (исходников нет).
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### II. Runtime Compatibility (NON-NEGOTIABLE)
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+Все файлы данных читает скомпилированный exe; их формат — контракт с
+невидимым потребителем.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+- `dreamscape-learned.json`: `{ "version": 1, "maps": { "<mapId>":
+  { "<key>": [xPct, yPct] } } }`; координаты — проценты экрана 540×960.
+- `dreamscape_ru_names.txt`: строки `english name = ru; alias; ...`,
+  комментарии — `#`; файл MUST оставаться валидным по этому формату.
+- Сцены: имя файла = id карты, варианты — суффикс `__N`.
+- Изменение схемы, кодировки или имен файлов без проверки поведения exe
+  MUST NOT коммититься.
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+### III. Data Fidelity
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+Содержимое данных — результат работы бота и OCR; «очевидная опечатка» в
+данных может быть осмысленным ключом.
+
+- Ключи предметов в `dreamscape-learned.json` — сырые OCR-строки; бот
+  ищет их точным совпадением. Дедупликация/нормализация MUST выполняться
+  только по смыслу (сопоставление с текстом из логов и
+  `dreamscape_ru_names.txt`), никогда «на глаз».
+- Одному предмету могут соответствовать ru- и en-ключи; удаление любого
+  из них MUST сопровождаться подтверждением, что бот всё ещё находит
+  предмет (строка лога `'<OCR-текст>' -> '<имя>': (x, y), confidence NN%`).
+
+### IV. Verify Before Commit
+
+Тест-сьютов и CI нет; верификация — ручная и обязательная.
+
+- Любое изменение JSON MUST проходить проверку синтаксиса до коммита.
+- Поведенческие изменения (новые карты, переименования, правки
+  `dreamscape_settings.json`) MUST сопровождаться smoke-прогоном
+  `Dreamscape.exe` и проверкой сигналов из логов (см.
+  `docs/agents/testing.md`).
+- Коммит данных без проведённой верификации MUST NOT выполняться;
+  пропущенная проверка MUST явно декларироваться в сообщении коммита.
+
+### V. Documentation Discipline
+
+Документация для агентов — часть продукта и поддерживается тем же
+стандартом, что и данные.
+
+- `AGENTS.md` MUST оставаться в пределах 100 строк.
+- Каждый класс тем (архитектура, возможности, модули, тестирование и т.п.)
+  MUST иметь отдельный файл в `docs/agents/`; `AGENTS.md` — только хаб со
+  ссылками.
+- Факты в доках MUST проверяться по артефактам репозитория (исполняемые
+  источники первичны перед прозой); непроверяемые утверждения MUST
+  помечаться или удаляться.
+- Пользовательская документация и доки для агентов — на русском;
+  идентификаторы, команды и форматы — в исходном (английском) виде.
+
+## Ограничения среды
+
+- Стек сборки: Python 3.14, PyInstaller onedir, tkinter-GUI; зависимости в
+  `_internal/` (cv2, numpy, onnxruntime, rapidocr, shapely, pyclipper, PIL).
+- Кодировка всех текстовых файлов MUST быть UTF-8, окончания строк — LF
+  (по `.editorconfig`). Кириллица, криво отображаемая в консоли Windows
+  (CP866), — не признак битого файла; «чинить» валидный UTF-8 по внешнему
+  виду консоли MUST NOT.
+- Машинно-локальное состояние spec-kit (`feature.json`, local-config)
+  игнорируется через `.specify/.gitignore` и MUST NOT коммититься.
+
+## Воркфлоу и контроль качества
+
+- Новые фичи и изменения формата данных проходят SDD-поток Spec Kit:
+  `/speckit.specify` → `/speckit.plan` → `/speckit.tasks` →
+  `/speckit.implement` → `/speckit.converge`.
+- Перед правкой файлов данных агент MUST перечитать
+  `docs/agents/modules.md` (форматы) и `docs/agents/testing.md`
+  (сигналы верификации).
+- Коммиты — короткие сообщения; инфраструктурные изменения (spec-kit,
+  доки) коммитятся отдельно от данных.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+- Настоящая конституция имеет приоритет над другими практиками и
+  документами репозитория при конфликте.
+- Поправки: предложение изменения → обоснование → явное подтверждение
+  пользователем → обновление `LAST_AMENDED_DATE` и версии.
+- Версионирование semver: MAJOR — удаление или переопределение принципа;
+  MINOR — новый принцип или раздел; PATCH — формулировки, опечатки,
+  уточнения без изменения смысла.
+- Compliance: каждая сессия начинается с `AGENTS.md`; при данных —
+  дополнительно `docs/agents/modules.md` и `docs/agents/testing.md`.
+  Сомнительное действие по границам принципа I–IV MUST обсуждаться с
+  пользователем до выполнения.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2026-12-19 | **Last Amended**: 2026-12-19
