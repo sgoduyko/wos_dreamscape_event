@@ -1,0 +1,3 @@
+*.svelte gitlab-language=typescript
+* text=auto eol=lf
+*.svelte text=auto eol=lf
