@@ -1,0 +1,248 @@
+{
+  "id": "hangar-season-5",
+  "name": "Hangar (Season 5)",
+  "season": 5,
+  "coop": false,
+  "items": [
+    "air pump",
+    "arrow sign",
+    "backpack",
+    "barrel",
+    "blackboard",
+    "blueprint",
+    "brush",
+    "cart",
+    "chain",
+    "clock",
+    "cogwheel",
+    "exhaust fan",
+    "fire alarm",
+    "fuel canister",
+    "glass bottle",
+    "goggles",
+    "hammer",
+    "hook",
+    "kettle",
+    "key",
+    "ladder",
+    "lighthouse",
+    "lock",
+    "magnet",
+    "medal",
+    "medkit",
+    "moon",
+    "mop",
+    "mouse",
+    "oil puddle",
+    "oxygen tank",
+    "paint blob",
+    "paint bucket",
+    "paper bag",
+    "paw mark",
+    "pipe",
+    "plant",
+    "projector",
+    "road cone",
+    "scarf",
+    "scissors",
+    "screwdriver",
+    "seagull",
+    "searchlight",
+    "spring",
+    "tape",
+    "tea set",
+    "tree",
+    "triangle",
+    "wrench"
+  ],
+  "coords": {
+    "air pump": [
+      96,
+      66.8
+    ],
+    "arrow sign": [
+      76.1,
+      30.7
+    ],
+    "backpack": [
+      10.48,
+      34.28
+    ],
+    "barrel": [
+      19.22,
+      57.25
+    ],
+    "blackboard": [
+      41.33,
+      42.82
+    ],
+    "blueprint": [
+      43.58,
+      67.28
+    ],
+    "brush": [
+      69.06,
+      50.6
+    ],
+    "cart": [
+      7.36,
+      56.63
+    ],
+    "chain": [
+      27.57,
+      9.13
+    ],
+    "clock": [
+      17,
+      7.9
+    ],
+    "cogwheel": [
+      48.92,
+      47.87
+    ],
+    "exhaust fan": [
+      21.19,
+      34.11
+    ],
+    "fire alarm": [
+      37.06,
+      34.68
+    ],
+    "fuel canister": [
+      32.7,
+      62.13
+    ],
+    "glass bottle": [
+      66.31,
+      7.39
+    ],
+    "goggles": [
+      82.25,
+      65.54
+    ],
+    "hammer": [
+      72.24,
+      93.92
+    ],
+    "hook": [
+      90.43,
+      60.49
+    ],
+    "kettle": [
+      16.15,
+      48.48
+    ],
+    "key": [
+      15.75,
+      89.53
+    ],
+    "ladder": [
+      36.93,
+      13.45
+    ],
+    "lighthouse": [
+      81.19,
+      44.05
+    ],
+    "lock": [
+      31.77,
+      78.96
+    ],
+    "magnet": [
+      65.83,
+      81.66
+    ],
+    "medal": [
+      47.77,
+      35.53
+    ],
+    "medkit": [
+      21.47,
+      43.1
+    ],
+    "moon": [
+      53.05,
+      7.34
+    ],
+    "mop": [
+      49.87,
+      75.19
+    ],
+    "mouse": [
+      54.53,
+      23.41
+    ],
+    "oil puddle": [
+      60.2,
+      72.2
+    ],
+    "oxygen tank": [
+      70.8,
+      19.6
+    ],
+    "paint blob": [
+      22.53,
+      48.17
+    ],
+    "paint bucket": [
+      80.66,
+      59.68
+    ],
+    "paper bag": [
+      67.76,
+      66.03
+    ],
+    "paw mark": [
+      38.66,
+      89.52
+    ],
+    "projector": [
+      15.95,
+      17.64
+    ],
+    "scarf": [
+      89.58,
+      19.57
+    ],
+    "scissors": [
+      87.46,
+      93.21
+    ],
+    "screwdriver": [
+      26.33,
+      66.3
+    ],
+    "seagull": [
+      93.82,
+      50.25
+    ],
+    "searchlight": [
+      60.77,
+      40.24
+    ],
+    "spring": [
+      86.27,
+      81.51
+    ],
+    "tape": [
+      55.32,
+      78.32
+    ],
+    "tea set": [
+      76.57,
+      77.13
+    ],
+    "tree": [
+      56.37,
+      87.03
+    ],
+    "triangle": [
+      22.66,
+      95.14
+    ],
+    "wrench": [
+      51.3,
+      96.75
+    ]
+  }
+}

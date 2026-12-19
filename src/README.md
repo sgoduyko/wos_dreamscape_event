@@ -9,8 +9,20 @@
 
 | Файл | Назначение |
 |---|---|
-| `dreamscape_bot.py` | ядро: карты, OCR (RapidOCR), цели, координаты, ADB, `--auto`/`--image`/`--list-maps` |
-| `dreamscape_app.py` | tkinter-GUI: эмуляторы, потоки, лог, настройки |
+| `dreamscape_bot/` | ядро, пакет: `maps.py` (карты из `dreamscape_maps/`), `ocr.py` (RapidOCR), `targets.py` (цели), `learn.py` (координаты), `adb.py`, `auto.py` (`--auto`), `scenes.py`, `cli.py` (`--image`/`--list-maps`), `__init__.py` (публичный интерфейс — то, что видит `dreamscape_app.py`), `__main__.py` (CLI-вход) |
+| `dreamscape_app.py` | tkinter-GUI: эмуляторы, потоки, лог, настройки; `import dreamscape_bot as bot` + monkey-patch — без изменений |
+
+Запуск исходника: `python src/dreamscape_bot/__main__.py --image dreamscape_scenes/market.png`
+(CWD = корень репо; данные — рядом: `dreamscape_maps/`, `dreamscape_scenes/`, `dreamscape-learned.json`).
+
+**Карты вынесены из кода**: встроенного `MAP_DATA_B85` в исходнике больше нет.
+База (52 карты, 40 solo + 12 co-op) лежит в `dreamscape_maps/` в корне репо:
+`index.json` (порядок = номера карт), на сцену папка `<scene_id>/` с
+`scene.json` (`id`, `name`, `season`, `coop`, `coords`, `items` — явное,
+не объединение стадий) и `stage-NN.json` (`{"items": [...]}` по стадиям).
+Загружается в `maps.py` при старте; `COORD_OVERRIDES` (из оригинала)
+сливается поверх файлов так же, как раньше. Порядок в `index.json` не менять
+(от него зависят номера `--map N` и нумерация `--list-maps`).
 
 Эталонная сборка exe из репо **не перезаписывается**: артефакты
 (`Dreamscape.exe`, `_internal/`, `adb.exe`) не трогаются. Но исходник
@@ -36,6 +48,11 @@
    уровня сравнены: `MAPS` — **52 карты (40 solo + 12 co-op) в точности**,
    `MAP_DATA_B85` (46245 символов) — в точности, `SOLO_MAP_COUNT` = 40,
    остальные константы — без различий.
+
+   После разбивки на пакет: `dreamscape_maps/` сгенерирована из того же
+   декодированного `MAP_DATA_B85`; round-trip сверен по всем 52 записям
+   (порядок, coords + `COORD_OVERRIDES`, stages, items), `--list-maps` и
+   `--image`-прогон дают тот же результат, что оригинальный файл.
 3. **Поведенческая.** Оригинальный байт-код и восстановленный исходник
    запущены с одним `--image <сцена>`: stdout побайтово одинаков,
    `dreamscape-preview.png` одинаков по SHA-256, код выхода одинаков (2 —

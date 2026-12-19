@@ -1,0 +1,95 @@
+{
+  "id": "docks",
+  "name": "Docks",
+  "season": 4,
+  "coop": false,
+  "items": [
+    "apple",
+    "basket",
+    "carrot",
+    "cheese",
+    "clock",
+    "footprints",
+    "fresh fish",
+    "lifebuoy",
+    "machete",
+    "mouse",
+    "mushroom",
+    "oar",
+    "rubber duck",
+    "sausage",
+    "stain",
+    "starfish",
+    "wheat"
+  ],
+  "coords": {
+    "apple": [
+      65.11,
+      57.1
+    ],
+    "basket": [
+      20.08,
+      79.32
+    ],
+    "carrot": [
+      51.24,
+      83.05
+    ],
+    "cheese": [
+      56.37,
+      93.87
+    ],
+    "clock": [
+      17.93,
+      40.62
+    ],
+    "footprints": [
+      11.33,
+      62.57
+    ],
+    "fresh fish": [
+      44.69,
+      45.64
+    ],
+    "lifebuoy": [
+      68.5,
+      67.5
+    ],
+    "machete": [
+      45.6,
+      50.68
+    ],
+    "mouse": [
+      29.54,
+      86.51
+    ],
+    "mushroom": [
+      13.29,
+      85.95
+    ],
+    "oar": [
+      75.95,
+      83.37
+    ],
+    "rubber duck": [
+      35.42,
+      75.12
+    ],
+    "sausage": [
+      34.18,
+      44.2
+    ],
+    "stain": [
+      66.73,
+      41.56
+    ],
+    "starfish": [
+      44.41,
+      71.28
+    ],
+    "wheat": [
+      7.03,
+      49.71
+    ]
+  }
+}

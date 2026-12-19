@@ -1,0 +1,165 @@
+{
+  "id": "dining-car",
+  "name": "Dining Car",
+  "season": 4,
+  "coop": false,
+  "items": [
+    "banana peel",
+    "basket",
+    "boots",
+    "bread",
+    "candle",
+    "chandelier",
+    "cheese",
+    "chest",
+    "fork",
+    "goggles",
+    "gold coins",
+    "gramophone",
+    "guitar",
+    "headwear",
+    "hot air balloon",
+    "photo frame",
+    "plant",
+    "porcelain plate",
+    "roast turkey",
+    "rug",
+    "s",
+    "sailboat",
+    "satchel",
+    "scarf",
+    "scroll",
+    "silver water jug",
+    "smile",
+    "stain",
+    "suitcase",
+    "teddy bear",
+    "umbrella"
+  ],
+  "coords": {
+    "banana peel": [
+      41.44,
+      86.95
+    ],
+    "basket": [
+      10.52,
+      90.32
+    ],
+    "boots": [
+      53.92,
+      94.77
+    ],
+    "bread": [
+      11.76,
+      58.4
+    ],
+    "candle": [
+      83.8,
+      21.6
+    ],
+    "chandelier": [
+      9.75,
+      10.92
+    ],
+    "cheese": [
+      42.3,
+      61.86
+    ],
+    "chest": [
+      70.32,
+      65.12
+    ],
+    "fork": [
+      45.89,
+      8.72
+    ],
+    "goggles": [
+      75.86,
+      95.9
+    ],
+    "gold coins": [
+      31.17,
+      63.71
+    ],
+    "gramophone": [
+      90.58,
+      47.51
+    ],
+    "guitar": [
+      62.54,
+      68.07
+    ],
+    "headwear": [
+      94.5,
+      71.66
+    ],
+    "hot air balloon": [
+      6.79,
+      25.39
+    ],
+    "photo frame": [
+      26.91,
+      32.43
+    ],
+    "plant": [
+      55.11,
+      44.46
+    ],
+    "porcelain plate": [
+      28.39,
+      41.06
+    ],
+    "roast turkey": [
+      29.59,
+      58.78
+    ],
+    "rug": [
+      96.13,
+      15.24
+    ],
+    "s": [
+      20.79,
+      43.61
+    ],
+    "sailboat": [
+      9.46,
+      36.16
+    ],
+    "satchel": [
+      69.22,
+      55.82
+    ],
+    "scarf": [
+      12.72,
+      74.22
+    ],
+    "scroll": [
+      28.01,
+      79.56
+    ],
+    "silver water jug": [
+      4.54,
+      52.91
+    ],
+    "smile": [
+      56.36,
+      22.63
+    ],
+    "stain": [
+      36.47,
+      70.66
+    ],
+    "suitcase": [
+      49,
+      78.32
+    ],
+    "teddy bear": [
+      82.74,
+      86.92
+    ],
+    "umbrella": [
+      84.23,
+      57.25
+    ]
+  }
+}

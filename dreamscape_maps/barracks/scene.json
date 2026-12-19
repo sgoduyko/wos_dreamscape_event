@@ -1,0 +1,95 @@
+{
+  "id": "barracks",
+  "name": "Barracks",
+  "season": 2,
+  "coop": false,
+  "items": [
+    "canteen",
+    "exhaust fan",
+    "hot air balloon",
+    "kettlebell",
+    "ladder",
+    "medkit",
+    "paint blob",
+    "pulley",
+    "saddle",
+    "sandbag",
+    "seagull",
+    "skis",
+    "stool",
+    "streetlight",
+    "training dummy",
+    "watchtower",
+    "window"
+  ],
+  "coords": {
+    "canteen": [
+      73.02,
+      53.84
+    ],
+    "exhaust fan": [
+      47.77,
+      32.19
+    ],
+    "hot air balloon": [
+      35.42,
+      11.16
+    ],
+    "kettlebell": [
+      32.42,
+      56.41
+    ],
+    "ladder": [
+      88.71,
+      23.33
+    ],
+    "medkit": [
+      76.88,
+      45.6
+    ],
+    "paint blob": [
+      67.96,
+      47.13
+    ],
+    "pulley": [
+      59.57,
+      19.48
+    ],
+    "saddle": [
+      58.98,
+      35.57
+    ],
+    "sandbag": [
+      59.14,
+      47.89
+    ],
+    "seagull": [
+      67.26,
+      21.64
+    ],
+    "skis": [
+      78.6,
+      24.33
+    ],
+    "stool": [
+      40.59,
+      56.04
+    ],
+    "streetlight": [
+      47.8,
+      41.4
+    ],
+    "training dummy": [
+      49.52,
+      50.79
+    ],
+    "watchtower": [
+      15.75,
+      21.1
+    ],
+    "window": [
+      70.38,
+      40.02
+    ]
+  }
+}

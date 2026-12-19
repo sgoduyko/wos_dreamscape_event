@@ -1,0 +1,238 @@
+{
+  "id": "court-season-5",
+  "name": "Court (Season 5)",
+  "season": 5,
+  "coop": false,
+  "items": [
+    "backpack",
+    "bandage roll",
+    "binoculars",
+    "branch",
+    "cane",
+    "clock",
+    "coat",
+    "compass",
+    "curtain",
+    "dagger",
+    "diamond",
+    "footprints",
+    "globe",
+    "gold coins",
+    "handcuff",
+    "hanging banner",
+    "hourglass",
+    "ink bottle",
+    "judge's gavel",
+    "key",
+    "ladder",
+    "magnifier",
+    "mask",
+    "paper plane",
+    "photo frame",
+    "pigeon",
+    "plant",
+    "pouch",
+    "scroll",
+    "shield",
+    "ship",
+    "shoe",
+    "snowflake",
+    "stamp",
+    "statue",
+    "sun",
+    "sword",
+    "thermometer",
+    "tie",
+    "top hat",
+    "trophy",
+    "typewriter",
+    "umbrella",
+    "wall light",
+    "water bag",
+    "weighing scale",
+    "wheat",
+    "wrench"
+  ],
+  "coords": {
+    "backpack": [
+      26.73,
+      72.2
+    ],
+    "bandage roll": [
+      60.28,
+      84.91
+    ],
+    "branch": [
+      93.68,
+      44.46
+    ],
+    "cane": [
+      60.87,
+      52.98
+    ],
+    "clock": [
+      17.62,
+      28.48
+    ],
+    "compass": [
+      65.62,
+      74.15
+    ],
+    "curtain": [
+      70.69,
+      37.71
+    ],
+    "dagger": [
+      12.54,
+      82.16
+    ],
+    "diamond": [
+      91.35,
+      85.25
+    ],
+    "footprints": [
+      37.74,
+      53.97
+    ],
+    "globe": [
+      44.3,
+      54.57
+    ],
+    "gold coins": [
+      22.21,
+      92.73
+    ],
+    "handcuff": [
+      48.28,
+      74.53
+    ],
+    "hanging banner": [
+      9.86,
+      12.84
+    ],
+    "hourglass": [
+      3.35,
+      41.68
+    ],
+    "ink bottle": [
+      69.37,
+      53.77
+    ],
+    "judge's gavel": [
+      51.98,
+      53.27
+    ],
+    "key": [
+      82.16,
+      85.48
+    ],
+    "ladder": [
+      15.58,
+      52.44
+    ],
+    "magnifier": [
+      89.23,
+      78.46
+    ],
+    "mask": [
+      21.29,
+      36.91
+    ],
+    "paper plane": [
+      46.02,
+      61.94
+    ],
+    "photo frame": [
+      34.95,
+      44.58
+    ],
+    "pigeon": [
+      76.59,
+      52.67
+    ],
+    "plant": [
+      78.71,
+      59.99
+    ],
+    "pouch": [
+      26.93,
+      85.02
+    ],
+    "scroll": [
+      69.96,
+      69.69
+    ],
+    "shield": [
+      54.9,
+      15.58
+    ],
+    "ship": [
+      22.21,
+      43.58
+    ],
+    "shoe": [
+      55.51,
+      72.05
+    ],
+    "snowflake": [
+      59.42,
+      63.96
+    ],
+    "stamp": [
+      34.87,
+      94.08
+    ],
+    "statue": [
+      41.51,
+      22.87
+    ],
+    "sun": [
+      68.04,
+      29.22
+    ],
+    "sword": [
+      94.93,
+      10.01
+    ],
+    "thermometer": [
+      83.35,
+      41.6
+    ],
+    "tie": [
+      13.56,
+      62.49
+    ],
+    "top hat": [
+      4.24,
+      31.86
+    ],
+    "trophy": [
+      23.36,
+      47.51
+    ],
+    "typewriter": [
+      28.61,
+      55.41
+    ],
+    "umbrella": [
+      86.9,
+      64.6
+    ],
+    "wall light": [
+      34.55,
+      35.57
+    ],
+    "water bag": [
+      44.23,
+      85.67
+    ],
+    "weighing scale": [
+      73.54,
+      14.51
+    ],
+    "wrench": [
+      58.09,
+      78.96
+    ]
+  }
+}

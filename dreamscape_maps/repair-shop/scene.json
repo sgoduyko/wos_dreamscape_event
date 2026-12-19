@@ -1,0 +1,251 @@
+{
+  "id": "repair-shop",
+  "name": "Repair Shop",
+  "season": 4,
+  "coop": false,
+  "items": [
+    "axe",
+    "banner",
+    "bird",
+    "boomerang",
+    "boots",
+    "brush",
+    "bucket",
+    "candle",
+    "chain",
+    "clock",
+    "cloud",
+    "crate",
+    "diamond",
+    "feather",
+    "fire extinguisher",
+    "glass bottle",
+    "gloves",
+    "goggles",
+    "handkerchief",
+    "helmet",
+    "lightning",
+    "lion wall art",
+    "magnet",
+    "magnifier",
+    "meteor",
+    "moon",
+    "mouse",
+    "pipe",
+    "pliers",
+    "rope",
+    "saw",
+    "screwdriver",
+    "scroll",
+    "sledgehammer",
+    "spider web",
+    "spring",
+    "stamp",
+    "stool",
+    "sun",
+    "sword",
+    "tea set",
+    "tire tracks",
+    "toolbox",
+    "triangle",
+    "trophy",
+    "vase",
+    "wall light",
+    "water drop",
+    "wrench"
+  ],
+  "coords": {
+    "axe": [
+      70.71,
+      61.36
+    ],
+    "banner": [
+      22.85,
+      36.36
+    ],
+    "bird": [
+      29.83,
+      14.56
+    ],
+    "boomerang": [
+      42.02,
+      32.49
+    ],
+    "boots": [
+      91.87,
+      76.35
+    ],
+    "brush": [
+      87.35,
+      83.47
+    ],
+    "bucket": [
+      64.01,
+      56.52
+    ],
+    "candle": [
+      80.45,
+      42.08
+    ],
+    "chain": [
+      29.54,
+      66.64
+    ],
+    "clock": [
+      56.21,
+      32.08
+    ],
+    "cloud": [
+      62.62,
+      17.91
+    ],
+    "crate": [
+      10.87,
+      59.52
+    ],
+    "diamond": [
+      12.86,
+      74.74
+    ],
+    "feather": [
+      53.31,
+      96.74
+    ],
+    "fire extinguisher": [
+      38.08,
+      59.13
+    ],
+    "glass bottle": [
+      5.39,
+      13.05
+    ],
+    "gloves": [
+      14.1,
+      43.41
+    ],
+    "goggles": [
+      10.56,
+      70.31
+    ],
+    "handkerchief": [
+      24.62,
+      45.11
+    ],
+    "helmet": [
+      48.76,
+      38.71
+    ],
+    "lightning": [
+      75.3,
+      20.79
+    ],
+    "lion wall art": [
+      84.03,
+      32.14
+    ],
+    "magnet": [
+      76.77,
+      93.09
+    ],
+    "magnifier": [
+      12.48,
+      86.54
+    ],
+    "meteor": [
+      20.46,
+      10.95
+    ],
+    "moon": [
+      13.22,
+      6.47
+    ],
+    "mouse": [
+      51.43,
+      11.63
+    ],
+    "pliers": [
+      61.85,
+      67.43
+    ],
+    "rope": [
+      74.52,
+      7.43
+    ],
+    "saw": [
+      29.3,
+      71.99
+    ],
+    "screwdriver": [
+      55.5,
+      80
+    ],
+    "scroll": [
+      29.13,
+      90.75
+    ],
+    "sledgehammer": [
+      48.04,
+      63.8
+    ],
+    "spider web": [
+      93.69,
+      18.38
+    ],
+    "spring": [
+      51.34,
+      53.07
+    ],
+    "stamp": [
+      21.61,
+      77.77
+    ],
+    "stool": [
+      52.96,
+      60.04
+    ],
+    "sun": [
+      35.6,
+      41.25
+    ],
+    "sword": [
+      94.26,
+      30.44
+    ],
+    "tea set": [
+      83.14,
+      63.12
+    ],
+    "tire tracks": [
+      76.39,
+      74.01
+    ],
+    "toolbox": [
+      24.28,
+      62.74
+    ],
+    "triangle": [
+      58.54,
+      84.41
+    ],
+    "trophy": [
+      69.22,
+      36.77
+    ],
+    "vase": [
+      89.63,
+      42.17
+    ],
+    "wall light": [
+      30.98,
+      31.29
+    ],
+    "water drop": [
+      29.09,
+      81.9
+    ],
+    "wrench": [
+      75.88,
+      72.25
+    ]
+  }
+}

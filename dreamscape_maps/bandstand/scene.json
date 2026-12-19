@@ -1,0 +1,90 @@
+{
+  "id": "bandstand",
+  "name": "Bandstand",
+  "season": 3,
+  "coop": false,
+  "items": [
+    "basket",
+    "bird's nest",
+    "drain",
+    "footprints",
+    "gift box",
+    "harp",
+    "headwear",
+    "ladder",
+    "lighthouse",
+    "mushroom",
+    "pine tree",
+    "sailboat",
+    "shovel",
+    "statue",
+    "telescope",
+    "umbrella"
+  ],
+  "coords": {
+    "basket": [
+      28.35,
+      83.86
+    ],
+    "bird's nest": [
+      12.95,
+      21.54
+    ],
+    "drain": [
+      61.52,
+      83.6
+    ],
+    "footprints": [
+      28.03,
+      95.59
+    ],
+    "gift box": [
+      40.3,
+      71.72
+    ],
+    "harp": [
+      34.75,
+      56.29
+    ],
+    "headwear": [
+      5.21,
+      67.91
+    ],
+    "ladder": [
+      54.88,
+      57.72
+    ],
+    "lighthouse": [
+      86.9,
+      42.44
+    ],
+    "mushroom": [
+      50.57,
+      77.74
+    ],
+    "pine tree": [
+      91.54,
+      47.92
+    ],
+    "sailboat": [
+      70.32,
+      53.76
+    ],
+    "shovel": [
+      73.52,
+      71.25
+    ],
+    "statue": [
+      10.23,
+      57.52
+    ],
+    "telescope": [
+      63.05,
+      64.39
+    ],
+    "umbrella": [
+      5.87,
+      77.82
+    ]
+  }
+}

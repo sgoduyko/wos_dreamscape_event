@@ -1,0 +1,169 @@
+{
+  "id": "cafes",
+  "name": "Cafes",
+  "season": 5,
+  "coop": true,
+  "items": [
+    "apple",
+    "arrow sign",
+    "barrel",
+    "bell",
+    "branch",
+    "broom",
+    "butterfly",
+    "chandelier",
+    "clock",
+    "corn",
+    "crow",
+    "curtain",
+    "door sign",
+    "envelope",
+    "flag garland",
+    "flour",
+    "glass jar",
+    "headwear",
+    "hole",
+    "hot air balloon",
+    "ladder",
+    "lollipop",
+    "moon",
+    "n",
+    "piano",
+    "pipe",
+    "plushy",
+    "poster",
+    "rose",
+    "satchel",
+    "scarf",
+    "star",
+    "target",
+    "trumpet",
+    "violin"
+  ],
+  "coords": {
+    "apple": [
+      51.72,
+      68.11
+    ],
+    "arrow sign": [
+      12.72,
+      24.42
+    ],
+    "barrel": [
+      66.63,
+      41.9
+    ],
+    "bell": [
+      42.61,
+      7.95
+    ],
+    "branch": [
+      72.12,
+      31.83
+    ],
+    "broom": [
+      24,
+      38.87
+    ],
+    "butterfly": [
+      75.81,
+      14.71
+    ],
+    "chandelier": [
+      41.91,
+      31.62
+    ],
+    "corn": [
+      54.14,
+      49.4
+    ],
+    "crow": [
+      35.53,
+      16.31
+    ],
+    "curtain": [
+      55.99,
+      31.01
+    ],
+    "door sign": [
+      22.66,
+      28.35
+    ],
+    "envelope": [
+      17.18,
+      68.97
+    ],
+    "flour": [
+      42.73,
+      50.54
+    ],
+    "glass jar": [
+      55.67,
+      58.61
+    ],
+    "headwear": [
+      24.76,
+      4.6
+    ],
+    "hole": [
+      55.74,
+      11.39
+    ],
+    "hot air balloon": [
+      70.78,
+      21.67
+    ],
+    "lollipop": [
+      86.65,
+      52.67
+    ],
+    "moon": [
+      84.29,
+      60.45
+    ],
+    "n": [
+      21.45,
+      17.29
+    ],
+    "piano": [
+      42.16,
+      41.12
+    ],
+    "pipe": [
+      94.15,
+      48
+    ],
+    "plushy": [
+      74.22,
+      5.33
+    ],
+    "poster": [
+      55.8,
+      41.7
+    ],
+    "rose": [
+      85.31,
+      24.54
+    ],
+    "satchel": [
+      81.56,
+      73.16
+    ],
+    "scarf": [
+      94.92,
+      68.36
+    ],
+    "target": [
+      11.5,
+      32.81
+    ],
+    "trumpet": [
+      48.73,
+      18.72
+    ],
+    "violin": [
+      93.83,
+      28.76
+    ]
+  }
+}

@@ -42,7 +42,10 @@ make help           # список целей
 4. **PyInstaller** (`dreamscape.spec`): onedir, GUI-режим (`console=False`),
    `collect_data_files('rapidocr')` (модели .onnx, конфиги) и
    `collect_submodules('rapidocr')` (движок подгружается через
-   `importlib.import_module`), явно `shapely`/`pyclipper`.
+   `importlib.import_module`), явно `shapely`/`pyclipper`. Плюс
+   `dreamscape_maps/` из корня репо в `_internal/dreamscape_maps/`
+   (PyInstaller 6 кладёт datas в `_internal/`; бот находит её через
+   `sys._MEIPASS`).
 5. **adb**: Windows — копируются `adb.exe` + `AdbWin*.dll` из корня репо;
    macOS/Linux — бинарник `adb` из `vendor/adb/<platform>` или из PATH,
    кладётся как `adb.exe` (имя файла — то, что ищет `find_adb()`).

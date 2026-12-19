@@ -1,0 +1,265 @@
+{
+  "id": "workshop",
+  "name": "Workshop",
+  "season": 2,
+  "coop": false,
+  "items": [
+    "6",
+    "air pump",
+    "arrow sign",
+    "axe",
+    "barrel",
+    "bird flock",
+    "boots",
+    "briefcase",
+    "broom",
+    "chainmail",
+    "exhaust fan",
+    "fire alarm",
+    "fire extinguisher",
+    "fish bone",
+    "gear",
+    "glass jar",
+    "goggles",
+    "hammer",
+    "key",
+    "ladder",
+    "lantern",
+    "magnet",
+    "map",
+    "megaphone",
+    "mouse",
+    "oil pot",
+    "oil puddle",
+    "parcel",
+    "pipe",
+    "pliers",
+    "projector",
+    "rag",
+    "road cone",
+    "rope",
+    "safety helmet",
+    "scarf",
+    "scissors",
+    "screwdriver",
+    "shovel",
+    "snowman",
+    "spider",
+    "spider web",
+    "spring",
+    "thermometer",
+    "tower",
+    "triangle",
+    "wheelbarrow",
+    "withered branch",
+    "wood pile",
+    "wooden pallet",
+    "wrench"
+  ],
+  "coords": {
+    "6": [
+      90,
+      50
+    ],
+    "air pump": [
+      36,
+      63
+    ],
+    "arrow sign": [
+      22,
+      40
+    ],
+    "axe": [
+      75,
+      36
+    ],
+    "barrel": [
+      57.99999999999999,
+      39
+    ],
+    "bird flock": [
+      12,
+      32
+    ],
+    "boots": [
+      43,
+      52
+    ],
+    "briefcase": [
+      20,
+      80
+    ],
+    "broom": [
+      28.000000000000004,
+      62
+    ],
+    "chainmail": [
+      72,
+      97
+    ],
+    "exhaust fan": [
+      55.00000000000001,
+      33
+    ],
+    "fire alarm": [
+      42,
+      30
+    ],
+    "fire extinguisher": [
+      68,
+      40
+    ],
+    "fish bone": [
+      25,
+      15
+    ],
+    "gear": [
+      83,
+      46
+    ],
+    "glass jar": [
+      20,
+      62
+    ],
+    "goggles": [
+      45,
+      71
+    ],
+    "hammer": [
+      80,
+      85
+    ],
+    "key": [
+      50,
+      83
+    ],
+    "ladder": [
+      95,
+      35
+    ],
+    "lantern": [
+      56.00000000000001,
+      79
+    ],
+    "magnet": [
+      78,
+      74
+    ],
+    "map": [
+      66,
+      83
+    ],
+    "megaphone": [
+      45,
+      37
+    ],
+    "mouse": [
+      72,
+      25
+    ],
+    "oil pot": [
+      30,
+      75
+    ],
+    "oil puddle": [
+      40,
+      75
+    ],
+    "parcel": [
+      75,
+      55.00000000000001
+    ],
+    "pipe": [
+      85,
+      10
+    ],
+    "pliers": [
+      17,
+      93
+    ],
+    "projector": [
+      36,
+      33
+    ],
+    "rag": [
+      78,
+      32
+    ],
+    "road cone": [
+      75,
+      42
+    ],
+    "rope": [
+      42,
+      42
+    ],
+    "safety helmet": [
+      85,
+      81
+    ],
+    "scarf": [
+      65,
+      50
+    ],
+    "scissors": [
+      50,
+      45
+    ],
+    "screwdriver": [
+      20,
+      85
+    ],
+    "shovel": [
+      50,
+      62
+    ],
+    "snowman": [
+      13,
+      55.00000000000001
+    ],
+    "spider": [
+      85,
+      39
+    ],
+    "spider web": [
+      64,
+      18
+    ],
+    "spring": [
+      71,
+      71
+    ],
+    "thermometer": [
+      36,
+      50
+    ],
+    "tower": [
+      15,
+      38
+    ],
+    "triangle": [
+      50,
+      92
+    ],
+    "wheelbarrow": [
+      78,
+      66
+    ],
+    "withered branch": [
+      50,
+      15
+    ],
+    "wood pile": [
+      34,
+      88
+    ],
+    "wooden pallet": [
+      60,
+      70
+    ],
+    "wrench": [
+      62,
+      74
+    ]
+  }
+}

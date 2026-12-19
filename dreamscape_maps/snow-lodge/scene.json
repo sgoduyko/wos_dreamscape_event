@@ -1,0 +1,165 @@
+{
+  "id": "snow-lodge",
+  "name": "Snow Lodge",
+  "season": 4,
+  "coop": false,
+  "items": [
+    "apple",
+    "arrow sign",
+    "backpack",
+    "bread",
+    "camera",
+    "earmuffs",
+    "five pointed star",
+    "flag garland",
+    "gloves",
+    "goggles",
+    "gold coins",
+    "heart",
+    "helmet",
+    "hot air balloon",
+    "ice pickaxe",
+    "medkit",
+    "megaphone",
+    "penguin",
+    "pine tree",
+    "pinecone",
+    "plane",
+    "rabbit",
+    "radio",
+    "sailboat",
+    "shovel",
+    "snow cannon",
+    "snowman",
+    "squirrel",
+    "tent",
+    "water cup",
+    "wind vane"
+  ],
+  "coords": {
+    "apple": [
+      60.28,
+      84.54
+    ],
+    "arrow sign": [
+      25.76,
+      41.09
+    ],
+    "backpack": [
+      52.49,
+      52.74
+    ],
+    "bread": [
+      36.66,
+      80.99
+    ],
+    "camera": [
+      8.17,
+      57.28
+    ],
+    "earmuffs": [
+      44.5,
+      91.97
+    ],
+    "five pointed star": [
+      27.34,
+      65.03
+    ],
+    "flag garland": [
+      12.91,
+      29.94
+    ],
+    "gloves": [
+      23.52,
+      86.13
+    ],
+    "goggles": [
+      45.23,
+      67.98
+    ],
+    "gold coins": [
+      46.65,
+      84.66
+    ],
+    "heart": [
+      81.79,
+      24.51
+    ],
+    "helmet": [
+      38.15,
+      55.14
+    ],
+    "hot air balloon": [
+      32.55,
+      9.22
+    ],
+    "ice pickaxe": [
+      21.85,
+      46.1
+    ],
+    "medkit": [
+      77.01,
+      64.47
+    ],
+    "megaphone": [
+      43.79,
+      17.5
+    ],
+    "penguin": [
+      34.89,
+      42.38
+    ],
+    "pine tree": [
+      32.22,
+      31.29
+    ],
+    "pinecone": [
+      5.59,
+      73.92
+    ],
+    "plane": [
+      12.81,
+      11.36
+    ],
+    "rabbit": [
+      48.66,
+      60.66
+    ],
+    "radio": [
+      66.3,
+      95.29
+    ],
+    "sailboat": [
+      23.04,
+      56.26
+    ],
+    "shovel": [
+      20.17,
+      70.4
+    ],
+    "snow cannon": [
+      8.89,
+      48.31
+    ],
+    "snowman": [
+      30.98,
+      50.95
+    ],
+    "squirrel": [
+      15.73,
+      38.15
+    ],
+    "tent": [
+      21.46,
+      20.46
+    ],
+    "water cup": [
+      8.6,
+      81.58
+    ],
+    "wind vane": [
+      78.44,
+      13.27
+    ]
+  }
+}

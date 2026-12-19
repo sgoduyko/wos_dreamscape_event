@@ -6,7 +6,7 @@
 |---|---|
 | `Dreamscape.exe` | Само приложение: два встроенных модуля — `dreamscape_bot` (ядро: ADB, OCR, распознавание карт, тапы, заучивание; лежит в PYZ-архиве exe) и `dreamscape_app` (tkinter-GUI; запись CArchive). Детали — в `docs/agents/architecture.md` |
 | `adb.exe`, `AdbWinApi.dll`, `AdbWinUsbApi.dll` | ADB-клиент для эмуляторов (бандл) |
-| `_internal/` | Зависимости PyInstaller (onedir): Python 3.14.9 (`python314.dll`), cv2, numpy, onnxruntime, rapidocr, shapely, pyclipper, PIL, yaml, tqdm, tcl/tk |
+| `_internal/` | Зависимости PyInstaller (onedir): Python 3.14.9 (`python314.dll`), cv2, numpy, onnxruntime, rapidocr, shapely, pyclipper, PIL, yaml, tqdm, tcl/tk. В новых сборках из `src/` — плюс `dreamscape_maps/` (база карт, см. ниже) |
 | `dreamscape_scenes/` | Референсные скриншоты карт (PNG) |
 | `logs/` | Логи работы, по одному на сессию эмулятора |
 
@@ -54,9 +54,13 @@ id: `127.0.0.1:5555` или hex-хэш (`080e956b7b87fbfc`). Имена пока
 ### `logs/<дата>_<время>_<эмулятор>_app.log`
 - UTF-8; формат строк — см. `docs/agents/testing.md`.
 
-## Встроенная база карт (52 карты, проверено по байт-коду)
+## База карт (52 карты, проверено по байт-коду)
 
-В `dreamscape_bot` вшита база: 40 solo + 12 co-op, сезоны 2–5 (в каждом сезоне 10 solo + 3 co-op). Идентификаторы:
+В эталонном `Dreamscape.exe` база вшита в код (`MAP_DATA_B85`); в `src/` и
+новых сборках — во внешних файлах `dreamscape_maps/` в корне репо
+(в onedir-сборке попадает в `_internal/dreamscape_maps/`, поиск через
+`sys._MEIPASS`). 40 solo + 12 co-op, сезоны 2–5 (в каждом сезоне 10 solo +
+3 co-op). Идентификаторы:
 
 | Сезон | Solo | Co-op |
 |---|---|---|
@@ -66,8 +70,12 @@ id: `127.0.0.1:5555` или hex-хэш (`080e956b7b87fbfc`). Имена пока
 | 2 | `barracks`, `workshop`, `arena`, `ballroom`, `square`, `forge`, `stable`, `market`, `outpost`, `office` | `monument`, `enlistment-office`, `command-center` |
 
 - Запись карты: `id`, `name`, `season`, `coop`, предметы с координатами (проценты), группы предметов по стадиям (`stages` есть у 51 из 52 карт).
-- `COORD_OVERRIDES` — константа в exe: точечные правки координат `{map_id: {item: (x%, y%)}}`, 22 карты / 42 координаты; при загрузке сливается поверх встроенной БД.
-- Данные вшиты как `MAP_DATA_B85` (base85 поверх zlib-JSON) — формула декодирования и полный состав — в `docs/agents/architecture.md`.
+- Файловая раскладка `dreamscape_maps/`:
+  - `index.json` — список `scene_id` **в порядке карт** (номера `--map N`, нумерация `--list-maps`);
+  - `<scene_id>/scene.json` — `{"id", "name", "season", "coop", "items": [...], "coords": {item: [x, y]}}`; `items` хранится явно (не как объединение стадий — у `greenhouse` 0 стадий, но 33 предмета);
+  - `<scene_id>/stage-NN.json` — `{"items": [...]}` на стадию.
+- `COORD_OVERRIDES` — константа в `dreamscape_bot/maps.py` (из оригинала): точечные правки координат `{map_id: {item: (x%, y%)}}`, 22 карты / 42 координаты; при загрузке сливается поверх файлов и добавляет предметы в `items`.
+- В эталонном exe данные вшиты как `MAP_DATA_B85` (base85 поверх zlib-JSON) — формула декодирования и полный состав — в `docs/agents/architecture.md`.
 
 ## Конвенции текста
 

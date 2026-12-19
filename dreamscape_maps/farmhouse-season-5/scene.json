@@ -1,0 +1,180 @@
+{
+  "id": "farmhouse-season-5",
+  "name": "Farmhouse (Season 5)",
+  "season": 5,
+  "coop": false,
+  "items": [
+    "airship",
+    "apple",
+    "balloons",
+    "chestplate",
+    "chimney",
+    "corn",
+    "crossbow",
+    "earmuffs",
+    "eggs",
+    "fence",
+    "fish",
+    "flower basket",
+    "fork knife",
+    "fur mantle",
+    "glass bottle",
+    "glove",
+    "hanging rug",
+    "iron axe",
+    "iron pot",
+    "ladle",
+    "megaphone",
+    "mushroom",
+    "patch",
+    "pigeon",
+    "pine tree",
+    "potatoes",
+    "pumpkin",
+    "shield",
+    "shovel",
+    "skylight",
+    "spiked flail",
+    "sword",
+    "turkey",
+    "yak"
+  ],
+  "coords": {
+    "airship": [
+      61.39,
+      7.77
+    ],
+    "apple": [
+      94.13,
+      63.38
+    ],
+    "balloons": [
+      83.6,
+      33.12
+    ],
+    "chestplate": [
+      56.53,
+      43.56
+    ],
+    "chimney": [
+      30.09,
+      12.04
+    ],
+    "corn": [
+      56.44,
+      88.27
+    ],
+    "crossbow": [
+      57.46,
+      52.79
+    ],
+    "earmuffs": [
+      81.5,
+      81.7
+    ],
+    "eggs": [
+      75.62,
+      67.9
+    ],
+    "fence": [
+      80.5,
+      51
+    ],
+    "fish": [
+      76.23,
+      92.57
+    ],
+    "flower basket": [
+      28.4,
+      35
+    ],
+    "fork knife": [
+      84.42,
+      6.57
+    ],
+    "fur mantle": [
+      7.28,
+      48.8
+    ],
+    "glass bottle": [
+      45.78,
+      83.54
+    ],
+    "glove": [
+      27.64,
+      56.18
+    ],
+    "hanging rug": [
+      76.12,
+      18.37
+    ],
+    "iron axe": [
+      10.7,
+      70
+    ],
+    "iron pot": [
+      53.9,
+      72.48
+    ],
+    "ladle": [
+      90.98,
+      83.74
+    ],
+    "megaphone": [
+      8.32,
+      32.29
+    ],
+    "mushroom": [
+      20.32,
+      90.23
+    ],
+    "patch": [
+      12.91,
+      54.2
+    ],
+    "pigeon": [
+      20.46,
+      20.13
+    ],
+    "pine tree": [
+      45.3,
+      19.58
+    ],
+    "potatoes": [
+      71.5,
+      74
+    ],
+    "pumpkin": [
+      73.28,
+      56.53
+    ],
+    "shield": [
+      43.56,
+      54.63
+    ],
+    "shovel": [
+      35.39,
+      61.29
+    ],
+    "skylight": [
+      8.93,
+      14.96
+    ],
+    "spiked flail": [
+      62,
+      59.27
+    ],
+    "sword": [
+      46.2,
+      41.18
+    ],
+    "turkey": [
+      47.64,
+      47.86
+    ],
+    "yak": [
+      94.5,
+      49.39
+    ]
+  }
+}

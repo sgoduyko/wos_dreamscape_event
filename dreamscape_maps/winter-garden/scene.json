@@ -1,0 +1,255 @@
+{
+  "id": "winter-garden",
+  "name": "Winter Garden",
+  "season": 4,
+  "coop": false,
+  "items": [
+    "8",
+    "airship",
+    "banner",
+    "barrel",
+    "bear",
+    "beetle",
+    "bird's nest",
+    "boots",
+    "bug net",
+    "cactus",
+    "cat",
+    "chili peppers",
+    "clock",
+    "footprints",
+    "glass bottle",
+    "globe",
+    "gloves",
+    "hand shovel",
+    "hoe",
+    "key",
+    "ladder",
+    "magnifier",
+    "mouse",
+    "mushroom",
+    "parrot",
+    "picnic basket",
+    "picture frame",
+    "pouch",
+    "pruning shears",
+    "pumpkin",
+    "rabbit",
+    "rake",
+    "rope",
+    "rose",
+    "saw",
+    "scroll",
+    "scythe",
+    "seed bag",
+    "snake",
+    "spider",
+    "spotlight",
+    "straw hat",
+    "sunflower",
+    "thermometer",
+    "three leaf clover",
+    "umbrella",
+    "water stain",
+    "watering can",
+    "wind chime"
+  ],
+  "coords": {
+    "8": [
+      29.92,
+      39.44
+    ],
+    "airship": [
+      46.3,
+      11.93
+    ],
+    "banner": [
+      75.33,
+      33.19
+    ],
+    "barrel": [
+      86.38,
+      60.01
+    ],
+    "bear": [
+      56.55,
+      32.81
+    ],
+    "beetle": [
+      13.53,
+      80.26
+    ],
+    "bird's nest": [
+      40.34,
+      23.8
+    ],
+    "boots": [
+      49.14,
+      85.75
+    ],
+    "bug net": [
+      38.33,
+      61.24
+    ],
+    "cactus": [
+      44.79,
+      48.48
+    ],
+    "cat": [
+      15.92,
+      48.36
+    ],
+    "chili peppers": [
+      9.03,
+      61.95
+    ],
+    "clock": [
+      65.25,
+      5.7
+    ],
+    "footprints": [
+      59.89,
+      76.21
+    ],
+    "glass bottle": [
+      91.4,
+      68.26
+    ],
+    "globe": [
+      84.37,
+      21.87
+    ],
+    "gloves": [
+      81.12,
+      70.11
+    ],
+    "hand shovel": [
+      77.76,
+      75.86
+    ],
+    "hoe": [
+      51.48,
+      56.26
+    ],
+    "key": [
+      28.39,
+      66.29
+    ],
+    "ladder": [
+      45.55,
+      41.53
+    ],
+    "magnifier": [
+      27.29,
+      54.03
+    ],
+    "mouse": [
+      49.57,
+      76.33
+    ],
+    "mushroom": [
+      26.53,
+      79.44
+    ],
+    "parrot": [
+      26.43,
+      23.07
+    ],
+    "picnic basket": [
+      89.39,
+      85.98
+    ],
+    "picture frame": [
+      74.19,
+      13.68
+    ],
+    "pouch": [
+      75.33,
+      45.69
+    ],
+    "pruning shears": [
+      73.95,
+      92.64
+    ],
+    "pumpkin": [
+      21.56,
+      73.42
+    ],
+    "rabbit": [
+      75.67,
+      56.29
+    ],
+    "rake": [
+      7.55,
+      73.13
+    ],
+    "rope": [
+      15.97,
+      58.99
+    ],
+    "rose": [
+      27.82,
+      59.1
+    ],
+    "saw": [
+      61.28,
+      50.95
+    ],
+    "scroll": [
+      46.75,
+      92.29
+    ],
+    "scythe": [
+      11.38,
+      32.2
+    ],
+    "seed bag": [
+      33.41,
+      95.11
+    ],
+    "snake": [
+      32.06,
+      82.22
+    ],
+    "spider": [
+      83.94,
+      10.16
+    ],
+    "spotlight": [
+      72.94,
+      22.28
+    ],
+    "straw hat": [
+      65.73,
+      42.85
+    ],
+    "sunflower": [
+      89.87,
+      49.83
+    ],
+    "thermometer": [
+      66.49,
+      33.28
+    ],
+    "three leaf clover": [
+      66.35,
+      67.55
+    ],
+    "umbrella": [
+      90.3,
+      37.33
+    ],
+    "water stain": [
+      59.18,
+      60.81
+    ],
+    "watering can": [
+      16.44,
+      93.52
+    ],
+    "wind chime": [
+      20.22,
+      13.48
+    ]
+  }
+}

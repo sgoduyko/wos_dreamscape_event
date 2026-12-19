@@ -1,0 +1,240 @@
+{
+  "id": "lighthouse",
+  "name": "Lighthouse",
+  "season": 4,
+  "coop": false,
+  "items": [
+    "anchor",
+    "ball",
+    "barrel",
+    "basket",
+    "bench",
+    "birdcage",
+    "bone",
+    "boots",
+    "broom",
+    "cannon barrel",
+    "clock tower",
+    "cogwheel",
+    "compass",
+    "conch",
+    "crack",
+    "crane",
+    "crate",
+    "diving mask",
+    "fake limb",
+    "fish",
+    "fishing net",
+    "flag garland",
+    "glass bottle",
+    "headwear",
+    "hot air balloon",
+    "kite",
+    "ladder",
+    "lifebuoy",
+    "m",
+    "oar",
+    "plane",
+    "rag",
+    "seagull",
+    "seahorse",
+    "shield",
+    "snowman",
+    "starfish",
+    "statue",
+    "sun",
+    "sunflower",
+    "telescope",
+    "trident",
+    "vines",
+    "water stain",
+    "windsock",
+    "withered branch"
+  ],
+  "coords": {
+    "anchor": [
+      50.38,
+      69.23
+    ],
+    "ball": [
+      22.4,
+      88.95
+    ],
+    "barrel": [
+      90.15,
+      90.47
+    ],
+    "basket": [
+      11.7,
+      86.68
+    ],
+    "bench": [
+      30.94,
+      82.37
+    ],
+    "birdcage": [
+      92.77,
+      55.34
+    ],
+    "bone": [
+      88.05,
+      30.55
+    ],
+    "boots": [
+      67.97,
+      84.09
+    ],
+    "broom": [
+      57.33,
+      75.33
+    ],
+    "cannon barrel": [
+      87.35,
+      36.01
+    ],
+    "clock tower": [
+      58.41,
+      52.79
+    ],
+    "cogwheel": [
+      43.69,
+      50.1
+    ],
+    "compass": [
+      32.47,
+      96.47
+    ],
+    "conch": [
+      72.37,
+      89.81
+    ],
+    "crack": [
+      40.15,
+      42.61
+    ],
+    "crane": [
+      86.14,
+      21.87
+    ],
+    "crate": [
+      15.68,
+      81.92
+    ],
+    "diving mask": [
+      68.1,
+      95.17
+    ],
+    "fake limb": [
+      58.16,
+      86.17
+    ],
+    "fish": [
+      85.56,
+      48.22
+    ],
+    "fishing net": [
+      43.88,
+      62.74
+    ],
+    "flag garland": [
+      26.21,
+      44.78
+    ],
+    "glass bottle": [
+      39.17,
+      89.02
+    ],
+    "headwear": [
+      16.67,
+      94.15
+    ],
+    "hot air balloon": [
+      67.78,
+      30.88
+    ],
+    "kite": [
+      13.93,
+      11.05
+    ],
+    "ladder": [
+      8.76,
+      54.99
+    ],
+    "lifebuoy": [
+      36.93,
+      67.86
+    ],
+    "m": [
+      18.79,
+      63.55
+    ],
+    "oar": [
+      39.24,
+      94.54
+    ],
+    "plane": [
+      71.85,
+      8.72
+    ],
+    "rag": [
+      30.18,
+      61.09
+    ],
+    "seagull": [
+      60.13,
+      5.08
+    ],
+    "seahorse": [
+      42.78,
+      34.78
+    ],
+    "shield": [
+      90.63,
+      70.49
+    ],
+    "snowman": [
+      75.05,
+      77.91
+    ],
+    "starfish": [
+      12.14,
+      75.49
+    ],
+    "statue": [
+      74.79,
+      55.85
+    ],
+    "sun": [
+      24.95,
+      4.24
+    ],
+    "sunflower": [
+      47.83,
+      84.29
+    ],
+    "telescope": [
+      29.92,
+      16.06
+    ],
+    "trident": [
+      76.64,
+      38.67
+    ],
+    "vines": [
+      53.51,
+      61.01
+    ],
+    "water stain": [
+      49.47,
+      93.05
+    ],
+    "windsock": [
+      57.46,
+      14.18
+    ],
+    "withered branch": [
+      75.62,
+      67.54
+    ]
+  }
+}

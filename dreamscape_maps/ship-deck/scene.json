@@ -1,0 +1,260 @@
+{
+  "id": "ship-deck",
+  "name": "Ship Deck",
+  "season": 3,
+  "coop": false,
+  "items": [
+    "anchor",
+    "arrow sign",
+    "backpack",
+    "banana peel",
+    "barrel",
+    "bomb",
+    "broom",
+    "bucket",
+    "candle",
+    "cannon barrel",
+    "chain",
+    "chest",
+    "clay jug",
+    "compass",
+    "crab",
+    "dagger",
+    "diamond",
+    "diving helmet",
+    "diving mask",
+    "envelope",
+    "fake limb",
+    "fishbone",
+    "glass bottle",
+    "gloves",
+    "gold coins",
+    "handgun",
+    "headwear",
+    "hourglass",
+    "lantern",
+    "lifebuoy",
+    "lion statue",
+    "magnifier",
+    "notebook",
+    "oar",
+    "patch",
+    "plant",
+    "pouch",
+    "rubber duck",
+    "seagull",
+    "shell",
+    "shield",
+    "starfish",
+    "stool",
+    "sword",
+    "tea set",
+    "telescope",
+    "tentacles",
+    "toy figure",
+    "trident",
+    "water stain"
+  ],
+  "coords": {
+    "anchor": [
+      85.9,
+      61.25
+    ],
+    "arrow sign": [
+      71.99,
+      87.74
+    ],
+    "backpack": [
+      47.66,
+      38.03
+    ],
+    "banana peel": [
+      10.8,
+      62.16
+    ],
+    "barrel": [
+      50.81,
+      25.86
+    ],
+    "bomb": [
+      78.06,
+      33.9
+    ],
+    "broom": [
+      27.82,
+      28.26
+    ],
+    "bucket": [
+      21.75,
+      39.33
+    ],
+    "candle": [
+      90.82,
+      66.7
+    ],
+    "cannon barrel": [
+      62.24,
+      25.15
+    ],
+    "chain": [
+      53.39,
+      16.09
+    ],
+    "chest": [
+      79.59,
+      24.92
+    ],
+    "clay jug": [
+      11.28,
+      47.6
+    ],
+    "compass": [
+      81.45,
+      69.85
+    ],
+    "crab": [
+      57.31,
+      66.94
+    ],
+    "dagger": [
+      31.39,
+      85.9
+    ],
+    "diamond": [
+      44.69,
+      78.15
+    ],
+    "diving helmet": [
+      66.44,
+      52.88
+    ],
+    "diving mask": [
+      17.4,
+      78.29
+    ],
+    "envelope": [
+      49.57,
+      83.34
+    ],
+    "fake limb": [
+      11.9,
+      70.2
+    ],
+    "fishbone": [
+      83.59,
+      8.49
+    ],
+    "glass bottle": [
+      83.83,
+      91.69
+    ],
+    "gloves": [
+      64.01,
+      93.75
+    ],
+    "gold coins": [
+      62.48,
+      81.46
+    ],
+    "handgun": [
+      75.28,
+      76
+    ],
+    "headwear": [
+      20.6,
+      55.52
+    ],
+    "hourglass": [
+      27.82,
+      45.69
+    ],
+    "lantern": [
+      91.25,
+      44.49
+    ],
+    "lifebuoy": [
+      36.62,
+      27.3
+    ],
+    "lion statue": [
+      60.04,
+      38.74
+    ],
+    "magnifier": [
+      41.11,
+      95.22
+    ],
+    "notebook": [
+      59.37,
+      74.27
+    ],
+    "oar": [
+      39.1,
+      67.06
+    ],
+    "patch": [
+      52.92,
+      8.46
+    ],
+    "plant": [
+      93.31,
+      31.37
+    ],
+    "pouch": [
+      26.86,
+      68.58
+    ],
+    "rubber duck": [
+      69.41,
+      69.34
+    ],
+    "seagull": [
+      27.68,
+      7.64
+    ],
+    "shell": [
+      37.05,
+      58.75
+    ],
+    "shield": [
+      74.61,
+      42.97
+    ],
+    "starfish": [
+      10.47,
+      33.11
+    ],
+    "stool": [
+      16.3,
+      89.18
+    ],
+    "sword": [
+      53.49,
+      46.05
+    ],
+    "tea set": [
+      89.62,
+      75.89
+    ],
+    "telescope": [
+      43.07,
+      71.75
+    ],
+    "tentacles": [
+      15.73,
+      21.46
+    ],
+    "toy figure": [
+      73.37,
+      63.59
+    ],
+    "trident": [
+      90.73,
+      20.55
+    ],
+    "water stain": [
+      88.63,
+      53.79
+    ]
+  }
+}

@@ -1,0 +1,250 @@
+{
+  "id": "attic",
+  "name": "Attic",
+  "season": 3,
+  "coop": false,
+  "items": [
+    "acorn",
+    "air pump",
+    "backpack",
+    "bandage roll",
+    "belt",
+    "binoculars",
+    "book",
+    "boots",
+    "bow",
+    "bread",
+    "bullets",
+    "calendar",
+    "camera",
+    "chain",
+    "compass",
+    "dagger",
+    "earmuffs",
+    "fire extinguisher",
+    "five pointed star",
+    "flower",
+    "fountain pen",
+    "glass bottle",
+    "gloves",
+    "gold coins",
+    "handprint",
+    "key",
+    "lantern",
+    "lightning",
+    "lock",
+    "magnet",
+    "magnifier",
+    "map",
+    "medkit",
+    "patch",
+    "photo frame",
+    "pickaxe",
+    "pine tree",
+    "plane",
+    "pouch",
+    "rifle",
+    "screwdriver",
+    "shovel",
+    "spider",
+    "tea set",
+    "thermometer",
+    "triangle",
+    "water stain",
+    "x"
+  ],
+  "coords": {
+    "acorn": [
+      15.61,
+      44.31
+    ],
+    "air pump": [
+      78.73,
+      43.55
+    ],
+    "backpack": [
+      43.64,
+      54.12
+    ],
+    "bandage roll": [
+      63.34,
+      54.41
+    ],
+    "belt": [
+      88.1,
+      65.32
+    ],
+    "binoculars": [
+      23.04,
+      39.71
+    ],
+    "book": [
+      90.44,
+      50.8
+    ],
+    "boots": [
+      9.7,
+      70.43
+    ],
+    "bow": [
+      43.4,
+      41.12
+    ],
+    "bread": [
+      27.14,
+      47.03
+    ],
+    "bullets": [
+      83.46,
+      75.18
+    ],
+    "calendar": [
+      21.22,
+      28.76
+    ],
+    "camera": [
+      72.75,
+      32.34
+    ],
+    "chain": [
+      67.64,
+      41.06
+    ],
+    "compass": [
+      16.87,
+      86.57
+    ],
+    "dagger": [
+      38.58,
+      18.67
+    ],
+    "earmuffs": [
+      42.97,
+      26.62
+    ],
+    "fire extinguisher": [
+      63.96,
+      18.99
+    ],
+    "five pointed star": [
+      92.07,
+      12.33
+    ],
+    "flower": [
+      50.86,
+      91.53
+    ],
+    "fountain pen": [
+      83.51,
+      55.2
+    ],
+    "glass bottle": [
+      22.66,
+      59.2
+    ],
+    "gloves": [
+      29.25,
+      63.68
+    ],
+    "gold coins": [
+      17.59,
+      49.68
+    ],
+    "handprint": [
+      36.95,
+      11.83
+    ],
+    "key": [
+      75.62,
+      61.42
+    ],
+    "lantern": [
+      78.06,
+      20.72
+    ],
+    "lightning": [
+      47.08,
+      69.7
+    ],
+    "lock": [
+      22.51,
+      78.76
+    ],
+    "magnet": [
+      8.74,
+      57.25
+    ],
+    "magnifier": [
+      32.6,
+      69.2
+    ],
+    "map": [
+      55.6,
+      63.17
+    ],
+    "medkit": [
+      93.93,
+      31.4
+    ],
+    "patch": [
+      65.63,
+      57.31
+    ],
+    "photo frame": [
+      30.64,
+      27.04
+    ],
+    "pickaxe": [
+      67.97,
+      50.39
+    ],
+    "pine tree": [
+      11.85,
+      35.78
+    ],
+    "plane": [
+      84.75,
+      82.43
+    ],
+    "pouch": [
+      90.25,
+      20.69
+    ],
+    "rifle": [
+      41.46,
+      34.17
+    ],
+    "screwdriver": [
+      35.37,
+      76.3
+    ],
+    "shovel": [
+      54.25,
+      41.18
+    ],
+    "spider": [
+      23.9,
+      20.2
+    ],
+    "tea set": [
+      65.87,
+      82.93
+    ],
+    "thermometer": [
+      61.71,
+      29.85
+    ],
+    "triangle": [
+      64.05,
+      69.61
+    ],
+    "water stain": [
+      80.97,
+      93.79
+    ],
+    "x": [
+      54.45,
+      9.4
+    ]
+  }
+}

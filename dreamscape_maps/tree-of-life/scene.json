@@ -1,0 +1,186 @@
+{
+  "id": "tree-of-life",
+  "name": "Tree of Life",
+  "season": 3,
+  "coop": true,
+  "items": [
+    "4 wheel cart",
+    "apple",
+    "arrow sign",
+    "ball",
+    "basket",
+    "bench",
+    "book",
+    "bucket",
+    "butterfly",
+    "camera",
+    "dragonfly",
+    "easel",
+    "ferris wheel",
+    "fishing net",
+    "flag garland",
+    "four leaf clover",
+    "giant elk",
+    "glider",
+    "hand shovel",
+    "harp",
+    "headwear",
+    "heart",
+    "horse",
+    "kite",
+    "ladder",
+    "meteorite",
+    "music note",
+    "patio umbrella",
+    "scarf",
+    "scroll",
+    "squirrel",
+    "star",
+    "statue",
+    "suitcase",
+    "sunflower",
+    "z"
+  ],
+  "coords": {
+    "4 wheel cart": [
+      71.18,
+      46.58
+    ],
+    "apple": [
+      73.42,
+      68.87
+    ],
+    "arrow sign": [
+      42.97,
+      52.46
+    ],
+    "ball": [
+      10.37,
+      70.57
+    ],
+    "basket": [
+      89.58,
+      65.49
+    ],
+    "book": [
+      39.53,
+      87.13
+    ],
+    "bucket": [
+      66.35,
+      82.4
+    ],
+    "butterfly": [
+      27.96,
+      85.14
+    ],
+    "camera": [
+      24.57,
+      71.18
+    ],
+    "dragonfly": [
+      48.71,
+      67.03
+    ],
+    "easel": [
+      77.25,
+      55.76
+    ],
+    "ferris wheel": [
+      88.77,
+      36.02
+    ],
+    "fishing net": [
+      92.3,
+      78.77
+    ],
+    "flag garland": [
+      47.32,
+      12.83
+    ],
+    "four leaf clover": [
+      91.54,
+      26.27
+    ],
+    "giant elk": [
+      62.95,
+      38.35
+    ],
+    "glider": [
+      91.56,
+      18.2
+    ],
+    "hand shovel": [
+      80.98,
+      81.11
+    ],
+    "harp": [
+      12.95,
+      89.97
+    ],
+    "headwear": [
+      51.86,
+      60.17
+    ],
+    "heart": [
+      50.48,
+      35.81
+    ],
+    "horse": [
+      25.24,
+      56.61
+    ],
+    "kite": [
+      59.85,
+      18.49
+    ],
+    "ladder": [
+      33.75,
+      45.63
+    ],
+    "meteorite": [
+      15.92,
+      17.21
+    ],
+    "music note": [
+      17.52,
+      51.35
+    ],
+    "patio umbrella": [
+      12.38,
+      46.71
+    ],
+    "scarf": [
+      56.64,
+      75.91
+    ],
+    "scroll": [
+      9.94,
+      76.53
+    ],
+    "squirrel": [
+      91.54,
+      58.16
+    ],
+    "star": [
+      37.57,
+      76.43
+    ],
+    "statue": [
+      11.9,
+      31.05
+    ],
+    "suitcase": [
+      46.61,
+      55.39
+    ],
+    "sunflower": [
+      83.56,
+      92.88
+    ],
+    "z": [
+      62.72,
+      44.55
+    ]
+  }
+}

@@ -1,0 +1,260 @@
+{
+  "id": "forge",
+  "name": "Forge",
+  "season": 2,
+  "coop": false,
+  "items": [
+    "2",
+    "anchor",
+    "arrow sign",
+    "axe",
+    "blueprint",
+    "boots",
+    "bowknot",
+    "bullet hole",
+    "canned food",
+    "chain",
+    "crack",
+    "diamond",
+    "donut",
+    "doorway",
+    "drain",
+    "drawing compass",
+    "exhaust fan",
+    "f",
+    "gear",
+    "glass bottle",
+    "hammer",
+    "hand saw",
+    "handprint",
+    "horseshoe",
+    "ladder",
+    "lock",
+    "megaphone",
+    "minecart",
+    "pliers",
+    "pouch",
+    "pressure gauge",
+    "rag",
+    "road cone",
+    "ruler",
+    "safety helmet",
+    "shield",
+    "shovel",
+    "spring",
+    "star",
+    "statue",
+    "stool",
+    "sun",
+    "toolbox",
+    "typewriter",
+    "valve",
+    "wallet",
+    "water stain",
+    "watering can",
+    "wheel",
+    "wrench"
+  ],
+  "coords": {
+    "2": [
+      8,
+      43.5
+    ],
+    "anchor": [
+      90,
+      49
+    ],
+    "arrow sign": [
+      33.25,
+      26.25
+    ],
+    "axe": [
+      57.99999999999999,
+      25
+    ],
+    "blueprint": [
+      84,
+      72
+    ],
+    "boots": [
+      11,
+      90
+    ],
+    "bowknot": [
+      11,
+      80.5
+    ],
+    "bullet hole": [
+      20,
+      70
+    ],
+    "canned food": [
+      92,
+      87
+    ],
+    "chain": [
+      26.25,
+      70.75
+    ],
+    "crack": [
+      94.5,
+      22
+    ],
+    "diamond": [
+      56.00000000000001,
+      87
+    ],
+    "donut": [
+      60,
+      68
+    ],
+    "doorway": [
+      27,
+      20
+    ],
+    "drain": [
+      16,
+      56.99999999999999
+    ],
+    "drawing compass": [
+      94,
+      69
+    ],
+    "exhaust fan": [
+      23.25,
+      6
+    ],
+    "f": [
+      40,
+      82
+    ],
+    "gear": [
+      74,
+      28.999999999999996
+    ],
+    "glass bottle": [
+      36,
+      90
+    ],
+    "hammer": [
+      51,
+      43
+    ],
+    "hand saw": [
+      70,
+      51
+    ],
+    "handprint": [
+      32,
+      45
+    ],
+    "horseshoe": [
+      88,
+      78
+    ],
+    "ladder": [
+      10.25,
+      32
+    ],
+    "lock": [
+      55.00000000000001,
+      65
+    ],
+    "megaphone": [
+      39.5,
+      17
+    ],
+    "minecart": [
+      28.999999999999996,
+      35
+    ],
+    "pliers": [
+      38,
+      55.00000000000001
+    ],
+    "pouch": [
+      78,
+      47.5
+    ],
+    "pressure gauge": [
+      71.75,
+      16.25
+    ],
+    "rag": [
+      61,
+      5.5
+    ],
+    "road cone": [
+      93,
+      40
+    ],
+    "ruler": [
+      49,
+      74
+    ],
+    "safety helmet": [
+      92.5,
+      57.99999999999999
+    ],
+    "shield": [
+      66,
+      45
+    ],
+    "shovel": [
+      26,
+      45
+    ],
+    "spring": [
+      43,
+      90
+    ],
+    "star": [
+      11,
+      72
+    ],
+    "statue": [
+      83,
+      28.999999999999996
+    ],
+    "stool": [
+      55.00000000000001,
+      57.99999999999999
+    ],
+    "sun": [
+      57.99999999999999,
+      36
+    ],
+    "toolbox": [
+      77,
+      87.5
+    ],
+    "typewriter": [
+      78,
+      65
+    ],
+    "valve": [
+      43.75,
+      11.75
+    ],
+    "wallet": [
+      54,
+      78
+    ],
+    "water stain": [
+      10,
+      65
+    ],
+    "watering can": [
+      30,
+      61
+    ],
+    "wheel": [
+      9,
+      51
+    ],
+    "wrench": [
+      90,
+      65
+    ]
+  }
+}

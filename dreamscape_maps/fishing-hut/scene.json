@@ -1,0 +1,170 @@
+{
+  "id": "fishing-hut",
+  "name": "Fishing Hut",
+  "season": 3,
+  "coop": true,
+  "items": [
+    "7",
+    "anchor",
+    "basket",
+    "bell",
+    "bench",
+    "canned food",
+    "chain",
+    "chimney",
+    "corn",
+    "exhaust fan",
+    "kite",
+    "lighthouse",
+    "mailbox",
+    "mermaid",
+    "number plate",
+    "oar",
+    "oxygen tank",
+    "paper crane",
+    "paw mark",
+    "pulley crane",
+    "sea cucumber",
+    "sea turtle",
+    "sea urchin",
+    "searchlight",
+    "shell",
+    "shrimp",
+    "starfish",
+    "swordfish",
+    "tent",
+    "trident",
+    "vines",
+    "z"
+  ],
+  "coords": {
+    "7": [
+      23.09,
+      31.26
+    ],
+    "anchor": [
+      51,
+      58.28
+    ],
+    "basket": [
+      6.69,
+      79.17
+    ],
+    "bell": [
+      39.34,
+      34.87
+    ],
+    "bench": [
+      26.24,
+      53.76
+    ],
+    "canned food": [
+      86.62,
+      84.31
+    ],
+    "chain": [
+      59.61,
+      70.34
+    ],
+    "chimney": [
+      62.57,
+      30.79
+    ],
+    "corn": [
+      31.55,
+      94.93
+    ],
+    "exhaust fan": [
+      68.4,
+      46.54
+    ],
+    "kite": [
+      35.33,
+      17.79
+    ],
+    "lighthouse": [
+      78.25,
+      34.43
+    ],
+    "mailbox": [
+      39.96,
+      51.3
+    ],
+    "mermaid": [
+      11.52,
+      38.56
+    ],
+    "number plate": [
+      34.7,
+      45.55
+    ],
+    "oar": [
+      41.16,
+      66.97
+    ],
+    "oxygen tank": [
+      10.85,
+      70.99
+    ],
+    "paper crane": [
+      91.83,
+      67.94
+    ],
+    "paw mark": [
+      76.34,
+      13.09
+    ],
+    "pulley crane": [
+      93.16,
+      37.3
+    ],
+    "sea cucumber": [
+      82.79,
+      91.35
+    ],
+    "sea turtle": [
+      39.39,
+      71.84
+    ],
+    "sea urchin": [
+      52.96,
+      94.49
+    ],
+    "searchlight": [
+      15.39,
+      47.92
+    ],
+    "shell": [
+      45.65,
+      89.15
+    ],
+    "shrimp": [
+      65.01,
+      90.32
+    ],
+    "starfish": [
+      90.39,
+      75.56
+    ],
+    "swordfish": [
+      80.74,
+      50.33
+    ],
+    "tent": [
+      89.91,
+      50.89
+    ],
+    "trident": [
+      12.79,
+      92.19
+    ],
+    "vines": [
+      13.05,
+      26.68
+    ],
+    "z": [
+      56.31,
+      66.15
+    ]
+  }
+}

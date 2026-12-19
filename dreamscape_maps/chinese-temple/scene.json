@@ -1,0 +1,245 @@
+{
+  "id": "chinese-temple",
+  "name": "Chinese Temple",
+  "season": 4,
+  "coop": false,
+  "items": [
+    "bamboo carving",
+    "basket",
+    "bell",
+    "bench",
+    "birdcage",
+    "book",
+    "broom",
+    "butterfly",
+    "calligraphy brush",
+    "chain",
+    "chinese drum",
+    "chinese knot",
+    "clay bust",
+    "crate",
+    "firecracker",
+    "fish",
+    "fishing net",
+    "fishing rod",
+    "flute",
+    "game board",
+    "gourd",
+    "hot air balloon",
+    "ink painting",
+    "kite",
+    "ladder",
+    "lotus",
+    "lotus leaf",
+    "mask",
+    "monkey",
+    "panda",
+    "paper fan",
+    "paper umbrella",
+    "plant",
+    "plum blossom",
+    "pouch",
+    "rabbit",
+    "red crowned crane",
+    "red triangle flag",
+    "sailboat",
+    "sheathed sword",
+    "snake",
+    "steamed bun",
+    "stone lion",
+    "tea set",
+    "vase",
+    "water jar",
+    "wooden horse"
+  ],
+  "coords": {
+    "bamboo carving": [
+      58.07,
+      63.03
+    ],
+    "basket": [
+      71.89,
+      57.64
+    ],
+    "bell": [
+      14.82,
+      21.78
+    ],
+    "bench": [
+      93.4,
+      57.78
+    ],
+    "birdcage": [
+      8.95,
+      36.6
+    ],
+    "book": [
+      63.58,
+      95.83
+    ],
+    "broom": [
+      59.62,
+      44.38
+    ],
+    "butterfly": [
+      41.87,
+      77
+    ],
+    "calligraphy brush": [
+      72.61,
+      63.01
+    ],
+    "chain": [
+      30.21,
+      53.85
+    ],
+    "chinese drum": [
+      65.81,
+      43.84
+    ],
+    "chinese knot": [
+      20.24,
+      79.44
+    ],
+    "clay bust": [
+      55.11,
+      77.15
+    ],
+    "crate": [
+      21.38,
+      58.7
+    ],
+    "firecracker": [
+      84.94,
+      67.79
+    ],
+    "fish": [
+      38.91,
+      59.54
+    ],
+    "fishing net": [
+      69.44,
+      70.12
+    ],
+    "fishing rod": [
+      6.6,
+      63.24
+    ],
+    "flute": [
+      40.34,
+      71.57
+    ],
+    "game board": [
+      59.32,
+      53.44
+    ],
+    "gourd": [
+      82.7,
+      56.82
+    ],
+    "hot air balloon": [
+      74.43,
+      6.36
+    ],
+    "ink painting": [
+      67.46,
+      35.42
+    ],
+    "kite": [
+      87.9,
+      14.8
+    ],
+    "ladder": [
+      78.49,
+      35.69
+    ],
+    "lotus": [
+      21.03,
+      66.2
+    ],
+    "lotus leaf": [
+      35.66,
+      68.91
+    ],
+    "mask": [
+      79.89,
+      96.27
+    ],
+    "monkey": [
+      48.85,
+      52.14
+    ],
+    "panda": [
+      39.61,
+      44.03
+    ],
+    "paper fan": [
+      7.74,
+      77.91
+    ],
+    "paper umbrella": [
+      89.01,
+      77.53
+    ],
+    "plant": [
+      28.59,
+      34.07
+    ],
+    "plum blossom": [
+      39.8,
+      96
+    ],
+    "pouch": [
+      75,
+      50.8
+    ],
+    "rabbit": [
+      33.37,
+      82.49
+    ],
+    "red triangle flag": [
+      6.21,
+      20.75
+    ],
+    "red crowned crane": [
+      84.29,
+      22.36
+    ],
+    "sailboat": [
+      92.88,
+      45.34
+    ],
+    "sheathed sword": [
+      20.32,
+      49.74
+    ],
+    "snake": [
+      85.56,
+      39.14
+    ],
+    "steamed bun": [
+      36.52,
+      90.21
+    ],
+    "stone lion": [
+      93.16,
+      36.36
+    ],
+    "tea set": [
+      72.69,
+      83.78
+    ],
+    "vase": [
+      94.22,
+      69.61
+    ],
+    "water jar": [
+      89.1,
+      87.45
+    ],
+    "wooden horse": [
+      56.31,
+      89.18
+    ]
+  }
+}

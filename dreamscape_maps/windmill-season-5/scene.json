@@ -1,0 +1,245 @@
+{
+  "id": "windmill-season-5",
+  "name": "Windmill (Season 5)",
+  "season": 5,
+  "coop": false,
+  "items": [
+    "apple",
+    "arrow sign",
+    "axe",
+    "barrel",
+    "beast trap",
+    "bedroll",
+    "bell",
+    "birds",
+    "blueprint",
+    "bone",
+    "boomerang",
+    "carrot",
+    "f",
+    "flare",
+    "flower bed",
+    "giant elk",
+    "glove",
+    "hammer",
+    "hand saw",
+    "haystack",
+    "headwear",
+    "heart",
+    "hook",
+    "horse",
+    "hot air balloon",
+    "ladder",
+    "lantern",
+    "mailbox",
+    "plane",
+    "pouch",
+    "rifle",
+    "scarf",
+    "shovel",
+    "sign post",
+    "skis",
+    "snowman",
+    "snowmobile",
+    "stool",
+    "toolbox",
+    "triangle",
+    "watchtower",
+    "water bag",
+    "wheat",
+    "whip",
+    "windmill",
+    "windsock",
+    "wooden brush"
+  ],
+  "coords": {
+    "apple": [
+      39.1,
+      93.98
+    ],
+    "arrow sign": [
+      29.35,
+      10.45
+    ],
+    "axe": [
+      46.7,
+      33.55
+    ],
+    "barrel": [
+      76.53,
+      79.51
+    ],
+    "beast trap": [
+      41.01,
+      88.55
+    ],
+    "bedroll": [
+      90.06,
+      83.27
+    ],
+    "bell": [
+      5.39,
+      32.37
+    ],
+    "birds": [
+      69.74,
+      4.14
+    ],
+    "blueprint": [
+      19.98,
+      66.47
+    ],
+    "bone": [
+      19.93,
+      37.23
+    ],
+    "boomerang": [
+      4.45,
+      48.82
+    ],
+    "carrot": [
+      30.02,
+      90.13
+    ],
+    "f": [
+      88.19,
+      29.57
+    ],
+    "flare": [
+      57.65,
+      16.73
+    ],
+    "flower bed": [
+      92.93,
+      38.65
+    ],
+    "giant elk": [
+      57.55,
+      42.94
+    ],
+    "glove": [
+      14.58,
+      85.97
+    ],
+    "hammer": [
+      29.97,
+      35.17
+    ],
+    "hand saw": [
+      67.68,
+      63.28
+    ],
+    "haystack": [
+      50.29,
+      55.39
+    ],
+    "headwear": [
+      31.74,
+      82.65
+    ],
+    "heart": [
+      16.96,
+      52.06
+    ],
+    "hook": [
+      59.85,
+      72.63
+    ],
+    "horse": [
+      61.18,
+      95.95
+    ],
+    "hot air balloon": [
+      87.14,
+      6.61
+    ],
+    "ladder": [
+      96.65,
+      47.84
+    ],
+    "lantern": [
+      51.53,
+      68.08
+    ],
+    "mailbox": [
+      84.61,
+      47.98
+    ],
+    "plane": [
+      33.46,
+      43.72
+    ],
+    "pouch": [
+      80.69,
+      52.71
+    ],
+    "rifle": [
+      38.34,
+      68.9
+    ],
+    "scarf": [
+      17.64,
+      17.94
+    ],
+    "shovel": [
+      82.98,
+      70.9
+    ],
+    "sign post": [
+      63.15,
+      57.67
+    ],
+    "skis": [
+      10.85,
+      77.35
+    ],
+    "snowman": [
+      70.27,
+      48.3
+    ],
+    "snowmobile": [
+      91.54,
+      60.69
+    ],
+    "stool": [
+      55.98,
+      80.44
+    ],
+    "toolbox": [
+      29.88,
+      77.59
+    ],
+    "triangle": [
+      28.59,
+      49.96
+    ],
+    "watchtower": [
+      29.3,
+      22.22
+    ],
+    "water bag": [
+      80.59,
+      96.7
+    ],
+    "wheat": [
+      91.68,
+      74.95
+    ],
+    "whip": [
+      38.58,
+      57.14
+    ],
+    "windmill": [
+      69.98,
+      27.56
+    ],
+    "windsock": [
+      92.83,
+      23.51
+    ],
+    "wooden brush": [
+      44.26,
+      82.21
+    ]
+  }
+}

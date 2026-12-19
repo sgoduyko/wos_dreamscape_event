@@ -1,0 +1,246 @@
+{
+  "id": "garage",
+  "name": "Garage",
+  "season": 3,
+  "coop": false,
+  "items": [
+    "6",
+    "alarm clock",
+    "apple",
+    "banner",
+    "barrel",
+    "bell",
+    "blackboard",
+    "blueprint",
+    "broom",
+    "camera",
+    "cat",
+    "cheese",
+    "chest",
+    "coat rack",
+    "cogwheel",
+    "compass",
+    "cushion",
+    "exhaust pipe",
+    "globe",
+    "gloves",
+    "goggles",
+    "hammer",
+    "hourglass",
+    "lightning",
+    "lounge chair",
+    "magnifier",
+    "medkit",
+    "megaphone",
+    "oil puddle",
+    "owl",
+    "picture frame",
+    "plant",
+    "pocket knife",
+    "quill",
+    "ruler",
+    "satchel",
+    "scarf",
+    "screwdriver",
+    "scroll",
+    "stone statue",
+    "teddy bear",
+    "telescope",
+    "thermometer",
+    "trophy",
+    "water cup",
+    "wrench",
+    "wristwatch",
+    "x"
+  ],
+  "coords": {
+    "6": [
+      73.9,
+      64.33
+    ],
+    "alarm clock": [
+      14.48,
+      40.94
+    ],
+    "apple": [
+      19.36,
+      72.28
+    ],
+    "banner": [
+      76.58,
+      46.78
+    ],
+    "barrel": [
+      95.17,
+      61.6
+    ],
+    "bell": [
+      66.35,
+      31.87
+    ],
+    "blackboard": [
+      50.19,
+      30.26
+    ],
+    "blueprint": [
+      46.22,
+      57.14
+    ],
+    "broom": [
+      85.09,
+      50.04
+    ],
+    "camera": [
+      7.79,
+      48.42
+    ],
+    "cat": [
+      23.28,
+      12.07
+    ],
+    "cheese": [
+      77.2,
+      19.67
+    ],
+    "chest": [
+      13.96,
+      93.79
+    ],
+    "coat rack": [
+      26.72,
+      48.86
+    ],
+    "cogwheel": [
+      75.99,
+      92.95
+    ],
+    "compass": [
+      20.63,
+      79.19
+    ],
+    "cushion": [
+      35.59,
+      93.88
+    ],
+    "exhaust pipe": [
+      52.34,
+      62.89
+    ],
+    "globe": [
+      15.06,
+      26.65
+    ],
+    "gloves": [
+      86.33,
+      84.78
+    ],
+    "goggles": [
+      37.95,
+      49.04
+    ],
+    "hammer": [
+      60.13,
+      58.55
+    ],
+    "hourglass": [
+      44.96,
+      69.03
+    ],
+    "lightning": [
+      63.53,
+      50.48
+    ],
+    "magnifier": [
+      56.69,
+      74.36
+    ],
+    "medkit": [
+      31.98,
+      65.18
+    ],
+    "megaphone": [
+      71.18,
+      69.67
+    ],
+    "oil puddle": [
+      73.61,
+      59.34
+    ],
+    "owl": [
+      91.3,
+      45.37
+    ],
+    "picture frame": [
+      32.07,
+      24.36
+    ],
+    "plant": [
+      78.15,
+      38.12
+    ],
+    "pocket knife": [
+      60.28,
+      70.64
+    ],
+    "quill": [
+      53.39,
+      68.99
+    ],
+    "ruler": [
+      58.08,
+      80.05
+    ],
+    "satchel": [
+      67.78,
+      84.02
+    ],
+    "scarf": [
+      53.42,
+      92.29
+    ],
+    "screwdriver": [
+      88.38,
+      71.78
+    ],
+    "scroll": [
+      35.32,
+      76.32
+    ],
+    "stone statue": [
+      15.58,
+      47.84
+    ],
+    "teddy bear": [
+      25.57,
+      29.82
+    ],
+    "telescope": [
+      32.67,
+      71.5
+    ],
+    "thermometer": [
+      21.89,
+      47.04
+    ],
+    "trophy": [
+      50.48,
+      41.15
+    ],
+    "water cup": [
+      8.75,
+      76.09
+    ],
+    "wrench": [
+      93.78,
+      68.16
+    ],
+    "wristwatch": [
+      13.29,
+      82.93
+    ],
+    "x": [
+      63.84,
+      11.87
+    ]
+  }
+}

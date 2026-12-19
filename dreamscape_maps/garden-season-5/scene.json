@@ -1,0 +1,76 @@
+{
+  "id": "garden-season-5",
+  "name": "Garden (Season 5)",
+  "season": 5,
+  "coop": false,
+  "items": [
+    "ball",
+    "balloon",
+    "butterfly",
+    "camera",
+    "corn",
+    "drifting bottle",
+    "feather",
+    "map",
+    "rubber duck",
+    "scarf",
+    "spider web",
+    "starfish",
+    "sunflower",
+    "wing"
+  ],
+  "coords": {
+    "ball": [
+      84.99,
+      97.03
+    ],
+    "balloon": [
+      96.51,
+      34.81
+    ],
+    "butterfly": [
+      95.08,
+      57.14
+    ],
+    "corn": [
+      74.71,
+      71.16
+    ],
+    "drifting bottle": [
+      13.77,
+      77.44
+    ],
+    "feather": [
+      44.89,
+      73.01
+    ],
+    "map": [
+      62.68,
+      95.08
+    ],
+    "rubber duck": [
+      28.39,
+      72.45
+    ],
+    "scarf": [
+      79.59,
+      74.04
+    ],
+    "spider web": [
+      80.83,
+      28.85
+    ],
+    "starfish": [
+      16.35,
+      60.89
+    ],
+    "sunflower": [
+      63.77,
+      36.92
+    ],
+    "wing": [
+      9.89,
+      47.31
+    ]
+  }
+}

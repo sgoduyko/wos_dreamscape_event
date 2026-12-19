@@ -1,0 +1,230 @@
+{
+  "id": "mansion",
+  "name": "Mansion",
+  "season": 3,
+  "coop": false,
+  "items": [
+    "accordion",
+    "backpack",
+    "balloons",
+    "basket",
+    "bird's nest",
+    "blanket",
+    "boots",
+    "broom",
+    "camera",
+    "cart",
+    "cat",
+    "cave",
+    "chandelier",
+    "chimney",
+    "clock",
+    "crack",
+    "dirt pit",
+    "dog",
+    "fish",
+    "flag garland",
+    "four leaf clover",
+    "gift box",
+    "gloves",
+    "kite",
+    "ladder",
+    "leaf pile",
+    "mailbox",
+    "manhole cover",
+    "n",
+    "number plate",
+    "pipe",
+    "plane",
+    "pruning shears",
+    "road cone",
+    "shell",
+    "shovel",
+    "snowman",
+    "sun",
+    "sunflower",
+    "tarp",
+    "tea set",
+    "watering can",
+    "wood pile",
+    "wreath"
+  ],
+  "coords": {
+    "accordion": [
+      23.8,
+      61.42
+    ],
+    "backpack": [
+      47.9,
+      66.15
+    ],
+    "balloons": [
+      81.93,
+      41.79
+    ],
+    "basket": [
+      48.14,
+      56.32
+    ],
+    "bird's nest": [
+      65.82,
+      25.95
+    ],
+    "blanket": [
+      38.24,
+      41.94
+    ],
+    "boots": [
+      25.48,
+      69.67
+    ],
+    "broom": [
+      15.11,
+      65.76
+    ],
+    "camera": [
+      90.3,
+      49.57
+    ],
+    "cart": [
+      89.48,
+      57.03
+    ],
+    "cat": [
+      18.31,
+      42.23
+    ],
+    "cave": [
+      93.12,
+      32.17
+    ],
+    "chandelier": [
+      45.03,
+      35.63
+    ],
+    "chimney": [
+      57.65,
+      13.86
+    ],
+    "clock": [
+      42.3,
+      17.85
+    ],
+    "crack": [
+      47.56,
+      46.13
+    ],
+    "dirt pit": [
+      37.62,
+      58.96
+    ],
+    "dog": [
+      47.85,
+      51.42
+    ],
+    "fish": [
+      70.26,
+      67.2
+    ],
+    "flag garland": [
+      42.62,
+      21.2
+    ],
+    "four leaf clover": [
+      75.86,
+      36.45
+    ],
+    "gift box": [
+      35.13,
+      67.08
+    ],
+    "gloves": [
+      27.34,
+      77.31
+    ],
+    "kite": [
+      63.43,
+      11.33
+    ],
+    "ladder": [
+      81.79,
+      47.49
+    ],
+    "leaf pile": [
+      43.98,
+      77.74
+    ],
+    "mailbox": [
+      13.81,
+      51.06
+    ],
+    "manhole cover": [
+      62.81,
+      62.24
+    ],
+    "n": [
+      83.17,
+      25.8
+    ],
+    "number plate": [
+      71.13,
+      53.56
+    ],
+    "pipe": [
+      22.71,
+      28.18
+    ],
+    "plane": [
+      13.67,
+      26.24
+    ],
+    "pruning shears": [
+      50.67,
+      62.45
+    ],
+    "road cone": [
+      34.03,
+      54.14
+    ],
+    "shell": [
+      42.16,
+      31.37
+    ],
+    "shovel": [
+      38.38,
+      61.63
+    ],
+    "snowman": [
+      76.34,
+      75.44
+    ],
+    "sun": [
+      12.91,
+      8.49
+    ],
+    "sunflower": [
+      35.99,
+      90.34
+    ],
+    "tarp": [
+      73.95,
+      22.07
+    ],
+    "tea set": [
+      13.62,
+      78.08
+    ],
+    "watering can": [
+      54.49,
+      72.54
+    ],
+    "wood pile": [
+      59.37,
+      53.41
+    ],
+    "wreath": [
+      67.16,
+      37.62
+    ]
+  }
+}

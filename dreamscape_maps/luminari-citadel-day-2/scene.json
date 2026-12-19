@@ -1,0 +1,186 @@
+{
+  "id": "luminari-citadel-day-2",
+  "name": "Luminari Citadel (Day 2)",
+  "season": 4,
+  "coop": true,
+  "items": [
+    "8",
+    "backpack",
+    "barrel",
+    "bear",
+    "boots",
+    "carpet roll",
+    "cello",
+    "coat",
+    "crack",
+    "crown",
+    "fish",
+    "globe",
+    "gloves",
+    "goggles",
+    "gramophone",
+    "horn",
+    "key",
+    "lion statue",
+    "magnifier",
+    "map",
+    "mask",
+    "music stand",
+    "notebook",
+    "pearl necklace",
+    "quill",
+    "rose",
+    "sailboat",
+    "scroll",
+    "shield",
+    "stone bench",
+    "suitcase",
+    "three leaf clover",
+    "umbrella",
+    "water stain",
+    "wood pile",
+    "z"
+  ],
+  "coords": {
+    "8": [
+      23.33,
+      28.24
+    ],
+    "backpack": [
+      5.31,
+      56.94
+    ],
+    "barrel": [
+      9.51,
+      42.34
+    ],
+    "bear": [
+      62.24,
+      21.31
+    ],
+    "boots": [
+      83.6,
+      55.11
+    ],
+    "cello": [
+      22.23,
+      39.2
+    ],
+    "coat": [
+      76.34,
+      25.47
+    ],
+    "crack": [
+      28.06,
+      23.03
+    ],
+    "crown": [
+      70.65,
+      56.39
+    ],
+    "fish": [
+      52.2,
+      13.24
+    ],
+    "globe": [
+      41.06,
+      40.89
+    ],
+    "gloves": [
+      29.49,
+      59.33
+    ],
+    "goggles": [
+      53.01,
+      93.8
+    ],
+    "gramophone": [
+      31.45,
+      42.26
+    ],
+    "horn": [
+      19.79,
+      21.19
+    ],
+    "key": [
+      43.98,
+      92.17
+    ],
+    "lion statue": [
+      21.61,
+      51.03
+    ],
+    "magnifier": [
+      12.05,
+      86.25
+    ],
+    "map": [
+      57.03,
+      53.27
+    ],
+    "mask": [
+      35.32,
+      80.21
+    ],
+    "music stand": [
+      51.91,
+      44.3
+    ],
+    "notebook": [
+      69.47,
+      94.92
+    ],
+    "pearl necklace": [
+      52.49,
+      65.3
+    ],
+    "quill": [
+      26.15,
+      89.23
+    ],
+    "rose": [
+      16.59,
+      71.04
+    ],
+    "sailboat": [
+      65.97,
+      37.39
+    ],
+    "scroll": [
+      85.73,
+      92.94
+    ],
+    "shield": [
+      7.46,
+      82.38
+    ],
+    "stone bench": [
+      50.81,
+      32.2
+    ],
+    "suitcase": [
+      80.54,
+      45.26
+    ],
+    "three leaf clover": [
+      66.63,
+      69.44
+    ],
+    "umbrella": [
+      83.51,
+      27.89
+    ],
+    "water stain": [
+      64.63,
+      47.09
+    ],
+    "wood pile": [
+      92.93,
+      29.09
+    ],
+    "z": [
+      82.41,
+      37.86
+    ]
+  }
+}
