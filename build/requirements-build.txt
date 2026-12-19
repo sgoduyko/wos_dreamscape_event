@@ -1,0 +1,10 @@
+# Зависимости для сборки (в build/.venv; совпадают с содержимым _internal/)
+pyinstaller>=6.15
+opencv-python-headless
+numpy
+rapidocr
+onnxruntime
+shapely
+pyclipper
+pillow
+pyyaml

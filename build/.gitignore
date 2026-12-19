@@ -1,0 +1,6 @@
+.venv/
+work/
+dist/
+installers/
+.*.stage/
+*.log

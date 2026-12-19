@@ -4,7 +4,8 @@
 
 ## Что здесь есть (и чего НЕТ)
 
-- **Исходников бота в репозитории нет.** `Dreamscape.exe` — сборка PyInstaller (Python 3.14, onedir); код приложения встроен в exe. Местоположение исходников неизвестно — запросы на изменение логики бота передавать пользователю, самостоятельно «чинить код» невозможно.
+- **Исходники бота есть: `src/`** (`dreamscape_bot.py` + `dreamscape_app.py`), восстановлены из `Dreamscape.exe` (PyInstaller, Python 3.14, onedir) и верифицированы по байт-коду, данным и поведению — см. `src/README.md`. Изменение логики бота — править `src/`. `Dreamscape.exe` + `_internal/` — эталонная сборка «как было», не пересобирается в репо.
+- **Сборка installers из `src/`**: `build/` (PyInstaller onedir + архив), команды — `Makefile` (`make build`), документация — `build/README.md`.
 - **Рабочая область — данные:** JSON-файлы в корне, `dreamscape-learned.json`, `dreamscape_ru_names.txt`, сцены `dreamscape_scenes/*.png`, логи в `logs/`.
 - `_internal/` — бандлы сторонних библиотек (cv2, numpy, onnxruntime, rapidocr, shapely, pyclipper, PIL, yaml). Это артефакт сборки: не редактировать, не «рефакторить», .py внутри — не наш код.
 - `adb.exe` + `AdbWin*.dll` — бандл ADB, артефакт сборки.
@@ -13,7 +14,10 @@
 ## Запуск
 
 ```
-Dreamscape.exe    # GUI на tkinter, запускать из этой папки
+Dreamscape.exe    # эталон: GUI на tkinter, запускать из этой папки
+python src/dreamscape_app.py    # исходник: GUI (Python 3.12+; зависимости из _internal/ или build/.venv)
+python src/dreamscape_bot.py --image dreamscape_scenes/market.png   # тестовый прогон OCR
+make build        # собрать installers из src/ (см. build/README.md)
 ```
 
 В каждом BlueStacks: Настройки → Дополнительно → ADB → включить. Язык бота ru/en — в `dreamscape_settings.json`.
@@ -35,6 +39,8 @@ Dreamscape.exe    # GUI на tkinter, запускать из этой папк�
 | Возможности бота | `docs/agents/features.md` |
 | Модули и форматы файлов | `docs/agents/modules.md` |
 | Тестирование и верификация | `docs/agents/testing.md` |
+| Исходники: происхождение и верификация | `src/README.md` |
+| Сборка installers | `build/README.md`, `Makefile` |
 
 ## Spec-Kit
 
