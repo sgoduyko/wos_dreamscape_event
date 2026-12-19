@@ -1,34 +1,129 @@
 # Архитектура
 
-Пайплайн бота восстановлен по логам и данным; исходники вне репозитория.
+Все факты в этом документе проверены по байт-коду, извлечённому из `Dreamscape.exe` (PyInstaller CArchive + PYZ, дизассемблирование на CPython 3.14.9); исходников в репозитории нет. Метод проверки — в конце.
 
-## Цикл работы (auto mode)
+## Что в exe
 
-1. **Выбор эмуляторов.** ADB-устройства (BlueStacks на `127.0.0.1:5555` и хэш-имена вида `080e956b7b87fbfc`). Отображаемые имена — `dreamscape_profiles.json`.
-2. **Старт этапа.** В игре открыт этап «Воспоминания о грезах» и нажат старт. Лог: `AUTO MODE: 52 maps loaded (40 solo, 12 co-op)`.
-3. **Распознавание карты.** Скриншот (adb screencap) → сходство с сохранённой сценой `dreamscape_scenes/<map>.png` (в т.ч. варианты `__2`/`__3`). Лог: `Распознан этап (91%): Stable (Season 2); разрешение 540 x 960`.
-4. **Калибровка тапов.** Лог: `Screen layout calibrated: vertical offset -46px` — сдвиг вертикального смещения кликов. При «непопавших» кликах искать именно эту строку.
-5. **OCR.** RapidOCR, модель PPOCRv5 (лог: `OCR: ... ESLAV/PPOCRV5`, ru+en). Читает: список целей наверху сцены, текст сцены, экраны завершённости. Нераспознанный текст: `Ignored OCR text: [...]`.
-6. **Клики.** По 3 предмета за раунд: `Tap round N (total K)`, далее строки вида `'OCR-текст' -> 'имя': (x, y), confidence NN%`. (x, y) в логе — **пиксели** в 540×960; в `dreamscape-learned.json` хранятся **проценты**. Пауза между кликами — `pause_min`–`pause_max` с (при `random_pause: true`).
-7. **Заучивание.** Неизвестная цель → в окне открывается кликабельный скриншот; один клик пользователя → координата сохраняется в `dreamscape-learned.json` под ключом-сырым OCR-текстом. Отмена → `Learning failed: Coordinate learning was cancelled.`
-8. **Завершение стадии.** Экран «Stage N complete: M tap rounds» + `Completion OCR: [...]` → ожидание следующей стадии. Строки `Targets are temporarily unreadable, but no completion screen is visible. Continuing to wait...` — нормальное состояние ожидания, не ошибка.
-9. **Параллельность.** Все отмеченные эмуляторы идут одновременно; у каждого свой лог `logs/<дата>_<время>_<эмулятор>_app.log`.
+`Dreamscape.exe` — PyInstaller-сборка (onedir, Python 3.14.9). Собственного кода — ровно два модуля:
 
-## Поток данных
+| Модуль | Где в сборке | Задача |
+|---|---|---|
+| `dreamscape_bot` | PYZ-архив внутри exe | ядро: ADB, OCR, распознавание карт, тапы, заучивание |
+| `dreamscape_app` | CArchive (вход `s`, raw marshal) | tkinter-GUI: окно 860×680, таблица эмуляторов, логи |
+
+Всё в `_internal/` — сторонние бандлы (cv2, numpy, onnxruntime, rapidocr, shapely, pyclipper, PIL, yaml, tqdm, tcl/tk), не код приложения.
+
+Доки модулей (восстановлены из байт-кода):
+- `dreamscape_bot`: «Dreamscape Memory bot: Russian labels + automatic map detection by picture… Without --auto it only creates an annotated preview. With --auto it recognises the scene and taps targets continuously. If WoSTools has no coordinate for an item, the next manual touch teaches it.» Устаревшие упоминания «Python 3.12» и «WoSTools» — это бывшее название встроенной базы карт.
+- `dreamscape_app`: «Dreamscape — window application for the Whiteout Survival Dreamscape bot. No console needed: choose BlueStacks, press Start, open a stage in the game.»
+
+## Встроенная база карт (MAPS)
+
+Данные карт вшиты в константу `MAP_DATA_B85` — base85 (стандартный алфавит) поверх zlib-сжатого JSON. Точная формула декодирования (так делает `load_map_data`):
+
+```python
+maps = json.loads(zlib.decompress(base64.b85decode("".join(MAP_DATA_B85.split()))).decode())
+```
+
+- **52 карты: 40 solo + 12 co-op**, сезоны 2–5 (в каждом сезоне: 10 solo + 3 co-op). Полный список id — в `modules.md`.
+- Запись карты: `id` (kebab-case), `name`, `season`, `coop`, `items` (dict: предмет → [x%, y%]), `stages` (группы предметов по стадиям; есть у 51 из 52 карт).
+- Координаты — **проценты экрана (0–100)**, не пиксели.
+- `COORD_OVERRIDES` — dict `{map_id: {item: (x%, y%)}}` (22 карты / 42 координаты) — точечные правки, которые при импорте сливаются поверх встроенной БД. Пример: `garden-season-5 → camera (5.59, 90.03)` (встроенной БД координаты для `camera` не хватает).
+
+## Ключевые константы (значения проверены)
+
+| Константа | Значение | Смысл |
+|---|---|---|
+| `REFERENCE_WIDTH` × `REFERENCE_HEIGHT` | 930 × 2048 | эталонный скриншот телефона, под который сделана БД |
+| `SCENE_RECT` | (21, 224, 909, 1676) | область сцены на эталоне |
+| `REFERENCE_SCENE_TOP_BORDER_Y` | 220 | верхняя граница сцены на эталоне (для калибровки) |
+| `TARGET_TEXT_RECT` | (20, 1770, 910, 1885) | панель целей, solo |
+| `COOP_TARGET_TEXT_RECT` | (20, 1665, 910, 1885) | панель целей, co-op (выше) |
+| `STAGE_TEXT_RECT` | (0, 55, 520, 210) | номер стадии |
+| `ACTIVE_BUTTON_RED_LIMIT` | 115 | слот «активен», если средний красный канал < 115 |
+| `FAST_REC_MIN_CONFIDENCE` | 0.45 | минимальная уверенность OCR быстрого чтения слота |
+| `TARGET_OCR_SCALE` | 2.0 | масштабирование панели перед OCR |
+| `IMAGE_MATCH_MIN` / `IMAGE_MATCH_MARGIN` | 0.8 / 0.06 | мин. сходство сцены + запас над вторым кандидатом |
+| `SCENE_CHANGE_LIMIT` | 0.55 | сходство с текущей картой упало ниже — «сцена сменилась» |
+| `SIGNATURE_SIZE` | (60, 96) | размер сигнатуры сцены |
+| `SCENE_REFS` | {} | референсы сцен в памяти (из `dreamscape_scenes/*.png`) |
+| `POST_TAP_SETTLE_SECONDS` | 1.15 | ожидание после каждого тапа |
+| `TRANSITION_SCAN_DELAY_SECONDS` | 0.4 | пауза между сканами в момент перехода |
+| `STAGE_END_EMPTY_SCANS` | 6 | 6 пустых сканов подряд = стадия завершена |
+| `MAX_REFS_PER_MAP` | 3 | не более 3 референсных скриншотов на карту |
+| `LEARN_TOUCH_TIMEOUT_SECONDS` | 25.0 | тайм-аут ожидания касания при заучивании |
+| `TAP_RANDOM_RANGE` | `None` по умолчанию | случайный доп. разброс тапа; задаётся `--tap-random MIN MAX` (мин 0.05) |
+| `SCENES_DIRNAME` | `dreamscape_scenes` | папка референсов карт |
+| `ALIASES` | 5 пар | синонимы: mouse→motse, broken glass→glass, gift box→gift, bird's nest→bird nest, sailboat→boat |
+| `_RU_ENDINGS` | 34 окончания | для `ru_stem` — отсечение русских окончаний |
+
+## Пайплайн авто-режима (`run_auto_mode`)
+
+1. **Скриншот.** ADB `exec-out screencap -p` → PNG → `cv2.imdecode`.
+2. **Калибровка вёрстки.** `detect_scene_rect` находит белую рамку сцены по четырём краям — единый преобразователь из эталона 930×2048 в текущий экран (документация функции: вёрстка BlueStacks 720×1280 не масштабирует X/Y независимо от эталона). `detect_layout_y_offset` — вертикальный сдвиг верхней границы относительно `REFERENCE_SCENE_TOP_BORDER_Y`. Лог: `Screen layout calibrated: vertical offset -46px`.
+3. **Карта.** Кроп сцены → `scene_signature`: resize 60×96 (INTER_AREA) → GaussianBlur → BGR2LAB → вектор из средних/стд-отклонений каналов. `match_scene_by_image` сравнивает со всеми `dreamscape_scenes/*.png` (имя файла = id карты, варианты `__2`/`__3`): лучший счёт ≥ 0.8 и минимум на 0.06 выше второго. Лог: `Карта определена по картинке (NN%): <Сцена>; экран W x H. Автоклик включён.`
+   - Фолбэк **по названиям предметов**: распознанные подписи сверяются с предметами каждой известной карты; если ровно одна карта имеет ≥2 совпадений — карта определена (лог: `Карта определена по названиям предметов: ...`).
+   - Ничего не совпало → `ask_user_for_scene` (диалог GUI с фото и кандидатами или терминал): выбрать карту или создать `custom-N`.
+4. **Цели.** `read_image_targets`: кроп панели (`TARGET_TEXT_RECT`, у co-op `COOP_...`) → `active_target_slots`: сетка 1×3 (solo) / 2×3 (co-op), слот активен, если средний красный канал < 115 → `fast_target_entries`: upscale ×2.0, RapidOCR `recognize_txt`, conf ≥ 0.45. Фолбэк — полный OCR панели (`extract_ocr_entries`) + частичные совпадения.
+5. **Названия.** `match_targets`: индекс всех предметов (англ. имена + `ALIASES` + `dreamscape_ru_names.txt`), нормализация `normalise_en`, `cyrillize` (латинские lookalike-буквы → кириллица, только для целиком lookalike-слов), `ru_stem` (отсечение русских окончаний), difflib-fuzzy. Несопоставленное — `  Ignored OCR text: [...]`. Для тапа берётся только «надёжное» совпадение с качеством ≥ 0.82, а предметы из неактивных слотов пропускаются.
+6. **Клики.** `item_pixel`: проценты → пиксели экрана (преобразователь вёрстки + калибровочный сдвиг). `tap_sequence`: `adb input tap`, задержка `--tap-delay` (дефолт 0.22 с, минимум 0.12) + случайный доп. разброс `TAP_RANDOM_RANGE`, после тапа settle 1.15 с. Лог раунда: `Tap round K (total M): a, b, c`. Проверка: цель не исчезла после двух тапов → `Two taps did not remove the target X. Opening coordinate correction.` (повторное заучивание координаты); три неудачных раунда подряд → сброс счётчика повторений с продолжением, без остановки.
+7. **Стадия.** `read_stage_number`: OCR надписи в `STAGE_TEXT_RECT`, regex `(?:stage\s*)?\d+[-‐‑‒–—](\d+)` (ignorecase; варианты дефисов). Завершение: `stage_completion_visible` (экран «stage complete») или 6 пустых сканов подряд → `Stage N complete: M tap rounds. Waiting for the next stage...`, `  Completion OCR: [...]`.
+8. **Защита и выход.** `--max-rounds` (дефолт 40, диапазон 1–100) — предел раундов тапов на стадию, затем сброс счётчика и продолжение; Ctrl+C / «Стоп» в GUI — `STOP_EVENT`. Смена сцены в процессе: сходство с текущей картой упало ниже 0.55 → `Сцена сменилась (… похожести). Определяю карту заново...`.
+
+## Заучивание
+
+- **Предмет** (`learn_item_coordinate`): нет координаты → бот спрашивает: «Откроется снимок сцены. Кликни мышью по предмету…» или «Ткни по предмету на телефоне…» (реальное касание через `getevent -pl`/`-l -t`, ABS_MT_POSITION_X/Y, тайм-аут 25 с). Касание вне игровой картинки → «Касание (x, y) вне игровой картинки. Попробуй ещё раз.»; **три таких касания → `Learning cancelled after three taps outside the picture.`** Сохранение: `save_learned_coordinate` → `dreamscape-learned.json` (атомарно, через `.tmp`) + предмет добавляется в `ALL_ITEMS`. Лог: `Новый предмет 'X' сохранён по месту клика (x, y).`
+- **Карта** (`ask_user_for_scene` → `create_custom_map`): неизвестная сцена → `custom-N` в `dreamscape_custom_maps.json` + `save_scene_ref` → `dreamscape_scenes/custom-N.png` (не более `MAX_REFS_PER_MAP`=3 референсов на карту).
+- Заученные координаты (`load_learned_coordinates`) при загрузке перекрывают встроенные; ключ — **сырая OCR-строка**.
+
+## CLI (`dreamscape_bot.main`)
+
+| Флаг | Значение (проверено) |
+|---|---|
+| позиц. `map_name` | короткое имя карты или номер (альтернатива `--map`) |
+| `--serial` | ADB-serial эмулятора |
+| `--lang ru\|en` | язык подписей, дефолт `ru` |
+| `--image` | готовый скриншот вместо ADB (нельзя с `--auto`) |
+| `--auto` | бесконечный цикл тапов до Ctrl+C |
+| `--map HINT` | намёк на карту (номер/имя/фрагмент) |
+| `--list-maps` | пронумерованный список карт и выход |
+| `--debug` | сохранять OCR-кроп и аннотированный превью (медленнее) |
+| `--full-ocr` | выключить быстрое чтение слотов, всегда полный OCR |
+| `--timing` | тайминги скана/захвата/OCR/тапов по каждому раунду |
+| `--no-learn` | не заучивать отсутствующие координаты — останавливаться |
+| `--tap-delay` | 0.22, минимум 0.12 |
+| `--tap-random MIN MAX` | случайная пауза между тапами, MIN ≥ 0.05 |
+| `--max-rounds` | 40, диапазон 1–100 |
+| `--one-stage` | успешно выйти после одной стадии |
+
+Без `--auto` — одноразовая проверка: скриншот, калибровка, OCR, `dreamscape-preview.png` и `TEST PASSED: scene and three targets found. No taps were sent to the phone.` / `TEST NOT PASSED: fewer than three targets were recognised...`.
+
+## GUI (`dreamscape_app`)
+
+- Окно 860×680 («Dreamscape бот», иконка `dreamscape.ico`); каталог данных — папка exe (`app_dir` через `sys.frozen`).
+- **Таблица эмуляторов** (Treeview): «Найти» → `find_instances`: `adb start-server`, `connect 127.0.0.1:<порт>`, `devices`, `settings get secure android_id` (для читаемых имён); глубокий поиск — сканирование портов 5555–5636 (`tcp_open`), «до минуты». Порты читаются из `C:\ProgramData\BlueStacks_nxt\bluestacks.conf` (+`_cn`) regex'ом `adb_port="(\d+)"`.
+- Настройки `dreamscape_settings.json`: `lang` (ru/Русский, en/English), `pause_min`/`pause_max` + `random_pause` (случайная пауза между тапами), `unchecked` (serial'ы без галочки; восстанавливаются при «Найти»).
+- **«▶ Старт»**: на каждый отмеченный эмулятор — поток `Worker` (`_run_worker`): GUI **импортирует `dreamscape_bot` в свой процесс** и запускает его логику в потоке; лог — `logs/<дата>_<время>_<serial>_app.log`; артефакты `live-*.png`, `targets-*.png`, `preview-*.png`; при ошибке — `ОШИБКА: … Повтор через 2 секунды…`; «■ Стоп» — `STOP_EVENT` через `_StopProxy`.
+- **Поток вывода**: `ThreadRouter` подменяет `sys.stdout` — каждая строка print'а бота уходит в лог своего эмулятора. `_patch_bot_subprocess` прячет консольные окна adb (`CREATE_NO_WINDOW`).
+- **Диалоги** (`_install_bot_hooks` вешает хуки бота): `pick_point` — окно заучивания (клик по предмету); `pick_scene` — «какая это карта?»: фото текущего экрана + кандидаты с «✔ совпало подписей: N», кнопка «➕ Это новая карта — бот будет учиться» и «Пропустить»; `pick_label` — «какой предмет показать?» (кнопка «Показать предмет вручную»).
+- **Статусы в таблице** (`write_log`/`_update_worker` по строкам лога): `Карта определена` → «работает» (имя карты regex'ом `:\s(.+?);`), `Stage … complete` → «этап пройден, жду следующий», `Tap round` → «нажимает», `Жду экран` → «жду этап», `Сцена сменилась` → «новая сцена», `Не знаю где` → «нужно показать предмет!», `ОШИБКА` → «ошибка, повтор». Из лога фильтруется шум RapidOCR (`[RapidOCR]`, `text detection result is empty`, `Logging error`, `AttributeError: 'NoneType'`).
+
+## Поток данных (сводка)
 
 ```
-adb screencap → match сцены (какая карта) → OCR (список целей)
-  → lookup в dreamscape-learned.json (mapId → предмет → [x%, y%])
-  → adb tap (проценты → пиксели 540×960, + сдвиг калибровки) → цикл по раундам
+adb screencap → рамка сцены (detect_scene_rect) + вертикальная калибровка (offset px)
+  → карта: сигнатура 60×96 vs dreamscape_scenes/*.png (≥0.8, запас 0.06)
+           | фолбэк: совпадения подписей предметов | иначе: диалог / custom-N
+  → цели: панель 1×3 (solo) / 2×3 (co-op); активные слоты (красный < 115)
+           → OCR ×2.0, conf ≥ 0.45 → fuzzy-сопоставление (EN + ALIASES + RU-словарь,
+             cyrillize, ru_stem), надёжное совпадение ≥ 0.82
+  → координата: dreamscape-learned.json (проценты) → пиксели (вёрстка + offset)
+           → adb input tap (delay 0.22 + разброс, settle 1.15 с)
+           → проверка: 2 тапа → коррекция; 3 раунда → сброс счётчика
+  → стадия: read_stage_number; завершение = экран complete или 6 пустых сканов
 ```
 
-## Id карт
+## Как проверялось (метод)
 
-Наблюдены в данных: `snow-lodge`, `ferris-wheel`, `amusement-park`, `reading-room`, `lighthouse`, `repair-shop`, `garden-season-5`, `hangar-season-5`, `kitchen-season-5`, `bedroom-season-5`, `barracks`, `market`, `office`, `outpost`, `stable`, `custom-N`.
-
-Важно: 52 карты вшиты в exe (реестр карт не виден в репо); папка `dreamscape_scenes/` хранит только фактически захваченные/наученные сцены, а `dreamscape-learned.json` — координаты предметов по тем же id.
-
-## Идентификаторы
-
-- Эмулятор: `127.0.0.1:5555` или 16-значный hex-хэш (`080e956b7b87fbfc`) — используются и в именах логов, и в `dreamscape_profiles.json`.
-- Карты: kebab-case id (англ.), у кастомных — `custom-<N>` с именем из `dreamscape_custom_maps.json`.
+- Чтение exe только для чтения: PyInstaller-куки в конце файла (`archive_start=369664`), CArchive (13 записей, тип `s` — raw marshal), PYZ на смещении 423848 (1210 модулей, свои — только `dreamscape_bot`; `dreamscape_app` — отдельная запись CArchive).
+- Разбор на CPython 3.14.9 (`uv`), совпадающем со сборкой (`python314.dll`): `marshal` + `dis`. Топ-уровневые константы восстановлены статическим прогонем байт-кода мини-стек-машиной + точечными `dis`-окнами; база карт декодирована формулой `load_map_data` и сверена с фактическими данными (`dreamscape_scenes/`, `dreamscape_custom_maps.json`, `dreamscape-learned.json`).
