@@ -1,5 +1,8 @@
-'''Окно сцены стенда (FR-008, T011): read-only просмотр той же картинки,
-что бот получает как ADB-скриншот (PNG 720x1280, scene_render.py).
+'''Окно сцены стенда (FR-008, T011): просмотр той же картинки, что бот
+получает как ADB-скриншот (PNG 720x1280, scene_render.py).
+
+Клик мышью по сцене = тап: тот же hit-test (R9), что ADB `input tap` —
+удобно проверять стенд руками, не поднимая бота.
 
 Вспомогательный компонент: закрытие окна НЕ останавливает событие;
 обновление - при смене состояния (удаление предмета / переход этапа);
@@ -28,7 +31,7 @@ def _enable_dpi_awareness():
 
 
 class SceneWindow:
-    '''tkinter-вьювер текущей сцены стенда; клики не влияют на состояние (US1.5).'''
+    '''tkinter-вьювер текущей сцены стенда; клик мышью = тап (тот же hit-test, R9).'''
 
     def __init__(self, scene, state, stop_event):
         _enable_dpi_awareness()
@@ -41,6 +44,7 @@ class SceneWindow:
         self._root.protocol('WM_DELETE_WINDOW', self.close)  # закрытие окна != стоп
         self._label = tk.Label(self._root, bg='#101218')
         self._label.pack(padx=4, pady=4)
+        self._label.bind('<Button-1>', self._on_click)
         screen_w = self._root.winfo_screenwidth()
         screen_h = self._root.winfo_screenheight()
         # влезает нативное 720x1280 - показываем в полный размер, иначе 540x960
@@ -68,6 +72,21 @@ class SceneWindow:
             pass  # окно не должно ронять событие
         if self._root is not None and not self.stop_event.is_set():
             self._root.after(POLL_MS, self._poll)
+
+    def _on_click(self, event: 'tk.Event') -> 'None':
+        '''Клик мышью по картинке = тап: координаты окна -> координаты сцены
+        (720x1280), дальше тот же hit-test (R9), что ADB `input tap`.
+        Потокобезопасно: handle_tap работает под self._lock EventState.'''
+
+        try:
+            x = int(round(event.x * SCREEN_W / self._display_size[0]))
+            y = int(round(event.y * SCREEN_H / self._display_size[1]))
+            name, detail = self.state.handle_tap(x, y)
+            self.state.log.info(f'tap (mouse): {x} {y} -> {detail}'
+                                + (f' ({name})' if name else ''))
+            self._update_once()  # перерисовать сразу, не дожидаясь полла
+        except Exception:
+            pass  # окно не должно ронять событие
 
     def _update_once(self, force: 'bool' = False) -> 'None':
         key = self.state.snapshot_key()
