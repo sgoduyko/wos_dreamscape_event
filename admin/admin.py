@@ -285,23 +285,32 @@ class AdminApp:
             self._render_no_coords([])
             return
         offx, offy, fw, fh, has_png = self._field_geometry(cw, ch, m)
+        # FR-014 / data-model.md Validation Rules: a map with no items at all
+        # shows the «нет данных» message; the placeholder caption takes its place
+        # so the two messages never overlap.
+        empty = not m.items
+        placeholder_caption = self.S['no_data'] if empty else self.S['no_screenshot']
         if has_png:
             try:
                 with Image.open(m.scene_png) as im:
                     im = im.convert('RGB').resize((fw, fh))
                 self._photo = ImageTk.PhotoImage(im)
                 canvas.create_image(offx, offy, anchor='nw', image=self._photo)
+                if empty:
+                    canvas.create_text(offx + fw / 2, offy + fh / 2,
+                                       text=self.S['no_data'], anchor='center',
+                                       fill='#333333', font=('Segoe UI', 11, 'bold'))
             except Exception:
                 self._photo = None
                 canvas.create_rectangle(offx, offy, offx + fw, offy + fh,
                                         fill='#f0f0f0', outline='#bbbbbb', dash=(4, 4))
                 canvas.create_text(offx + fw / 2, offy + fh / 2,
-                                   text=self.S['no_screenshot'], anchor='center', fill='#888888')
+                                   text=placeholder_caption, anchor='center', fill='#888888')
         else:
             canvas.create_rectangle(offx, offy, offx + fw, offy + fh,
                                     fill='#f0f0f0', outline='#bbbbbb', dash=(4, 4))
             canvas.create_text(offx + fw / 2, offy + fh / 2,
-                               text=self.S['no_screenshot'], anchor='center', fill='#888888')
+                               text=placeholder_caption, anchor='center', fill='#888888')
         no_coords: list = []
         for it in m.items:
             if it.x_pct is None or it.y_pct is None:
