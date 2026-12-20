@@ -226,3 +226,6 @@ __marimo__/
 _work/
 dreamscape-preview.png
 dreamscape-targets.png
+
+# SDD-спеки (локальные рабочие документы воркфлоу, не в репо)
+specs/
