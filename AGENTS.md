@@ -42,6 +42,7 @@ make build        # собрать installers из src/ (см. build/README.md)
 | Модули и форматы файлов | `docs/agents/modules.md` |
 | Тестирование и верификация | `docs/agents/testing.md` |
 | Стенд-эмулятор события (гонять бота без эмулятора) | `docs/agents/event-emulator.md` |
+| Админ-панель карт (read-only, `make admin`) | `docs/agents/map-admin.md` |
 | Исходники: происхождение и верификация | `src/README.md` |
 | Сборка installers | `build/README.md`, `Makefile` |
 
