@@ -208,6 +208,61 @@ def _centered_text(draw: 'ImageDraw.ImageDraw', text: 'str', box: 'tuple[float, 
     y = top + ((bottom - top) - (bottom_t - top_t)) / 2.0 - top_t
     draw.text((x, y), text, font=font, fill=fill)
 
+def _bar_text(name: 'str') -> 'str':
+    '''Регистр метки панели: короткие имена (<= 2 знака) — ВЕРХНИЙ регистр,
+    остальные — как в данных карты (как в игре; строчная «o» в «h2o» не
+    путается OCR с «0», и строка совпадает с выученным ключом 1:1).
+
+    Исключение — BAR_LABEL_HINTS: имена, которые OCR в разреженном окне
+    (1 активный слот из 3) стабильно читает неверно, рисуем как подсказка
+    (проверено build/_t015_case_test.py; бот матчит через normalise,
+    регистр не важен).'''
+
+    text = str(name).strip()
+    hint = BAR_LABEL_HINTS.get(text.lower())
+    if hint is not None:
+        return hint
+    if BAR_UPPER_SHORT and len(text) <= 2:
+        return text.upper()
+    return text
+
+def _bar_label(draw: 'ImageDraw.ImageDraw', text: 'str', box: 'tuple[float, float, float, float]', fill, max_size: 'int', word_gap: 'int' = 3):
+    '''Метка слота панели целей (T015): межсловный зазор, регистр — _bar_text.
+
+    OCR бота (ESLAV/PPOCRV5, fast-path) не читает строчные одиночные буквы
+    (воспроизведение — build/_t015_repro.py), поэтому короткие имена —
+    в верхнем регистре. Двусловные имена с узким зазором детект склеивает
+    («COATRACK»), а матчер бота после промаха по индексу кириллизирует
+    прочитанное (ocr.py match_targets), из-за чего подобие к латинскому
+    имени падает и строка отклоняется — зазор должен быть достаточен,
+    чтобы OCR читал слова раздельно.
+    '''
+
+    left, top, right, bottom = box
+    words = text.split(' ')
+    # Одиночная буква: крупнее (20 px детект читает «Z» как цифру «2», а
+    # в разреженных окнах (1-2 активных слота) детект её не находит).
+    single = len(words) == 1 and len(words[0]) == 1
+    size_cap = BAR_SINGLE_MAX if single else max_size
+    size = size_cap
+    while size > 8:
+        font = _font(size, bold=True)
+        widths = [draw.textlength(word, font=font) for word in words]
+        total = sum(widths) + word_gap * (len(words) - 1)
+        _, top_ref, _, bottom_ref = draw.textbbox((0, 0), 'Ag', font=font)
+        if total <= (right - left) * 0.92 and bottom_ref - top_ref <= size_cap:
+            break
+        size -= 1
+    font = _font(size, bold=True)
+    widths = [draw.textlength(word, font=font) for word in words]
+    total = sum(widths) + word_gap * (len(words) - 1)
+    _, top_ref, _, bottom_ref = draw.textbbox((0, 0), 'Ag', font=font)
+    y = top + ((bottom - top) - (bottom_ref - top_ref)) / 2.0 - top_ref
+    x = left + ((right - left) - total) / 2.0
+    for word in words:
+        draw.text((x, y), word, font=font, fill=fill)
+        x += draw.textlength(word, font=font) + word_gap
+
 # цвета (PIL: RGB)
 COLOR_BACKDROP = (16, 18, 24)
 COLOR_FRAME = (255, 255, 255)
@@ -216,8 +271,19 @@ COLOR_NEUTRAL_GRID = (74, 82, 100)
 COLOR_SPRITE = (94, 116, 158)
 COLOR_SPRITE_EDGE = (210, 220, 235)
 COLOR_ACTIVE = (47, 107, 255)    # красный канал 47 < 115 -> активный слот (бот)
-COLOR_REMOVED = (217, 65, 65)    # красный канал 217 >= 115 -> неактивный слот (бот)
 COLOR_LABEL = (255, 255, 255)
+# Панель целей: параметры, подгнанные под OCR бота (T015, см. build/_t015_bar_exp.py)
+# Подсказки OCR для конкретных имён: в разреженном окне (1 активный слот из 3,
+# позиция слота 0) детект+rec читает «trophy» как «tropy», а «spider» — как
+# «сspider» (кириллическое «с» с края кнопки); верхний регистр читается чисто
+# (T015, build/_t015_case_test.py). Матчер бота нормализует регистр.
+BAR_LABEL_HINTS = {'trophy': 'TROPHY', 'spider': 'SPIDER'}
+BAR_UPPER_SHORT = True        # имена <= 2 знаков рисовать в верхнем регистре
+BAR_WORD_GAP = 7              # px между словами (3 px детект склеивал: COATRACK)
+BAR_INACTIVE = (217, 65, 65)  # неактивный слот (R >= 115: бот не тапает)
+BAR_SLOT_RADIUS = 6           # радиус скругления слотов
+BAR_BUTTON_INSET_X = 0.06     # доля ширины слота, оставляемая за краями кнопки
+BAR_SINGLE_MAX = 28           # max size метки одиночной буквы (остальные — 20)
 
 class Renderer:
     '''Рендер сцены карты из состояния: перерисовка на каждый запрос screencap.'''
@@ -297,19 +363,20 @@ class Renderer:
         for row in range(rows):
             for column in range(3):
                 slot = row * 3 + column
-                x1 = int(round(bar_left + column * slot_w + slot_w * 0.03))
-                x2 = int(round(bar_left + (column + 1) * slot_w - slot_w * 0.03))
+                x1 = int(round(bar_left + column * slot_w + slot_w * BAR_BUTTON_INSET_X))
+                x2 = int(round(bar_left + (column + 1) * slot_w - slot_w * BAR_BUTTON_INSET_X))
                 y1 = int(round(bar_top + row * slot_h + slot_h * 0.14))
                 y2 = int(round(bar_top + (row + 1) * slot_h - slot_h * 0.14))
                 button = [x1, y1, x2, y2]
                 if slot < len(unremoved):
                     # активный слот: имя предмета, белая полоса-проба (14-34%) чистая
-                    draw.rounded_rectangle(button, radius=6, fill=COLOR_ACTIVE)
-                    _centered_text(draw, unremoved[slot].name, button, COLOR_LABEL, max_size=20)
+                    draw.rounded_rectangle(button, radius=BAR_SLOT_RADIUS, fill=COLOR_ACTIVE)
+                    _bar_label(draw, _bar_text(unremoved[slot].name), button, COLOR_LABEL,
+                               max_size=20, word_gap=BAR_WORD_GAP)
                 else:
                     # неактивный слот: ровный красный, БЕЗ текста — OCR не должен
                     # давать совпадений >= 0.82 (иначе бот не дойдёт до completion)
-                    draw.rounded_rectangle(button, radius=6, fill=COLOR_REMOVED)
+                    draw.rounded_rectangle(button, radius=BAR_SLOT_RADIUS, fill=BAR_INACTIVE)
 
     @staticmethod
     def _draw_stage_text(draw: 'ImageDraw.ImageDraw', stage_index: 'int', stage_count: 'int'):
