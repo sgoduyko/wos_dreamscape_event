@@ -1,8 +1,5 @@
 .venv/
-work/
-dist/
-installers/
-.*.stage/
 *.log
 # временные файлы прогонов/тестов (scratch-драйверы, скрины, TSV-сводки) — не коммитить
 _*
+# артефакты сборки — в корне репозитория: build-result/, build-temp/ (root .gitignore)

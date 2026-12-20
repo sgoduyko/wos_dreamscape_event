@@ -27,7 +27,7 @@
 Эталонная сборка exe из репо **не перезаписывается**: артефакты
 (`Dreamscape.exe`, `_internal/`, `adb.exe`) не трогаются. Но исходник
 **пересобирается**: `make build` (PyInstaller onedir + архив в
-`build/installers/`, см. `build/README.md`) — для каждой платформы на её
+`build-result/installers/`, см. `build/README.md`) — для каждой платформы на её
 собственной ОС. Для прямого запуска исходника нужен Python 3.12–3.14
 (используются PEP 701 f-strings) и зависимости из `_internal/`
 (cv2, numpy, rapidocr, onnxruntime, shapely, pyclipper, PIL, yaml).

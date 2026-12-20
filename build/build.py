@@ -5,9 +5,10 @@ PyInstaller не кросс-компилирует: каждая платфор�
 (make build-windows — на Windows, make build-macos — на macOS,
 make build-linux — на Linux).
 
-Результат:
-  build/dist/Dreamscape/            — onedir-приложение (Dreamscape + _internal)
-  build/installers/<имя>.zip|tar.gz — «установочник» (архив onedir)
+Результат (обе папки — в корне репозитория, в .gitignore):
+  build-result/dist/Dreamscape/             — onedir-приложение (Dreamscape + _internal)
+  build-result/installers/<имя>.zip|tar.gz  — «установочник» (архив onedir)
+Промежуточные файлы (PyInstaller workpath) — в build-temp/.
 
 Запуск:
   python build/build.py [--target auto|windows|macos|linux]
@@ -30,9 +31,11 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 BUILD = Path(__file__).resolve().parent
-DIST = BUILD / 'dist'
-WORK = BUILD / 'work'
-INSTALLERS = BUILD / 'installers'
+RESULT = REPO / 'build-result'  # итог сборки: onedir + архив
+TEMP = REPO / 'build-temp'      # промежуточные файлы сборки
+DIST = RESULT / 'dist'
+WORK = TEMP / 'work'
+INSTALLERS = RESULT / 'installers'
 APPNAME = 'Dreamscape'
 
 # Вывод всегда в UTF-8 (консоль Windows — CP866, при перенаправлении — локаль).

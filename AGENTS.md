@@ -5,7 +5,7 @@
 ## Что здесь есть (и чего НЕТ)
 
 - **Исходники бота есть: `src/`** (пакет `dreamscape_bot/` — ядро, разбито на модули; `dreamscape_app.py` — GUI), восстановлены из `Dreamscape.exe` (PyInstaller, Python 3.14, onedir) и верифицированы по байт-коду, данным и поведению — см. `src/README.md`. Изменение логики бота — править `src/`. `Dreamscape.exe` + `_internal/` — эталонная сборка «как было», не пересобирается в репо.
-- **Сборка installers из `src/`**: `build/` (PyInstaller onedir + архив), команды — `Makefile` (`make build`), документация — `build/README.md`.
+- **Сборка installers из `src/`**: билдер в `build/` (PyInstaller), результат — `build-result/` (onedir + архив), промежуточные файлы — `build-temp/` (обе папки в корне репо, в .gitignore); команды — `Makefile` (`make build`, `make clean`), документация — `build/README.md`.
 - **Стенд-эмулятор события: `event/`** — фейковое ADB-устройство `127.0.0.1:<port>`, рендерит сцену события и детерминированный hit-test; позволяет гонять неизменённый бот (`--serial 127.0.0.1:<port> --auto`) без BlueStacks (спецка `specs/001-event-emulator/`). Запуск: `make event MAP=market` (+ `make event-smoke`). Документация: `docs/agents/event-emulator.md`.
 - **Рабочая область — данные:** JSON-файлы в корне, `dreamscape-learned.json`, `dreamscape_ru_names.txt`, сцены `dreamscape_scenes/*.png`, карты `dreamscape_maps/` (папка на сцену: `scene.json` + `stage-NN.json` + `index.json`), логи в `logs/`.
 - `_internal/` — бандлы сторонних библиотек (cv2, numpy, onnxruntime, rapidocr, shapely, pyclipper, PIL, yaml). Это артефакт сборки: не редактировать, не «рефакторить», .py внутри — не наш код.

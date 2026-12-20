@@ -8,11 +8,11 @@
 
 ```
 make build          # собрать для ТЕКУЩЕЙ платформы
-make build-windows  # только на Windows  -> build/installers/Dreamscape-<версия>-windows-<арх>.zip
-make build-macos    # только на macOS    -> build/installers/...tar.gz (+ .dmg, если есть hdiutil)
-make build-linux    # только на Linux    -> build/installers/...tar.gz
+make build-windows  # только на Windows  -> build-result/installers/Dreamscape-<версия>-windows-<арх>.zip
+make build-macos    # только на macOS    -> build-result/installers/...tar.gz (+ .dmg, если есть hdiutil)
+make build-linux    # только на Linux    -> build-result/installers/...tar.gz
 make venv           # только создать/обновить build/.venv
-make clean          # удалить build/work, build/dist, build/installers
+make clean          # удалить build-result/, build-temp/ (артефакты сборки)
 make help           # список целей
 ```
 
@@ -49,7 +49,8 @@ make help           # список целей
 5. **adb**: Windows — копируются `adb.exe` + `AdbWin*.dll` из корня репо;
    macOS/Linux — бинарник `adb` из `vendor/adb/<platform>` или из PATH,
    кладётся как `adb.exe` (имя файла — то, что ищет `find_adb()`).
-6. **Архив** в `build/installers/`: содержимое onedir лежит в корне архива —
+6. **Архив** в `build-result/installers/`: содержимое onedir лежит в корне
+   архива —
    распакуйте рядом с игровыми данными (`dreamscape_scenes/`,
    `dreamscape-learned.json` и т.д.), как оригинальный `Dreamscape.exe`.
 
