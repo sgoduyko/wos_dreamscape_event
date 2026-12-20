@@ -47,4 +47,4 @@ make build        # собрать installers из src/ (см. build/README.md)
 
 ## Spec-Kit
 
-Установлен SDD-воркфлоу: команды `/speckit.constitution` → `/speckit.specify` → `/speckit.plan` → `/speckit.tasks` → `/speckit.implement` → `/speckit.converge` (`.opencode/commands/`), инфраструктура в `.specify/`. Конституция ещё не написана (шаблон-заглушка в `.specify/memory/constitution.md`) — начать с `/speckit.constitution`.
+Установлен SDD-воркфлоу: команды `/speckit.constitution` → `/speckit.specify` → `/speckit.plan` → `/speckit.tasks` → `/speckit.implement` → `/speckit.converge` (`.opencode/commands/`), инфраструктура в `.specify/`. Конституция **v1.0.0 ратифицирована** (2026-12-19, принципы I–V: data-only scope, runtime-совместимость, data fidelity, верификация до коммита, дисциплина документации) — `.specify/memory/constitution.md`.
