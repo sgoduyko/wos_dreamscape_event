@@ -9,8 +9,9 @@ BUILD    := $(PYTHON) build/build.py
 EVENT    ?= build/.venv/Scripts/python
 MAP      ?= market
 PORT     ?= 5553
+ADB      ?= adb.exe
 
-.PHONY: all build build-windows build-macos build-linux venv event event-smoke clean help
+.PHONY: all build build-windows build-macos build-linux venv event event-smoke adb-connect clean help
 
 all: build
 
@@ -35,6 +36,9 @@ event: ## стенд-эмулятор события (make event MAP=market PORT
 event-smoke: ## смоук стенда: 7 ADB-проверок без бота (make event-smoke PORT=5554)
 	$(EVENT) event/event_smoke.py --port $(PORT)
 
+adb-connect: ## ADB-подключение к стенду (make adb-connect PORT=5553)
+	$(ADB) connect 127.0.0.1:$(PORT)
+
 clean: ## убрать артефакты сборки (build-result/, build-temp/)
 	$(PYTHON) -c "import shutil, pathlib; [shutil.rmtree(pathlib.Path(p), ignore_errors=True) for p in ('build-result', 'build-temp')]"
 
@@ -46,5 +50,6 @@ help:
 	@echo "  venv           - только создать/обновить build/.venv"
 	@echo "  event          - стенд-эмулятор события (MAP=market, PORT=5553)"
 	@echo "  event-smoke    - смоук стенда: 7 ADB-проверок без бота (PORT=5553)"
+	@echo "  adb-connect    - ADB-подключение к стенду (PORT=5553)"
 	@echo "  clean          - удалить build-result/, build-temp/ (артефакты сборки)"
 	@echo "варианты: make build VERSION=1.2.0, make build PYTHON=python"
