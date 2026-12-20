@@ -57,8 +57,8 @@ python src\dreamscape_bot.py --serial 127.0.0.1:5553 --auto
 
 | Строка | Когда |
 |---|---|
-| `Screen layout calibrated: vertical offset ±0px.` | калибровка (offset 0 — рамка точно в reference) |
-| `Карта определена по картинке (NN%): market; экран 720 x 1280. Автоклик включён.` | arming по сходству (или `по названиям предметов` — фолбэк) |
+| `Screen layout calibrated: vertical offset ±Npx.` | калибровка (на стенде детерминированно `+2px` — рамка рендера в 2px от reference; бот компенсирует смещение, все тапы — в цель) |
+| `Карта определена по картинке (NN%): Market (Season 2); экран 720 x 1280. Автоклик включён.` | arming по сходству (или `по названиям предметов` — фолбэк) |
 | `Tap round K (total M): a, b, c` | раунды кликов |
 | `  Already found, not tapped again:` | цель уже убрана, повторный клик подавлен |
 | `Stage N complete: M tap rounds. Waiting for the next stage...` | этап пройден |
