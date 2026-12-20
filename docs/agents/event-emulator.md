@@ -35,9 +35,12 @@ COMPLETED); `1` — ошибка (порт занят, карта не найд�
 `2` — ошибка аргументов.
 
 Стенд должен быть виден в `adb devices` (оттуда его читают и CLI-бот, и
-GUI): TCP-устройство появляется в списке только после `adb connect` —
-`make adb-connect PORT=5553` (или `.\adb.exe connect 127.0.0.1:5553`).
-Бот `src/` сам не подключает serial (исключение — GUI при старте воркера).
+GUI): TCP-устройство появляется в списке только после `adb connect`.
+Стенд сам делает этот коннект сразу после bind+listen (FR-009,
+best-effort, adb.exe из корня репо) — обычно ничего делать не нужно.
+Вручную (в т.ч. после перезапуска adb-сервера): `make adb-connect PORT=5553`
+(или `.\adb.exe connect 127.0.0.1:5553`). Бот `src/` сам не подключает
+serial (исключение — GUI при старте воркера).
 
 Бот (без изменений) против стенда:
 
@@ -51,7 +54,9 @@ python src/dreamscape_bot/__main__.py --serial 127.0.0.1:5553 --auto --map marke
 
 Стенд говорит ADB wire-протоколом (handshake `A_CNXN`, баннер
 `product/model=DreamscapeStand`, features `shell_v2,cmd,stat_v2,ls_v2`;
-одна активная сессия adb-server, flow control WRTE→OKAY, чанки ≤ 64 КБ).
+одна активная adb-сессия — новое соединение с CNXN закрывает старое,
+мусор без рукопожатия отклоняется, активную не трогает; flow control
+WRTE→OKAY, чанки ≤ 64 КБ).
 Контракт: `specs/001-event-emulator/contracts/adb-device.md`.
 
 | Сервис (OPEN) | Ответ |
@@ -139,7 +144,7 @@ offline — следующий `adb connect` переподключит при �
 | Симптом | Причина / решение |
 |---|---|
 | `failed to connect` | стенд не запущен или другой порт |
-| `device offline` | стенд перезапускался — `adb connect` заново |
+| `device offline` | стенд перезапускался или перезапустили adb-сервер — стенд коннектится сам при запуске (FR-009); если нет — `make adb-connect PORT=<port>` |
 | бот: `Several ADB devices are connected...` | подключены реальные устройства — `--serial 127.0.0.1:5553` обязателен |
 | `Карта определена ... выбрана вручную` | сходство/названия не сработали — сравнить рендер с эталонной сценой (дебаг: `--debug` бота) |
 | цикл `Two taps did not remove the target X...` | тап мимо hit-box — проверить расстановку/проценты (лог стенда: hit/miss) |

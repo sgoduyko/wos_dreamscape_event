@@ -6,6 +6,9 @@
   * exec:screencap -p      -> PNG 720x1280 текущей сцены (scene_render.py)
   * shell input tap X Y    -> детерминированный hit-test (R9), предмет убран
   * прочие сервисы         -> немедленный CLSE
+  * авто-регистрация в adb-сервере: после bind+listen стенд сам делает
+    `adb connect 127.0.0.1:<port>` (best-effort, adb.exe из корня репо),
+    чтобы сразу быть в `adb devices` у бота/GUI
 
 Состояние — только в памяти процесса (R11): стенд ничего не пишет в данные
 репо (FR-005); журнал сессии — logs/event-<ts>.log (UTF-8), статусы консоли
@@ -22,9 +25,11 @@ adb-device.md (апробирован против adb.exe 37.0.1, research.md R
 from __future__ import annotations
 
 import argparse
+import os
 import re
 import socket
 import struct
+import subprocess
 import sys
 import threading
 import time
@@ -372,12 +377,14 @@ class _Stream:
 class AdbConnection:
     '''Одна adb-сессия: CNXN-рукопожатие, стримы, OKAY-пейсинг (§1-§4).'''
 
-    def __init__(self, sock: 'socket.socket', state: 'EventState', log: 'SessionLog'):
+    def __init__(self, sock: 'socket.socket', state: 'EventState', log: 'SessionLog',
+                 on_handshake: 'Callable[[AdbConnection], None] | None' = None):
         self.sock = sock
         self.state = state
         self.log = log
         self._streams: 'dict[int, _Stream]' = {}
         self._next_id = 1
+        self._on_handshake = on_handshake
 
     def run(self) -> 'None':
         try:
@@ -389,6 +396,8 @@ class AdbConnection:
                 return
             self.log.info('adb: рукопожатие CNXN получено, отвечаем баннером')
             self._send(A_CNXN, A_VERSION, 0x00100000, DEVICE_BANNER)
+            if self._on_handshake is not None:
+                self._on_handshake(self)
             while True:
                 self.sock.settimeout(IDLE_TIMEOUT)
                 self._dispatch(self._recv_frame())
@@ -556,7 +565,8 @@ class AdbConnection:
 
 class AdbServer:
     '''TCP-слушатель 127.0.0.1:<port>; одна активная adb-сессия (§1: новое
-    соединение закрывает старое).'''
+    adb-соединение с CNXN закрывает старое; соединение без рукопожатия —
+    мусор, закрывается само и активную сессию не трогает).'''
 
     def __init__(self, port: 'int', state: 'EventState', log: 'SessionLog'):
         self.port = port
@@ -565,6 +575,7 @@ class AdbServer:
         self.stop_event = threading.Event()
         self._listener: 'socket.socket | None' = None
         self._connection: 'AdbConnection | None' = None
+        self._claim_lock = threading.Lock()
         self._winddown = threading.Event()
         self._thread = threading.Thread(target=self._accept_loop, name='event-adb', daemon=True)
 
@@ -588,23 +599,34 @@ class AdbServer:
             except OSError:
                 break
             self.log.info(f'adb: новое соединение от {addr[0]}:{addr[1]}')
-            previous = self._connection
-            if previous is not None:
-                self.log.info('adb: новое соединение закрывает старое')
-                previous.stop()
-            connection = AdbConnection(conn, self.state, self.log)
-            self._connection = connection
+            connection = AdbConnection(conn, self.state, self.log,
+                                       on_handshake=self._claim)
             # сессия в отдельном потоке: зависший recv мёртвого хоста не должен
-            # блокировать accept (сервер adb повторяет соединение)
+            # блокировать accept (сервер adb повторяет соединение). Старую
+            # сессию закрываем только в _claim (после CNXN), иначе порт-проба
+            # (смоук wait_for_port, сканер) роняла бы активный adb-транспорт.
             threading.Thread(target=self._run_session, args=(connection,),
                              name=f'event-adb-{addr[1]}', daemon=True).start()
             if self._winddown.is_set():
                 self.stop()
 
+    def _claim(self, connection: 'AdbConnection') -> 'None':
+        '''Новая adb-сессия (CNXN получен) занимает место: старая закрывается
+        (§1). Вызывается из потока сессии; мусорные соединения сюда не
+        доходят (run() их закрывает до колбэка).'''
+
+        with self._claim_lock:
+            previous = self._connection
+            if previous is not None and previous is not connection:
+                self.log.info('adb: новое adb-соединение (CNXN) закрывает старое')
+                previous.stop()
+            self._connection = connection
+
     def _run_session(self, connection: 'AdbConnection') -> 'None':
         connection.run()
-        if self._connection is connection:
-            self._connection = None
+        with self._claim_lock:
+            if self._connection is connection:
+                self._connection = None
 
     def begin_once_winddown(self, grace: 'float') -> 'None':
         '''--once после COMPLETED: не принимать новых, уйти через grace секунд
@@ -627,8 +649,11 @@ class AdbServer:
                 self._listener.close()
             except OSError:
                 pass
-        if self._connection is not None:
-            self._connection.stop()
+        with self._claim_lock:
+            current = self._connection
+            self._connection = None
+        if current is not None:
+            current.stop()
 
     def wait(self) -> 'None':
         self._thread.join()
@@ -683,6 +708,46 @@ def build_arg_parser() -> 'argparse.ArgumentParser':
     return parser
 
 
+def register_with_adb_server(log: 'SessionLog', port: 'int') -> 'None':
+    '''Best-effort `adb connect 127.0.0.1:<port>` после bind+listen:
+    TCP-устройство появляется в `adb devices` (и в списках бота/GUI)
+    только после коннекта, а `make event` не может сделать это сама —
+    цель держит стенд в переднем плане ради Ctrl+C.
+
+    Перед коннектом — `adb disconnect` того же seriala (best-effort):
+    после остановки стенда adb-сервер держит транспорт как `offline`,
+    и `adb connect` отвечает "already connected", не перезванивая —
+    устройство зависло бы offline (проверено прогоном 2026-12-20).
+
+    Не останавливает стенд при неудаче: adb.exe может отсутствовать
+    (автономный запуск стенда) или сервер — занят. Ручной вариант:
+    `make adb-connect PORT=<port>` (то же после перезапуска adb-сервера).'''
+
+    adb = ROOT / 'adb.exe'
+    if not adb.is_file():
+        log.info(f'adb: {adb.name} не найден в корне репо, авто-коннект '
+                 f'пропущен (вручную: make adb-connect PORT={port})')
+        return
+    flags = 0x08000000 if os.name == 'nt' else 0
+    try:
+        subprocess.run([str(adb), 'disconnect', f'127.0.0.1:{port}'],
+                       capture_output=True, text=True, timeout=15,
+                       creationflags=flags)
+    except (OSError, subprocess.TimeoutExpired):
+        pass  # serial не зарегистрирован — нормально
+    try:
+        result = subprocess.run(
+            [str(adb), 'connect', f'127.0.0.1:{port}'],
+            capture_output=True, text=True, timeout=15,
+            creationflags=flags)
+        lines = (result.stdout or '').strip().splitlines()
+        detail = lines[0] if lines else f'rc={result.returncode}'
+        log.info(f'adb connect 127.0.0.1:{port}: {detail}')
+    except (OSError, subprocess.TimeoutExpired) as exc:
+        log.info(f'adb connect 127.0.0.1:{port}: ошибка ({exc}); '
+                 f'вручную: make adb-connect PORT={port}')
+
+
 def main(argv: 'list[str] | None' = None) -> 'int':
     # CP866-консоль (R12): независимо от текущей кодовой страницы
     for stream in (sys.stdout, sys.stderr):
@@ -724,6 +789,8 @@ def main(argv: 'list[str] | None' = None) -> 'int':
         return 1
     if args.once:
         state._once_callback = lambda: server.begin_once_winddown(ONCE_GRACE_SECONDS)
+    # 2b. авто-регистрация в adb-сервере (best-effort, см. register_with_adb_server)
+    register_with_adb_server(log, args.port)
     # 3. окно сцены (FR-008; вспомогательный компонент)
     window = None
     if not args.no_window:
