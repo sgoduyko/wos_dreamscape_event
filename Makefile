@@ -9,6 +9,7 @@ BUILD    := $(PYTHON) build/build.py
 EVENT    ?= build/.venv/Scripts/python
 MAP      ?= market
 PORT     ?= 5553
+EVENT_LANG ?= ru
 ADB      ?= adb.exe
 
 .PHONY: all build build-windows build-macos build-linux venv event event-smoke adb-connect clean help
@@ -30,11 +31,11 @@ build-linux: ## Linux (только на Linux)
 venv: ## только создать/обновить build/.venv
 	$(BUILD) --ensure-venv
 
-event: ## стенд-эмулятор события (make event MAP=market PORT=5553)
-	$(EVENT) event/event_emulator.py --map $(MAP) --port $(PORT)
+event: ## стенд-эмулятор события (make event MAP=market PORT=5553 EVENT_LANG=ru)
+	$(EVENT) event/event_emulator.py --map $(MAP) --port $(PORT) --lang $(EVENT_LANG)
 
 event-smoke: ## смоук стенда: 7 ADB-проверок без бота (make event-smoke PORT=5554)
-	$(EVENT) event/event_smoke.py --port $(PORT)
+	$(EVENT) event/event_smoke.py --port $(PORT) --lang $(EVENT_LANG)
 
 adb-connect: ## ADB-подключение к стенду (make adb-connect PORT=5553)
 	$(ADB) connect 127.0.0.1:$(PORT)
@@ -48,7 +49,7 @@ help:
 	@echo "  build-macos    - macOS (только на macOS)"
 	@echo "  build-linux    - Linux (только на Linux)"
 	@echo "  venv           - только создать/обновить build/.venv"
-	@echo "  event          - стенд-эмулятор события (MAP=market, PORT=5553)"
+	@echo "  event          - стенд-эмулятор события (MAP=market, PORT=5553, EVENT_LANG=ru|en)"
 	@echo "  event-smoke    - смоук стенда: 7 ADB-проверок без бота (PORT=5553)"
 	@echo "  adb-connect    - ADB-подключение к стенду (PORT=5553)"
 	@echo "  clean          - удалить build-result/, build-temp/ (артефакты сборки)"

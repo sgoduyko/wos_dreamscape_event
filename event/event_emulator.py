@@ -6,6 +6,7 @@
   * exec:screencap -p      -> PNG 720x1280 текущей сцены (scene_render.py)
   * shell input tap X Y    -> детерминированный hit-test (R9), предмет убран
   * прочие сервисы         -> немедленный CLSE
+  * язык подписок сцены    -> --lang ru (def; из dreamscape_ru_names.txt) | en
   * авто-регистрация в adb-сервере: после bind+listen стенд сам делает
     `adb connect 127.0.0.1:<port>` (best-effort, adb.exe из корня репо),
     чтобы сразу быть в `adb devices` у бота/GUI
@@ -46,6 +47,7 @@ from scene_render import (  # noqa: E402
     load_coord_overrides,
     load_learned,
     load_maps,
+    load_ru_names,
     normalise,
 )
 
@@ -698,6 +700,8 @@ def build_arg_parser() -> 'argparse.ArgumentParser':
                         help='карта: id (напр. market), имя/фрагмент или номер solo, как у --map бота')
     parser.add_argument('--port', type=int, default=5553,
                         help='TCP-порт на 127.0.0.1 (def 5553)')
+    parser.add_argument('--lang', choices=('ru', 'en'), default='ru',
+                        help='язык подписок сцены: ru (def; dreamscape_ru_names.txt) или en')
     parser.add_argument('--once', action='store_true',
                         help='выйти (rc=0) после завершения всех этапов')
     parser.add_argument('--no-window', action='store_true',
@@ -774,10 +778,15 @@ def main(argv: 'list[str] | None' = None) -> 'int':
         return 1
     log = SessionLog(ROOT / 'logs')
     log.info(f'Эмулятор события: карта {scene.id} ({scene.name}), порт {args.port}, '
-             f'serial 127.0.0.1:{args.port}')
+             f'serial 127.0.0.1:{args.port}, язык {args.lang}')
     if args.ghost:
         log.info(f'--ghost {args.ghost!r}: dev-режим прогона обучения (US3)')
-    renderer = Renderer(scene, ROOT)
+    # FR-010: русские подписки (только чтение dreamscape_ru_names.txt, FR-005);
+    # бот матчит их через RU_NAMES в индексе match_targets.
+    ru_names = load_ru_names(ROOT / 'dreamscape_ru_names.txt')
+    if args.lang == 'ru':
+        log.info(f'переводы загружены: {len(ru_names)} имён из dreamscape_ru_names.txt')
+    renderer = Renderer(scene, ROOT, lang=args.lang, ru_names=ru_names)
     state = EventState(scene, renderer, log, ghost=args.ghost)
     # 2. bind + listen
     server = AdbServer(args.port, state, log)

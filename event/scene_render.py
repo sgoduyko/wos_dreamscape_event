@@ -29,7 +29,11 @@ SCREEN_W, SCREEN_H = 720, 1280
 SCALE = 0.625
 X_SHIFT = (SCREEN_W - REF_W * SCALE) / 2  # 69.375
 
-COMPLETION_PHRASE = 'All items found!'
+# Фразы по языкам сцены (FR-010): бот понимает и те, и другие
+# (src/dreamscape_bot/targets.py stage_completion_visible; read_stage_number
+# парсит «N-M» без привязки к слову «Stage/Стадия»).
+COMPLETION_PHRASES = {'ru': 'Все предметы найдены!', 'en': 'All items found!'}
+STAGE_WORDS = {'ru': 'Стадия', 'en': 'Stage'}
 SPRITE_SIZE = 56  # ~90 reference-px * 0.625
 
 # normalise: дословно src/dreamscape_bot/names.py (чтение, FR-005)
@@ -156,6 +160,30 @@ def load_learned(path: 'Path') -> 'dict[str, dict[str, tuple[float, float]]]':
         if entry:
             learned[str(map_id)] = entry
     return learned
+
+def load_ru_names(path: 'Path') -> 'dict[str, str]':
+    '''dreamscape_ru_names.txt (только чтение, FR-005):
+    {normalise(англ. имя): первый русский вариант}.
+
+    Тот же формат, что читает бот (src/dreamscape_bot/names.py); бот матчит
+    русские метки сцены через RU_NAMES в build_name_index, поэтому нарисованная
+    метка должна совпадать с вариантом из файла 1:1 (тот же normalise).
+    Нет файла → пустой словарь (все метки — английские имена карт).
+    '''
+
+    mapping: 'dict[str, str]' = {}
+    if not path.is_file():
+        return mapping
+    for line in path.read_text(encoding='utf-8-sig').splitlines():
+        line = line.strip()
+        if not line or line.startswith('#') or '=' not in line:
+            continue
+        english, variants = line.split('=', 1)
+        key = normalise(english)
+        first = variants.split(';')[0].strip()
+        if key and first:
+            mapping.setdefault(key, first)
+    return mapping
 
 def find_background(scenes_dir: 'Path', map_id: 'str') -> 'Path | None':
     '''Захваченная сцена-фон: <map_id>.png, <map_id>__2.png, ... (первый найденный).'''
@@ -288,8 +316,11 @@ BAR_SINGLE_MAX = 28           # max size метки одиночной букв�
 class Renderer:
     '''Рендер сцены карты из состояния: перерисовка на каждый запрос screencap.'''
 
-    def __init__(self, scene: 'SceneData', root: 'Path'):
+    def __init__(self, scene: 'SceneData', root: 'Path', lang: 'str' = 'ru',
+                 ru_names: 'dict[str, str] | None' = None):
         self.scene = scene
+        self.lang = lang
+        self.ru_names = ru_names if ru_names is not None else {}
         self.background = None
         background_path = find_background(root / 'dreamscape_scenes', scene.id)
         if background_path is not None:
@@ -300,6 +331,16 @@ class Renderer:
                 self.background_pos = (left, top)
             except OSError:
                 self.background = None
+
+    def label_for(self, name: 'str') -> 'str':
+        '''Метка предмета в языке стенда (FR-010): ru — первый вариант из
+        dreamscape_ru_names.txt (есть в индексе бота), en/нет перевода —
+        имя из данных карты. Буквенные предметы ('w' и т.п.) без перевода
+        рисуются как есть.'''
+
+        if self.lang == 'ru':
+            return self.ru_names.get(normalise(name), name)
+        return name
 
     def render(self, items: 'list', stage_index: 'int', stage_count: 'int', completed: 'bool') -> 'bytes':
         '''items: объекты с .name/.x_pct/.y_pct/.removed; PNG 720x1280.'''
@@ -336,9 +377,10 @@ class Renderer:
             half = SPRITE_SIZE / 2.0
             draw.rounded_rectangle([int(cx - half), int(cy - half), int(cx + half), int(cy + half)],
                                    radius=8, fill=COLOR_SPRITE, outline=COLOR_SPRITE_EDGE, width=2)
-            font = _fit_font(draw, item.name, SPRITE_SIZE * 2.2, max_size=15, bold=False)
-            left_t, top_t, right_t, bottom_t = draw.textbbox((0, 0), item.name, font=font)
-            draw.text((cx - (right_t - left_t) / 2.0, cy + half + 3), item.name,
+            label = self.label_for(item.name)
+            font = _fit_font(draw, label, SPRITE_SIZE * 2.2, max_size=15, bold=False)
+            left_t, top_t, right_t, bottom_t = draw.textbbox((0, 0), label, font=font)
+            draw.text((cx - (right_t - left_t) / 2.0, cy + half + 3), label,
                       font=font, fill=COLOR_LABEL)
         self._draw_frame(draw)
 
@@ -371,23 +413,23 @@ class Renderer:
                 if slot < len(unremoved):
                     # активный слот: имя предмета, белая полоса-проба (14-34%) чистая
                     draw.rounded_rectangle(button, radius=BAR_SLOT_RADIUS, fill=COLOR_ACTIVE)
-                    _bar_label(draw, _bar_text(unremoved[slot].name), button, COLOR_LABEL,
-                               max_size=20, word_gap=BAR_WORD_GAP)
+                    _bar_label(draw, _bar_text(self.label_for(unremoved[slot].name)), button,
+                               COLOR_LABEL, max_size=20, word_gap=BAR_WORD_GAP)
                 else:
                     # неактивный слот: ровный красный, БЕЗ текста — OCR не должен
                     # давать совпадений >= 0.82 (иначе бот не дойдёт до completion)
                     draw.rounded_rectangle(button, radius=BAR_SLOT_RADIUS, fill=BAR_INACTIVE)
 
-    @staticmethod
-    def _draw_stage_text(draw: 'ImageDraw.ImageDraw', stage_index: 'int', stage_count: 'int'):
+    def _draw_stage_text(self, draw: 'ImageDraw.ImageDraw', stage_index: 'int', stage_count: 'int'):
         left, top, _, _ = ref_rect_to_screen(STAGE_TEXT_RECT)
-        text = f'Stage {stage_index + 1}-{stage_count}' if stage_count else 'Stage 1'
+        word = STAGE_WORDS[self.lang]
+        text = f'{word} {stage_index + 1}-{stage_count}' if stage_count else f'{word} 1'
         draw.text((int(left) + 10, int(top) + 8), text, font=_font(24), fill=(235, 235, 235))
 
-    @staticmethod
-    def _apply_completion(image: 'Image.Image') -> 'Image.Image':
+    def _apply_completion(self, image: 'Image.Image') -> 'Image.Image':
         '''Полноэкранный оверлей completion: тёмная вуаль + крупная фраза.'''
 
+        phrase = COMPLETION_PHRASES[self.lang]
         left, top, right, bottom = scene_frame()
         overlay = Image.new('RGBA', (SCREEN_W, SCREEN_H), (0, 0, 0, 0))
         ImageDraw.Draw(overlay).rectangle([left + 2, top + 2, right - 2, bottom - 2],
@@ -395,9 +437,9 @@ class Renderer:
         merged = Image.alpha_composite(image.convert('RGBA'), overlay).convert('RGB')
         draw = ImageDraw.Draw(merged)
         font = _font(52)
-        left_t, top_t, right_t, bottom_t = draw.textbbox((0, 0), COMPLETION_PHRASE, font=font)
+        left_t, top_t, right_t, bottom_t = draw.textbbox((0, 0), phrase, font=font)
         x = (SCREEN_W - (right_t - left_t)) / 2.0
         y = SCREEN_H * 0.42
-        draw.text((x + 3, y + 3), COMPLETION_PHRASE, font=font, fill=(20, 20, 20))
-        draw.text((x, y), COMPLETION_PHRASE, font=font, fill=(255, 255, 255))
+        draw.text((x + 3, y + 3), phrase, font=font, fill=(20, 20, 20))
+        draw.text((x, y), phrase, font=font, fill=(255, 255, 255))
         return merged

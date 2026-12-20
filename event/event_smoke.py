@@ -138,6 +138,8 @@ def main() -> 'int':
     parser = argparse.ArgumentParser(description='Смоук ADB-поверхности стенда события (без бота).')
     parser.add_argument('--port', type=int, default=5553, help='TCP-порт стенда (def 5553)')
     parser.add_argument('--map', default=None, help='карта стенда (def: первая solo с 3+ предметами)')
+    parser.add_argument('--lang', choices=('ru', 'en'), default=None,
+                        help='язык подписок стенда (def: как у стенда — ru)')
     args = parser.parse_args()
     port = args.port
     serial = f'127.0.0.1:{port}'
@@ -185,10 +187,12 @@ def main() -> 'int':
     stand_log = ROOT / 'logs' / 'event-smoke-stand.log'
     stand_log.parent.mkdir(parents=True, exist_ok=True)
     stand_log_file = stand_log.open('w', encoding='utf-8')
-    stand = subprocess.Popen(
-        [sys.executable, str(ROOT / 'event' / 'event_emulator.py'),
-         '--map', scene.id, '--port', str(port), '--no-window'],
-        cwd=ROOT, stdout=stand_log_file, stderr=subprocess.STDOUT)
+    stand_args = [sys.executable, str(ROOT / 'event' / 'event_emulator.py'),
+                  '--map', scene.id, '--port', str(port), '--no-window']
+    if args.lang:
+        stand_args += ['--lang', args.lang]
+    stand = subprocess.Popen(stand_args,
+                             cwd=ROOT, stdout=stand_log_file, stderr=subprocess.STDOUT)
     port_up = wait_for_port(port, PORT_WAIT_SECONDS) and stand.poll() is None
     check(1, f'стенд поднят: карта {scene.id}, {len(centers)} предметов, порт {port}',
           port_up,

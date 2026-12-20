@@ -11,21 +11,23 @@ quickstart.md). Код — `event/event_emulator.py` (ADB-транспорт + �
 состояний), `event/scene_render.py` (геометрия + рендер), `event/event_smoke.py`
 (смоук без бота). Все данные репозитория читаются только (FR-005): карты из
 `dreamscape_maps/`, фоны из `dreamscape_scenes/`, координаты из
-`dreamscape-learned.json`, переопределения — из `src/dreamscape_bot/maps.py` (AST).
+`dreamscape-learned.json`, русские подписки — из `dreamscape_ru_names.txt`,
+переопределения — из `src/dreamscape_bot/maps.py` (AST).
 
 ## Запуск
 
 ```
-make event MAP=market [PORT=5553]     # стенд (дефолт market/5553)
-make event-smoke [PORT=5554]          # смоук ADB-поверхности без бота
+make event MAP=market [PORT=5553] [EVENT_LANG=ru]  # стенд (дефолт market/5553/ru)
+make event-smoke [PORT=5554]                       # смоук ADB-поверхности без бота
 ```
 
-Эквивалент напрямую: `build/.venv/Scripts/python event/event_emulator.py --map <id> [--port N] [--once] [--no-window] [--ghost LABEL]`.
+Эквивалент напрямую: `build/.venv/Scripts/python event/event_emulator.py --map <id> [--port N] [--lang ru|en] [--once] [--no-window] [--ghost LABEL]`.
 
 | Флаг | Значение |
 |---|---|
 | `--map <mapId>` | (обяз.) id карты из `MAPS`; имя/фрагмент, как `--map` бота |
 | `--port N` | TCP-порт на 127.0.0.1, дефолт `5553` |
+| `--lang ru\|en` | язык подписок сцены (имена в target-bar/под спрайтами, «Стадия/Stage», completion). Дефолт `ru`: имена берутся из `dreamscape_ru_names.txt` (первый вариант, только чтение). `en` — имена из данных карты. Бот матчит оба языка (индекс `build_name_index` двуязычный, completion-фразы и парсинг «N-M» — тоже) |
 | `--once` | выйти (rc=0) после завершения всех этапов (автопрогоны) |
 | `--no-window` | headless: без окна сцены (событие работает так же, FR-008) |
 | `--ghost LABEL` | dev-режим US3: добавить предмет без координат (стенд расставит его по сетке, R9) |
