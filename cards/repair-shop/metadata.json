@@ -1,0 +1,246 @@
+{
+  "id": "repair-shop",
+  "name": "Repair Shop",
+  "season": 4,
+  "coop": false,
+  "origin": "base",
+  "order": 21,
+  "images": [],
+  "stages": [
+    {
+      "file": "stage-01.json",
+      "items": [
+        "mouse",
+        "rope",
+        "saw",
+        "screwdriver"
+      ]
+    },
+    {
+      "file": "stage-02.json",
+      "items": [
+        "mouse",
+        "rope",
+        "saw",
+        "screwdriver",
+        "spider web"
+      ]
+    },
+    {
+      "file": "stage-03.json",
+      "items": [
+        "candle",
+        "lion wall art",
+        "screwdriver",
+        "spider web",
+        "stool"
+      ]
+    },
+    {
+      "file": "stage-04.json",
+      "items": [
+        "chain",
+        "lion wall art",
+        "rope",
+        "saw",
+        "spider web",
+        "stool",
+        "toolbox",
+        "vase"
+      ]
+    },
+    {
+      "file": "stage-05.json",
+      "items": [
+        "candle",
+        "lion wall art",
+        "mouse",
+        "pipe",
+        "screwdriver",
+        "spider web",
+        "stool",
+        "tire tracks",
+        "trophy"
+      ]
+    },
+    {
+      "file": "stage-06.json",
+      "items": [
+        "boomerang",
+        "bucket",
+        "candle",
+        "chain",
+        "clock",
+        "gloves",
+        "handkerchief",
+        "helmet",
+        "mouse",
+        "saw",
+        "spider web",
+        "sword",
+        "tire tracks",
+        "trophy"
+      ]
+    },
+    {
+      "file": "stage-07.json",
+      "items": [
+        "boomerang",
+        "bucket",
+        "clock",
+        "gloves",
+        "goggles",
+        "handkerchief",
+        "helmet",
+        "lion wall art",
+        "meteor",
+        "saw",
+        "screwdriver",
+        "stool",
+        "trophy",
+        "wall light"
+      ]
+    },
+    {
+      "file": "stage-08.json",
+      "items": [
+        "bird",
+        "bucket",
+        "diamond",
+        "helmet",
+        "lion wall art",
+        "magnifier",
+        "rope",
+        "sledgehammer",
+        "spider web",
+        "stamp",
+        "sword",
+        "tire tracks",
+        "vase",
+        "wall light"
+      ]
+    },
+    {
+      "file": "stage-09.json",
+      "items": [
+        "banner",
+        "boots",
+        "brush",
+        "lightning",
+        "pliers",
+        "spring"
+      ]
+    },
+    {
+      "file": "stage-10.json",
+      "items": [
+        "cloud",
+        "scroll",
+        "spring",
+        "sun",
+        "water drop"
+      ]
+    },
+    {
+      "file": "stage-11.json",
+      "items": [
+        "axe",
+        "crate",
+        "fire extinguisher",
+        "magnet",
+        "moon",
+        "tea set",
+        "triangle",
+        "water drop"
+      ]
+    },
+    {
+      "file": "stage-12.json",
+      "items": [
+        "boots",
+        "brush",
+        "feather",
+        "glass bottle",
+        "pliers",
+        "tea set",
+        "triangle",
+        "wrench"
+      ]
+    }
+  ],
+  "items": [
+    "axe",
+    "banner",
+    "bird",
+    "boomerang",
+    "boots",
+    "brush",
+    "bucket",
+    "candle",
+    "chain",
+    "clock",
+    "cloud",
+    "crate",
+    "diamond",
+    "feather",
+    "fire extinguisher",
+    "flame",
+    "glass bottle",
+    "gloves",
+    "goggles",
+    "handkerchief",
+    "helmet",
+    "lightning",
+    "lion wall art",
+    "magnet",
+    "magnifier",
+    "meteor",
+    "moon",
+    "mouse",
+    "pipe",
+    "pliers",
+    "rope",
+    "saw",
+    "screwdriver",
+    "scroll",
+    "sledgehammer",
+    "spider web",
+    "spring",
+    "stamp",
+    "stool",
+    "sun",
+    "sword",
+    "tea set",
+    "tire tracks",
+    "toolbox",
+    "triangle",
+    "trophy",
+    "vase",
+    "wall light",
+    "water drop",
+    "wrench"
+  ],
+  "items_without_coords": [],
+  "stats": {
+    "base_file": 48,
+    "override": 1,
+    "learned": 1,
+    "unified": 50,
+    "conflicts": 0,
+    "merged_aliases": 0
+  },
+  "conflicts": [],
+  "merged_aliases": [],
+  "review": [],
+  "generated": {
+    "date": "2026-12-20",
+    "tool": "admin/build_cards.py",
+    "coordinate_system": "percents of the scene region (SCENE_RECT)",
+    "priority": "learned > override > base (runtime), overridden by DECISIONS",
+    "sources": {
+      "base_file": "dreamscape_maps/repair-shop/scene.json",
+      "override": "src/dreamscape_bot/maps.py COORD_OVERRIDES",
+      "learned": "dreamscape-learned.json"
+    }
+  }
+}

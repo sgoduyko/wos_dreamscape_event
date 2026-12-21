@@ -1,0 +1,188 @@
+{
+  "id": "garden-season-5",
+  "name": "Garden (Season 5)",
+  "season": 5,
+  "coop": false,
+  "origin": "base",
+  "order": 0,
+  "images": [
+    "garden-season-5.png"
+  ],
+  "stages": [
+    {
+      "file": "stage-01.json",
+      "items": [
+        "ball",
+        "balloon",
+        "camera",
+        "corn",
+        "feather",
+        "map"
+      ]
+    },
+    {
+      "file": "stage-02.json",
+      "items": [
+        "ball",
+        "balloon",
+        "butterfly",
+        "feather",
+        "map",
+        "rubber duck",
+        "wing"
+      ]
+    },
+    {
+      "file": "stage-03.json",
+      "items": [
+        "ball",
+        "balloon",
+        "butterfly",
+        "camera",
+        "rubber duck",
+        "starfish",
+        "sunflower",
+        "wing"
+      ]
+    },
+    {
+      "file": "stage-04.json",
+      "items": [
+        "balloon",
+        "butterfly",
+        "camera",
+        "corn",
+        "drifting bottle",
+        "feather",
+        "scarf",
+        "spider web",
+        "wing"
+      ]
+    },
+    {
+      "file": "stage-05.json",
+      "items": [
+        "ball",
+        "balloon",
+        "butterfly",
+        "camera",
+        "corn",
+        "drifting bottle",
+        "feather",
+        "map",
+        "rubber duck",
+        "scarf",
+        "sunflower",
+        "wing"
+      ]
+    }
+  ],
+  "items": [
+    "ball",
+    "balloon",
+    "bell",
+    "butterfly",
+    "camera",
+    "corn",
+    "drifting bottle",
+    "feather",
+    "map",
+    "rubber duck",
+    "scarf",
+    "spider web",
+    "starfish",
+    "sunflower",
+    "wing",
+    "плавучая бутылка"
+  ],
+  "items_without_coords": [],
+  "stats": {
+    "base_file": 13,
+    "override": 1,
+    "learned": 4,
+    "unified": 16,
+    "conflicts": 2,
+    "merged_aliases": 2
+  },
+  "conflicts": [
+    {
+      "item": "balloon",
+      "chosen": {
+        "key": "balloons",
+        "source": "learned",
+        "x": 95.6233,
+        "y": 31.3566
+      },
+      "rejected": [
+        {
+          "key": "balloon",
+          "source": "base_file",
+          "x": 96.51,
+          "y": 34.81
+        }
+      ],
+      "resolution": "priority",
+      "note": "по приоритету learned > override > base"
+    },
+    {
+      "item": "camera",
+      "chosen": {
+        "key": "фотокамера",
+        "source": "learned",
+        "x": 6.4987,
+        "y": 83.4281
+      },
+      "rejected": [
+        {
+          "key": "camera",
+          "source": "override",
+          "x": 5.59,
+          "y": 90.03
+        }
+      ],
+      "resolution": "priority",
+      "note": "по приоритету learned > override > base"
+    }
+  ],
+  "merged_aliases": [
+    {
+      "canonical": "balloon",
+      "aliases": [
+        {
+          "key": "balloons",
+          "source": "learned",
+          "x": 95.6233,
+          "y": 31.3566
+        }
+      ]
+    },
+    {
+      "canonical": "camera",
+      "aliases": [
+        {
+          "key": "фотокамера",
+          "source": "learned",
+          "x": 6.4987,
+          "y": 83.4281
+        }
+      ]
+    }
+  ],
+  "review": [
+    {
+      "item": "camera",
+      "note": "скрин маленький и с иным соотношением сторон; обе точки у левого края; оставлена learned (приоритет) — проверить вручную"
+    }
+  ],
+  "generated": {
+    "date": "2026-12-20",
+    "tool": "admin/build_cards.py",
+    "coordinate_system": "percents of the scene region (SCENE_RECT)",
+    "priority": "learned > override > base (runtime), overridden by DECISIONS",
+    "sources": {
+      "base_file": "dreamscape_maps/garden-season-5/scene.json",
+      "override": "src/dreamscape_bot/maps.py COORD_OVERRIDES",
+      "learned": "dreamscape-learned.json"
+    }
+  }
+}

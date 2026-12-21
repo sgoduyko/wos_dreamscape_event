@@ -1,0 +1,227 @@
+{
+  "id": "hospital-season-5",
+  "name": "Hospital (Season 5)",
+  "season": 5,
+  "coop": false,
+  "origin": "base",
+  "order": 6,
+  "images": [],
+  "stages": [
+    {
+      "file": "stage-01.json",
+      "items": [
+        "bandage roll",
+        "book",
+        "flower vase",
+        "iv drip",
+        "kettle",
+        "mortar pestle",
+        "test tubes",
+        "tweezers",
+        "weighing scale"
+      ]
+    },
+    {
+      "file": "stage-02.json",
+      "items": [
+        "bandage roll",
+        "book",
+        "button",
+        "flower vase",
+        "iv drip",
+        "kettle",
+        "mortar pestle",
+        "scissors",
+        "stethoscope",
+        "test tubes",
+        "tweezers",
+        "weighing scale"
+      ]
+    },
+    {
+      "file": "stage-03.json",
+      "items": [
+        "bandage roll",
+        "button",
+        "first aid kit",
+        "flower vase",
+        "iv drip",
+        "kettle",
+        "mortar pestle",
+        "pliers",
+        "slippers",
+        "tweezers",
+        "weighing scale"
+      ]
+    },
+    {
+      "file": "stage-04.json",
+      "items": [
+        "bandage roll",
+        "button",
+        "cane",
+        "flower vase",
+        "iv drip",
+        "kettle",
+        "lamp",
+        "mortar pestle",
+        "patch",
+        "pliers",
+        "scissors",
+        "slippers",
+        "stethoscope",
+        "tweezers",
+        "weighing scale"
+      ]
+    },
+    {
+      "file": "stage-05.json",
+      "items": [
+        "apple",
+        "bandage roll",
+        "bell",
+        "book",
+        "button",
+        "cane",
+        "comb",
+        "first aid kit",
+        "flower vase",
+        "kettle",
+        "lamp",
+        "mortar pestle",
+        "pliers",
+        "scissors",
+        "tweezers",
+        "weighing scale"
+      ]
+    },
+    {
+      "file": "stage-06.json",
+      "items": [
+        "bucket",
+        "button",
+        "cane",
+        "clipboard",
+        "duffle bag",
+        "flower vase",
+        "hanging banner",
+        "iv drip",
+        "kettle",
+        "mortar pestle",
+        "patch",
+        "pipe",
+        "stethoscope",
+        "thermometer",
+        "tweezers",
+        "weighing scale"
+      ]
+    },
+    {
+      "file": "stage-07.json",
+      "items": [
+        "apple",
+        "bandage roll",
+        "bell",
+        "book",
+        "comb",
+        "duffle bag",
+        "first aid kit",
+        "flower vase",
+        "iv drip",
+        "kettle",
+        "mortar pestle",
+        "paper bag",
+        "pliers",
+        "scissors",
+        "thermometer",
+        "towel",
+        "tweezers",
+        "weighing scale"
+      ]
+    },
+    {
+      "file": "stage-08.json",
+      "items": [
+        "bandage roll",
+        "book",
+        "cane",
+        "clock",
+        "coat rack",
+        "comb",
+        "duffle bag",
+        "first aid kit",
+        "flower vase",
+        "hanging banner",
+        "kettle",
+        "lamp",
+        "mirror",
+        "obelisk",
+        "patch",
+        "pliers",
+        "scissors",
+        "stethoscope",
+        "towel",
+        "tweezers",
+        "weighing scale"
+      ]
+    }
+  ],
+  "items": [
+    "apple",
+    "bandage roll",
+    "bell",
+    "book",
+    "bucket",
+    "button",
+    "cane",
+    "clipboard",
+    "clock",
+    "coat rack",
+    "comb",
+    "duffle bag",
+    "first aid kit",
+    "flower vase",
+    "hanging banner",
+    "iv drip",
+    "kettle",
+    "lamp",
+    "mirror",
+    "mortar pestle",
+    "obelisk",
+    "paper bag",
+    "patch",
+    "pipe",
+    "pliers",
+    "scissors",
+    "slippers",
+    "stethoscope",
+    "test tubes",
+    "thermometer",
+    "towel",
+    "tweezers",
+    "weighing scale"
+  ],
+  "items_without_coords": [],
+  "stats": {
+    "base_file": 32,
+    "override": 1,
+    "learned": 0,
+    "unified": 33,
+    "conflicts": 0,
+    "merged_aliases": 0
+  },
+  "conflicts": [],
+  "merged_aliases": [],
+  "review": [],
+  "generated": {
+    "date": "2026-12-20",
+    "tool": "admin/build_cards.py",
+    "coordinate_system": "percents of the scene region (SCENE_RECT)",
+    "priority": "learned > override > base (runtime), overridden by DECISIONS",
+    "sources": {
+      "base_file": "dreamscape_maps/hospital-season-5/scene.json",
+      "override": "src/dreamscape_bot/maps.py COORD_OVERRIDES",
+      "learned": "dreamscape-learned.json"
+    }
+  }
+}

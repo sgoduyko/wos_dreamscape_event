@@ -1,0 +1,163 @@
+{
+  "id": "dining-car",
+  "name": "Dining Car",
+  "season": 4,
+  "coop": false,
+  "origin": "base",
+  "order": 17,
+  "images": [],
+  "stages": [
+    {
+      "file": "stage-01.json",
+      "items": [
+        "cheese",
+        "chest",
+        "goggles",
+        "gold coins",
+        "headwear",
+        "sailboat",
+        "scarf",
+        "scroll",
+        "stain"
+      ]
+    },
+    {
+      "file": "stage-02.json",
+      "items": [
+        "banana peel",
+        "basket",
+        "boots",
+        "goggles",
+        "smile",
+        "suitcase",
+        "teddy bear"
+      ]
+    },
+    {
+      "file": "stage-03.json",
+      "items": [
+        "boots",
+        "goggles",
+        "gold coins",
+        "guitar",
+        "hot air balloon",
+        "porcelain plate",
+        "s",
+        "stain"
+      ]
+    },
+    {
+      "file": "stage-04.json",
+      "items": [
+        "fork",
+        "goggles",
+        "headwear",
+        "photo frame",
+        "plant",
+        "rug",
+        "scarf",
+        "silver water jug",
+        "smile",
+        "teddy bear"
+      ]
+    },
+    {
+      "file": "stage-05.json",
+      "items": [
+        "chest",
+        "goggles",
+        "headwear",
+        "scarf",
+        "stain",
+        "teddy bear"
+      ]
+    },
+    {
+      "file": "stage-06.json",
+      "items": [
+        "bread",
+        "umbrella"
+      ]
+    },
+    {
+      "file": "stage-07.json",
+      "items": [
+        "chandelier",
+        "gramophone",
+        "satchel",
+        "umbrella"
+      ]
+    },
+    {
+      "file": "stage-08.json",
+      "items": [
+        "candle",
+        "roast turkey",
+        "satchel",
+        "umbrella"
+      ]
+    },
+    {
+      "file": "stage-09.json",
+      "items": [
+        "bread"
+      ]
+    }
+  ],
+  "items": [
+    "banana peel",
+    "basket",
+    "boots",
+    "bread",
+    "candle",
+    "chandelier",
+    "cheese",
+    "chest",
+    "fork",
+    "goggles",
+    "gold coins",
+    "gramophone",
+    "guitar",
+    "headwear",
+    "hot air balloon",
+    "photo frame",
+    "plant",
+    "porcelain plate",
+    "roast turkey",
+    "rug",
+    "s",
+    "sailboat",
+    "satchel",
+    "scarf",
+    "scroll",
+    "silver water jug",
+    "smile",
+    "stain",
+    "suitcase",
+    "teddy bear",
+    "umbrella"
+  ],
+  "items_without_coords": [],
+  "stats": {
+    "base_file": 31,
+    "override": 0,
+    "learned": 0,
+    "unified": 31,
+    "conflicts": 0,
+    "merged_aliases": 0
+  },
+  "conflicts": [],
+  "merged_aliases": [],
+  "review": [],
+  "generated": {
+    "date": "2026-12-20",
+    "tool": "admin/build_cards.py",
+    "coordinate_system": "percents of the scene region (SCENE_RECT)",
+    "priority": "learned > override > base (runtime), overridden by DECISIONS",
+    "sources": {
+      "base_file": "dreamscape_maps/dining-car/scene.json",
+      "override": "src/dreamscape_bot/maps.py COORD_OVERRIDES",
+      "learned": "dreamscape-learned.json"
+    }
+  }
+}

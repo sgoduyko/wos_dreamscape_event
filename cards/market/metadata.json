@@ -1,0 +1,565 @@
+{
+  "id": "market",
+  "name": "Market",
+  "season": 2,
+  "coop": false,
+  "origin": "base",
+  "order": 46,
+  "images": [
+    "market.png",
+    "market__2.png",
+    "market__3.png"
+  ],
+  "stages": [
+    {
+      "file": "stage-01.json",
+      "items": [
+        "backpack",
+        "bird's nest",
+        "canteen",
+        "clock",
+        "goggles",
+        "megaphone",
+        "pliers",
+        "screwdriver",
+        "wrench"
+      ]
+    },
+    {
+      "file": "stage-02.json",
+      "items": [
+        "backpack",
+        "bandage roll",
+        "bird's nest",
+        "canteen",
+        "clock",
+        "goggles",
+        "megaphone",
+        "pliers",
+        "screwdriver",
+        "slingshot",
+        "stretcher",
+        "wrench"
+      ]
+    },
+    {
+      "file": "stage-03.json",
+      "items": [
+        "backpack",
+        "bandage roll",
+        "bird's nest",
+        "boots",
+        "canteen",
+        "clock",
+        "plane",
+        "rifle",
+        "screwdriver",
+        "searchlight",
+        "shovel",
+        "slingshot",
+        "thermometer",
+        "windmill",
+        "wrench"
+      ]
+    },
+    {
+      "file": "stage-04.json",
+      "items": [
+        "air drop",
+        "backpack",
+        "bird's nest",
+        "boots",
+        "canned food",
+        "canteen",
+        "goggles",
+        "medkit",
+        "megaphone",
+        "pipe",
+        "screwdriver",
+        "stretcher",
+        "suspension bridge",
+        "windmill",
+        "wrench"
+      ]
+    },
+    {
+      "file": "stage-05.json",
+      "items": [
+        "air drop",
+        "airship",
+        "apple",
+        "backpack",
+        "bandage roll",
+        "bird's nest",
+        "canned food",
+        "canteen",
+        "coat",
+        "medkit",
+        "megaphone",
+        "newspaper",
+        "screwdriver",
+        "searchlight",
+        "windmill",
+        "wrench"
+      ]
+    },
+    {
+      "file": "stage-06.json",
+      "items": [
+        "airship",
+        "backpack",
+        "bandage roll",
+        "blackboard",
+        "canned food",
+        "coat",
+        "footprint",
+        "medkit",
+        "megaphone",
+        "newspaper",
+        "pipe",
+        "pliers",
+        "searchlight",
+        "stretcher",
+        "telescope",
+        "thermometer",
+        "training dummy",
+        "wrench"
+      ]
+    },
+    {
+      "file": "stage-07.json",
+      "items": [
+        "airship",
+        "apple",
+        "backpack",
+        "bandage roll",
+        "bell",
+        "bird's nest",
+        "blackboard",
+        "clock",
+        "coat",
+        "medkit",
+        "megaphone",
+        "newspaper",
+        "patch",
+        "pliers",
+        "rifle",
+        "rope",
+        "shovel",
+        "stretcher",
+        "training dummy",
+        "windmill"
+      ]
+    },
+    {
+      "file": "stage-08.json",
+      "items": [
+        "air drop",
+        "anemometer",
+        "backpack",
+        "bandage roll",
+        "coat",
+        "ladder",
+        "ladle",
+        "megaphone",
+        "pliers",
+        "scissors",
+        "screwdriver",
+        "searchlight",
+        "telescope",
+        "windmill"
+      ]
+    },
+    {
+      "file": "stage-09.json",
+      "items": [
+        "animal hide",
+        "bench",
+        "canteen",
+        "earmuffs",
+        "ladle",
+        "megaphone",
+        "pliers",
+        "rope",
+        "sun",
+        "telescope",
+        "training dummy",
+        "windmill",
+        "wrench"
+      ]
+    },
+    {
+      "file": "stage-10.json",
+      "items": [
+        "air drop",
+        "apple",
+        "backpack",
+        "bandage roll",
+        "bear head",
+        "bird's nest",
+        "gloves",
+        "ladder",
+        "megaphone",
+        "newspaper",
+        "patch",
+        "plane",
+        "rope",
+        "scissors",
+        "slingshot",
+        "suspension bridge",
+        "w"
+      ]
+    },
+    {
+      "file": "stage-11.json",
+      "items": [
+        "air drop",
+        "anemometer",
+        "animal hide",
+        "bandage roll",
+        "bell",
+        "blackboard",
+        "canned food",
+        "flowers",
+        "gloves",
+        "megaphone",
+        "patch",
+        "pipe",
+        "stain",
+        "stretcher",
+        "w",
+        "wrench"
+      ]
+    },
+    {
+      "file": "stage-12.json",
+      "items": [
+        "air drop",
+        "anemometer",
+        "backpack",
+        "bandage roll",
+        "bell",
+        "bench",
+        "boots",
+        "canned food",
+        "canteen",
+        "crescent moon",
+        "megaphone",
+        "pipe",
+        "plane",
+        "rifle",
+        "scarf",
+        "screwdriver",
+        "stretcher",
+        "suspension bridge",
+        "thermometer",
+        "training dummy",
+        "wrench"
+      ]
+    }
+  ],
+  "items": [
+    "air drop",
+    "airship",
+    "anemometer",
+    "animal hide",
+    "apple",
+    "backpack",
+    "bandage roll",
+    "bear head",
+    "beehive",
+    "bell",
+    "bench",
+    "bird's nest",
+    "blackboard",
+    "boots",
+    "bucket",
+    "canned food",
+    "canteen",
+    "clock",
+    "coat",
+    "crescent moon",
+    "dagger",
+    "dumbbell",
+    "earmuffs",
+    "envelope",
+    "flowers",
+    "footprint",
+    "gloves",
+    "goggles",
+    "helmet",
+    "horn",
+    "ladder",
+    "ladle",
+    "magnet",
+    "medkit",
+    "megaphone",
+    "mop",
+    "mug",
+    "newspaper",
+    "patch",
+    "pipe",
+    "plane",
+    "pliers",
+    "rag",
+    "rifle",
+    "rope",
+    "scarf",
+    "scissors",
+    "screwdriver",
+    "searchlight",
+    "shovel",
+    "slingshot",
+    "stain",
+    "stretcher",
+    "sun",
+    "suspension bridge",
+    "telescope",
+    "thermometer",
+    "towel",
+    "training dummy",
+    "w",
+    "whip",
+    "whistle",
+    "windmill",
+    "wrench",
+    "клещи",
+    "молот"
+  ],
+  "items_without_coords": [],
+  "stats": {
+    "base_file": 48,
+    "override": 2,
+    "learned": 19,
+    "unified": 66,
+    "conflicts": 3,
+    "merged_aliases": 14
+  },
+  "conflicts": [
+    {
+      "item": "blackboard",
+      "chosen": {
+        "key": "blackboard",
+        "source": "base_file",
+        "x": 51.67,
+        "y": 47.17
+      },
+      "rejected": [
+        {
+          "key": "blackboard",
+          "source": "learned",
+          "x": 63.0531,
+          "y": 67.7943
+        }
+      ],
+      "resolution": "decision",
+      "note": "скрин: learned (63.05, 67.79) на латунном колокольчике; base (51.67, 47.17) — доска на центральном столе"
+    },
+    {
+      "item": "goggles",
+      "chosen": {
+        "key": "goggles",
+        "source": "base_file",
+        "x": 87.47,
+        "y": 84.4
+      },
+      "rejected": [
+        {
+          "key": "goggles",
+          "source": "learned",
+          "x": 90.4867,
+          "y": 74.2896
+        }
+      ],
+      "resolution": "decision",
+      "note": "скрин: base (87.47, 84.40) на очках на снегу; learned (90.49, 74.29) — на рюкзаке"
+    },
+    {
+      "item": "medkit",
+      "chosen": {
+        "key": "medkit",
+        "source": "learned",
+        "x": 9.7345,
+        "y": 59.8106
+      },
+      "rejected": [
+        {
+          "key": "medkit",
+          "source": "base_file",
+          "x": 83.82,
+          "y": 57.61
+        }
+      ],
+      "resolution": "decision",
+      "note": "скрин: learned-точка (9.73, 59.81) на красной аптечке у лотка; base (83.82, 57.61) — у куста аптечки нет"
+    }
+  ],
+  "merged_aliases": [
+    {
+      "canonical": "beehive",
+      "aliases": [
+        {
+          "key": "улей",
+          "source": "learned",
+          "x": 19.9115,
+          "y": 12.8552
+        }
+      ]
+    },
+    {
+      "canonical": "bucket",
+      "aliases": [
+        {
+          "key": "ведро",
+          "source": "learned",
+          "x": 9.292,
+          "y": 77.6725
+        }
+      ]
+    },
+    {
+      "canonical": "dagger",
+      "aliases": [
+        {
+          "key": "кинжал",
+          "source": "learned",
+          "x": 36.2832,
+          "y": 89.0392
+        }
+      ]
+    },
+    {
+      "canonical": "dumbbell",
+      "aliases": [
+        {
+          "key": "гантель",
+          "source": "learned",
+          "x": 44.0265,
+          "y": 69.2828
+        }
+      ]
+    },
+    {
+      "canonical": "envelope",
+      "aliases": [
+        {
+          "key": "конверт",
+          "source": "learned",
+          "x": 57.0796,
+          "y": 84.4384
+        }
+      ]
+    },
+    {
+      "canonical": "helmet",
+      "aliases": [
+        {
+          "key": "шлем",
+          "source": "learned",
+          "x": 54.2035,
+          "y": 74.9662
+        }
+      ]
+    },
+    {
+      "canonical": "horn",
+      "aliases": [
+        {
+          "key": "рог",
+          "source": "learned",
+          "x": 39.823,
+          "y": 82.4087
+        }
+      ]
+    },
+    {
+      "canonical": "magnet",
+      "aliases": [
+        {
+          "key": "магнит",
+          "source": "learned",
+          "x": 11.9469,
+          "y": 34.7767
+        }
+      ]
+    },
+    {
+      "canonical": "mop",
+      "aliases": [
+        {
+          "key": "швабра",
+          "source": "learned",
+          "x": 55.0885,
+          "y": 64.9526
+        }
+      ]
+    },
+    {
+      "canonical": "mug",
+      "aliases": [
+        {
+          "key": "кружка",
+          "source": "learned",
+          "x": 80.0885,
+          "y": 70.9066
+        }
+      ]
+    },
+    {
+      "canonical": "rag",
+      "aliases": [
+        {
+          "key": "тряпка",
+          "source": "learned",
+          "x": 83.8496,
+          "y": 49.1204
+        }
+      ]
+    },
+    {
+      "canonical": "towel",
+      "aliases": [
+        {
+          "key": "полотенце",
+          "source": "learned",
+          "x": 24.3363,
+          "y": 63.3288
+        }
+      ]
+    },
+    {
+      "canonical": "whip",
+      "aliases": [
+        {
+          "key": "кнут",
+          "source": "learned",
+          "x": 8.4071,
+          "y": 43.9783
+        }
+      ]
+    },
+    {
+      "canonical": "whistle",
+      "aliases": [
+        {
+          "key": "свисток",
+          "source": "learned",
+          "x": 68.8053,
+          "y": 79.161
+        }
+      ]
+    }
+  ],
+  "review": [],
+  "generated": {
+    "date": "2026-12-20",
+    "tool": "admin/build_cards.py",
+    "coordinate_system": "percents of the scene region (SCENE_RECT)",
+    "priority": "learned > override > base (runtime), overridden by DECISIONS",
+    "sources": {
+      "base_file": "dreamscape_maps/market/scene.json",
+      "override": "src/dreamscape_bot/maps.py COORD_OVERRIDES",
+      "learned": "dreamscape-learned.json"
+    }
+  }
+}

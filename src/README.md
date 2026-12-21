@@ -9,20 +9,26 @@
 
 | Файл | Назначение |
 |---|---|
-| `dreamscape_bot/` | ядро, пакет: `maps.py` (карты из `dreamscape_maps/`), `ocr.py` (RapidOCR), `targets.py` (цели), `learn.py` (координаты), `adb.py`, `auto.py` (`--auto`), `scenes.py`, `cli.py` (`--image`/`--list-maps`), `__init__.py` (публичный интерфейс — то, что видит `dreamscape_app.py`), `__main__.py` (CLI-вход) |
+| `dreamscape_bot/` | ядро, пакет: `maps.py` (карты из `cards/` — единый источник, feature 003), `ocr.py` (RapidOCR), `targets.py` (цели), `learn.py` (координаты), `adb.py`, `auto.py` (`--auto`), `scenes.py`, `cli.py` (`--image`/`--list-maps`), `__init__.py` (публичный интерфейс — то, что видит `dreamscape_app.py`), `__main__.py` (CLI-вход) |
 | `dreamscape_app.py` | tkinter-GUI: эмуляторы, потоки, лог, настройки; `import dreamscape_bot as bot` + monkey-patch — без изменений |
 
-Запуск исходника: `python src/dreamscape_bot/__main__.py --image dreamscape_scenes/market.png`
-(CWD = корень репо; данные — рядом: `dreamscape_maps/`, `dreamscape_scenes/`, `dreamscape-learned.json`).
+Запуск исходника: `python src/dreamscape_bot/__main__.py --image cards/market/market.png`
+(CWD = корень репо; данные — рядом: `cards/`, `dreamscape_ru_names.txt`).
 
-**Карты вынесены из кода**: встроенного `MAP_DATA_B85` в исходнике больше нет.
-База (52 карты, 40 solo + 12 co-op) лежит в `dreamscape_maps/` в корне репо:
-`index.json` (порядок = номера карт), на сцену папка `<scene_id>/` с
-`scene.json` (`id`, `name`, `season`, `coop`, `coords`, `items` — явное,
-не объединение стадий) и `stage-NN.json` (`{"items": [...]}` по стадиям).
-Загружается в `maps.py` при старте; `COORD_OVERRIDES` (из оригинала)
-сливается поверх файлов так же, как раньше. Порядок в `index.json` не менять
-(от него зависят номера `--map N` и нумерация `--list-maps`).
+**Карты вынесены из кода**: встроенного `MAP_DATA_B85` и `COORD_OVERRIDES`
+в исходнике больше нет. База — `cards/` в корне репо (feature 003,
+2026-12-20; конституция v2.0.0): на карту папка `cards/<id>/` =
+`metadata.json` (описание: `order` 0–52 = порядок карт, `origin` base|custom,
+`stages`, `items` — явное, не объединение стадий) + `cords/coords.json`
+(**единый** набор координат: в него смещены встроенная БД,
+`COORD_OVERRIDES` и `dreamscape-learned.json`; проценты области сцены) +
+`*.png` (картинки сцен, до 3). Загружается `maps.py` (`load_cards`) при
+старте; поиск: CWD → `sys._MEIPASS` (frozen) → папка exe → каталоги вокруг
+`__file__`. `cards/` отсутствует или карта битая — явная `DreamscapeError`,
+**без fallback** на старые файлы. Порядок `metadata.order` не менять (от него
+зависят номера `--map N` и нумерация `--list-maps`). Форматы и схемы —
+`docs/agents/modules.md`; легаси `dreamscape_maps/` в корне репо —
+декодированный экспорт старой раскладки, `src/` его не читает.
 
 Эталонная сборка exe из репо **не перезаписывается**: артефакты
 (`Dreamscape.exe`, `_internal/`, `adb.exe`) не трогаются. Но исходник
@@ -53,6 +59,12 @@
    декодированного `MAP_DATA_B85`; round-trip сверен по всем 52 записям
    (порядок, coords + `COORD_OVERRIDES`, stages, items), `--list-maps` и
    `--image`-прогон дают тот же результат, что оригинальный файл.
+
+   Примечание: это верификация периода восстановления исходника. С feature 003
+   (2026-12-20) `src/` читает `cards/` вместо `dreamscape_maps/` +
+   `dreamscape-learned.json` + `COORD_OVERRIDES` (см. выше); нижеследующие
+   упоминания функций (`load_learned_coordinates` и т.п.) — про **оригинальный**
+   модуль, как он был в exe.
 3. **Поведенческая.** Оригинальный байт-код и восстановленный исходник
    запущены с одним `--image <сцена>`: stdout побайтово одинаков,
    `dreamscape-preview.png` одинаков по SHA-256, код выхода одинаков (2 —

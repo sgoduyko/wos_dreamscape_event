@@ -3,13 +3,12 @@
 Рендерит PNG 720x1280, который бот получает как ADB-скриншот.
 Геометрия — reference-полотно 930x2048, масштаб 0.625, сдвиг X = 69.375
 (R7, research.md). Все данные репозитория читаются только (FR-005):
-карты из dreamscape_maps/, фоны-кропы из dreamscape_scenes/,
-координаты из dreamscape-learned.json, переопределения — из maps.py (AST).
+карты, предметы, координаты и фоны-кропы — из cards/ (единый источник
+данных бота: metadata.json + cords/coords.json + *.png на карту).
 '''
 
 from __future__ import annotations
 
-import ast
 import io
 import json
 from pathlib import Path
@@ -76,46 +75,24 @@ def item_hit_rect(x_pct: 'float', y_pct: 'float', margin: 'float' = 1.1) -> 'tup
     half = (SPRITE_SIZE / 2.0) * margin
     return cx - half, cy - half, cx + half, cy + half
 
-# --- данные карт (аналог src/dreamscape_bot/maps.py + learn.py, только чтение) ---
-
-def load_coord_overrides(maps_py: 'Path') -> 'dict[str, dict[str, tuple[float, float]]]':
-    '''COORD_OVERRIDES из src/dreamscape_bot/maps.py через AST (без импорта бота).'''
-
-    try:
-        tree = ast.parse(maps_py.read_text(encoding='utf-8'))
-    except (OSError, ValueError):
-        return {}
-    for node in tree.body:
-        if isinstance(node, ast.Assign) and any(
-            getattr(target, 'id', None) == 'COORD_OVERRIDES' for target in node.targets
-        ):
-            try:
-                return {str(k): {str(i): (float(v[0]), float(v[1])) for i, v in val.items()}
-                        for k, val in ast.literal_eval(node.value).items()}
-            except (ValueError, TypeError, AttributeError):
-                return {}
-    return {}
+# --- данные карт (cards/ — единый источник бота, только чтение, FR-005) ---
 
 class SceneData:
     '''Одна карта как запись MAPS бота (id, name, season, coop, items, stages, coords).'''
 
-    def __init__(self, payload: 'dict', stages: 'list[set]', learned_map: 'dict', overrides: 'dict'):
-        self.id = payload['id']
-        self.name = payload['name']
-        self.season = payload['season']
-        self.coop = bool(payload['coop'])
-        self.items = set(payload.get('items', []))
+    def __init__(self, scene_dir: 'Path', meta: 'dict', coords: 'dict'):
+        self.scene_dir = scene_dir
+        self.id = meta['id']
+        self.name = str(meta.get('name') or meta['id'])
+        season = meta.get('season')
+        self.season = season if isinstance(season, int) else 0
+        self.coop = bool(meta.get('coop'))
+        self.items = {str(i) for i in meta.get('items', []) if isinstance(i, str)}
+        self.items.update(coords)
         self.coords = {key: (float(value[0]), float(value[1]))
-                       for key, value in (payload.get('coords') or {}).items()}
-        self.stages = stages
-        extra = overrides.get(self.id, {})
-        self.coords.update(extra)
-        self.items.update(extra)
-        # как load_learned_coordinates: ключи normalise, значение переопределяет
-        for key, value in learned_map.items():
-            normalized = normalise(str(key))
-            if normalized:
-                self.coords[normalized] = value
+                       for key, value in coords.items()}
+        self.stages = [set(str(i) for i in stage.get('items', []))
+                       for stage in meta.get('stages', []) if isinstance(stage, dict)]
 
     def position(self, item: 'str') -> 'tuple[float, float] | None':
         for key in (item, normalise(item)):
@@ -123,43 +100,36 @@ class SceneData:
                 return self.coords[key]
         return None
 
-def load_maps(maps_dir: 'Path', learned: 'dict', overrides: 'dict') -> 'list[SceneData]':
-    '''Все карты в порядке index.json (порядок = нумерация бота, не менять).'''
+def _load_card(scene_dir: 'Path') -> 'tuple[SceneData, int | None]':
+    '''Одна карта cards/<id>/: metadata.json + cords/coords.json (тот же формат, что у бота).'''
 
-    maps = []
-    for scene_id in json.loads((maps_dir / 'index.json').read_text(encoding='utf-8')):
-        scene_dir = maps_dir / scene_id
-        payload = json.loads((scene_dir / 'scene.json').read_text(encoding='utf-8'))
-        stages = [set(json.loads(path.read_text(encoding='utf-8'))['items'])
-                  for path in sorted(scene_dir.glob('stage-*.json'))]
-        maps.append(SceneData(payload, stages, learned.get(scene_id, {}), overrides))
-    return maps
+    meta = json.loads((scene_dir / 'metadata.json').read_text(encoding='utf-8-sig'))
+    if not isinstance(meta, dict) or not isinstance(meta.get('id'), str) or not meta['id']:
+        raise ValueError(f'cards/{scene_dir.name}/metadata.json: отсутствует поле "id"')
+    if meta['id'] != scene_dir.name:
+        raise ValueError(f'cards/{scene_dir.name}/metadata.json: id не совпадает с именем папки')
+    coords_raw = json.loads((scene_dir / 'cords' / 'coords.json').read_text(encoding='utf-8-sig'))
+    if not isinstance(coords_raw, dict):
+        raise ValueError(f'cards/{scene_dir.name}/cords/coords.json: ожидался объект {{предмет: [x, y]}}')
+    coords = {}
+    for item, value in coords_raw.items():
+        if not isinstance(value, (list, tuple)) or len(value) != 2:
+            raise ValueError(f'cards/{scene_dir.name}/cords/coords.json: "{item}" — координата не [x, y]')
+        coords[item] = (float(value[0]), float(value[1]))
+    order = meta.get('order')
+    return SceneData(scene_dir, meta, coords), (order if isinstance(order, int) else None)
 
-def load_learned(path: 'Path') -> 'dict[str, dict[str, tuple[float, float]]]':
-    '''dreamscape-learned.json (только чтение): {map_id: {имя: (xPct, yPct)}}.'''
+def load_cards(cards_dir: 'Path') -> 'list[SceneData]':
+    '''Все карты cards/ в порядке metadata.order (те же правила, что у бота).'''
 
-    if not path.is_file():
-        return {}
-    try:
-        payload = json.loads(path.read_text(encoding='utf-8'))
-    except (OSError, ValueError):
-        return {}
-    learned: 'dict[str, dict[str, tuple[float, float]]]' = {}
-    for map_id, item_coords in (payload.get('maps') or {}).items():
-        if not isinstance(item_coords, dict):
-            continue
-        entry = {}
-        for name, value in item_coords.items():
-            if isinstance(value, (list, tuple)) and len(value) == 2:
-                try:
-                    px, py = float(value[0]), float(value[1])
-                except (TypeError, ValueError):
-                    continue
-                if 0.0 <= px <= 100.0 and 0.0 <= py <= 100.0:
-                    entry[str(name)] = (px, py)
-        if entry:
-            learned[str(map_id)] = entry
-    return learned
+    scenes = []
+    for scene_dir in sorted((p for p in cards_dir.iterdir() if p.is_dir())):
+        if not ((scene_dir / 'metadata.json').is_file() and (scene_dir / 'cords' / 'coords.json').is_file()):
+            raise ValueError(f'cards/{scene_dir.name}: не карта (нет metadata.json или cords/coords.json)')
+        data, order = _load_card(scene_dir)
+        scenes.append((order, data))
+    scenes.sort(key=lambda pair: (pair[0] is None, pair[0] if pair[0] is not None else 0, pair[1].id))
+    return [data for _, data in scenes]
 
 def load_ru_names(path: 'Path') -> 'dict[str, str]':
     '''dreamscape_ru_names.txt (только чтение, FR-005):
@@ -185,15 +155,13 @@ def load_ru_names(path: 'Path') -> 'dict[str, str]':
             mapping.setdefault(key, first)
     return mapping
 
-def find_background(scenes_dir: 'Path', map_id: 'str') -> 'Path | None':
-    '''Захваченная сцена-фон: <map_id>.png, <map_id>__2.png, ... (первый найденный).'''
+def find_background(scene_dir: 'Path') -> 'Path | None':
+    '''Сцена-фон карты: cards/<id>/*.png (<id>.png, <id>__2.png, ... — первый найденный).'''
 
-    if not scenes_dir.is_dir():
-        return None
-    for path in sorted(scenes_dir.iterdir()):
+    for path in sorted(scene_dir.iterdir()):
         if path.suffix.lower() != '.png':
             continue
-        if path.stem == map_id or path.stem.startswith(map_id + '__'):
+        if path.stem == scene_dir.name or path.stem.startswith(scene_dir.name + '__'):
             return path
     return None
 
@@ -316,13 +284,13 @@ BAR_SINGLE_MAX = 28           # max size метки одиночной букв�
 class Renderer:
     '''Рендер сцены карты из состояния: перерисовка на каждый запрос screencap.'''
 
-    def __init__(self, scene: 'SceneData', root: 'Path', lang: 'str' = 'ru',
+    def __init__(self, scene: 'SceneData', lang: 'str' = 'ru',
                  ru_names: 'dict[str, str] | None' = None):
         self.scene = scene
         self.lang = lang
         self.ru_names = ru_names if ru_names is not None else {}
         self.background = None
-        background_path = find_background(root / 'dreamscape_scenes', scene.id)
+        background_path = find_background(scene.scene_dir)
         if background_path is not None:
             try:
                 left, top, right, bottom = scene_frame()

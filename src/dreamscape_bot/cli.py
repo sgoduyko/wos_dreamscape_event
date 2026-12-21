@@ -6,13 +6,11 @@ import sys
 import cv2
 from pathlib import Path
 import dreamscape_bot as _bot
-from .constants import LEARNED_COORDINATES_FILENAME
 from .errors import DreamscapeError
 from .names import RU_NAMES_FILENAME, load_ru_names
 from .ocr import create_ocr_engine
 from .targets import (annotate, detect_layout_y_offset, detect_scene_rect, read_image_targets, read_stage_number, show_matches)
-from .scenes import (CUSTOM_MAPS_FILENAME, SCENE_REFS, SCENES_DIRNAME, load_custom_maps, load_scene_refs, print_map_list, resolve_map_hint, scene_label, select_scene)
-from .learn import load_learned_coordinates
+from .scenes import SCENE_REFS, load_scene_refs, print_map_list, resolve_map_hint, scene_label, select_scene
 from .adb import capture_screen, choose_device, find_adb
 from .auto import run_auto_mode
 
@@ -59,17 +57,12 @@ def main() -> 'int':
     screenshot_path = script_dir / 'dreamscape-live.png'
     crop_path = script_dir / 'dreamscape-targets.png'
     preview_path = script_dir / 'dreamscape-preview.png'
-    learned_path = script_dir / LEARNED_COORDINATES_FILENAME
-    load_custom_maps(script_dir / CUSTOM_MAPS_FILENAME)
+    cards_dir = _bot.CARDS_DIR
     ru_count = load_ru_names(script_dir / RU_NAMES_FILENAME)
     if ru_count:
         print(f'Русский словарь: {ru_count} названий.')
-    scenes_dir = script_dir / SCENES_DIRNAME
-    refs_count = load_scene_refs(scenes_dir)
-    print(f'Картинок карт: {refs_count} ({len(SCENE_REFS)} карт) в папке {SCENES_DIRNAME}.')
-    learned_count = load_learned_coordinates(learned_path)
-    if learned_count:
-        print(f'Loaded {learned_count} learned coordinate(s) from {learned_path.name}.')
+    refs_count = load_scene_refs(cards_dir)
+    print(f'Картинок карт: {refs_count} ({len(SCENE_REFS)} карт) в папке cards.')
     adb = None
     serial = None
     if args.image:
@@ -83,7 +76,7 @@ def main() -> 'int':
     engine = create_ocr_engine(args.lang)
     if args.auto:
         assert adb is not None and serial is not None
-        return run_auto_mode(adb, serial, engine, screenshot_path, crop_path, preview_path, args.tap_delay, args.max_rounds, args.map_hint, args.debug, not args.full_ocr, args.timing, learned_path, not args.no_learn, args.one_stage, scenes_dir)
+        return run_auto_mode(adb, serial, engine, screenshot_path, crop_path, preview_path, args.tap_delay, args.max_rounds, args.map_hint, args.debug, not args.full_ocr, args.timing, cards_dir, not args.no_learn, args.one_stage)
     if not args.image:
         assert adb is not None and serial is not None
         capture_screen(adb, serial, screenshot_path)

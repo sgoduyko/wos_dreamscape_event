@@ -21,12 +21,12 @@ from PIL import Image, ImageTk
 
 import admin_data
 from admin_data import (DataLayer, DataSnapshot, MapInfo, ItemInfo,
-                        ORIGIN_BASE, ORIGIN_CUSTOM, SRC_BASE, SRC_OVERRIDE, SRC_LEARNED)
+                        ORIGIN_BASE, ORIGIN_CUSTOM)
 
 REF_W, REF_H = admin_data.REF_W, admin_data.REF_H  # 540x960, marker percents are relative to it
 
-SRC_COLORS = {SRC_BASE: '#1565c0', SRC_OVERRIDE: '#e65100', SRC_LEARNED: '#2e7d32'}
-SRC_ORDER = (SRC_BASE, SRC_OVERRIDE, SRC_LEARNED)
+# cards/ — единый набор: один цвет точек (FR-008)
+POINT_COLOR = '#1565c0'
 
 STR = {
     'ru': {
@@ -37,9 +37,7 @@ STR = {
         'col_name': 'Имя', 'col_id': 'id', 'col_season': 'Сезон', 'col_type': 'Тип',
         'season_na': '—', 'type_na': '—', 'type_solo': 'solo', 'type_coop': 'co-op',
         'points': 'Точки', 'labels': 'Подписи', 'refresh': 'Refresh',
-        'src_base_file': 'Файлы базы карт',
-        'src_override': 'Дозагрузка координат',
-        'src_learned': 'Заученные ботом',
+        'point_marker': 'Точка предмета (cards/)',
         'no_coords_title': 'Предметы без координат:',
         'no_data': 'Нет данных по этой карте',
         'no_screenshot': 'нет скриншота',
@@ -55,9 +53,7 @@ STR = {
         'col_name': 'Name', 'col_id': 'id', 'col_season': 'Season', 'col_type': 'Type',
         'season_na': '—', 'type_na': '—', 'type_solo': 'solo', 'type_coop': 'co-op',
         'points': 'Points', 'labels': 'Labels', 'refresh': 'Refresh',
-        'src_base_file': 'Map base files',
-        'src_override': 'Coordinate overrides',
-        'src_learned': 'Learned by bot',
+        'point_marker': 'Item point (cards/)',
         'no_coords_title': 'Items without coordinates:',
         'no_data': 'No data for this map',
         'no_screenshot': 'no screenshot',
@@ -250,17 +246,15 @@ class AdminApp:
         fh = max(int((img_size[1] if img_size else REF_H) * scale), 10)
         return (max((cw - fw) // 2, 0), max((ch - fh) // 2, 0), fw, fh, img_size is not None)
 
-    def _render_legend(self, sources: set) -> None:
+    def _render_legend(self) -> None:
+        '''Единый набор (cards/) — один маркер, легенда источников нет (FR-008).'''
         for child in self.legend_bar.winfo_children():
             child.destroy()
         S = self.S
         ttk.Label(self.legend_bar, text=S['legend']).pack(side='left', padx=(0, 6))
-        for src in SRC_ORDER:
-            if src not in sources:
-                continue
-            ttk.Label(self.legend_bar, text='●', foreground=SRC_COLORS[src],
-                      font=('Segoe UI', 12)).pack(side='left', padx=(8, 2))
-            ttk.Label(self.legend_bar, text=S[f'src_{src}']).pack(side='left', padx=(0, 10))
+        ttk.Label(self.legend_bar, text='●', foreground=POINT_COLOR,
+                  font=('Segoe UI', 12)).pack(side='left', padx=(8, 2))
+        ttk.Label(self.legend_bar, text=S['point_marker']).pack(side='left', padx=(0, 10))
 
     def _render_no_coords(self, items: list) -> None:
         self.no_coords_box.delete(0, 'end')
@@ -281,7 +275,7 @@ class AdminApp:
             return
         if m is None:
             canvas.create_text(cw / 2, ch / 2, text=self.S['select_map'], anchor='center', fill='#888888')
-            self._render_legend(set())
+            self._render_legend()
             self._render_no_coords([])
             return
         offx, offy, fw, fh, has_png = self._field_geometry(cw, ch, m)
@@ -318,14 +312,14 @@ class AdminApp:
                 continue
             fx = offx + _clamp(it.x_pct) / 100.0 * fw
             fy = offy + _clamp(it.y_pct) / 100.0 * fh
-            color = SRC_COLORS[it.source]
+            color = POINT_COLOR
             if self.show_points.get():
                 canvas.create_oval(fx - 5, fy - 5, fx + 5, fy + 5,
                                    fill=color, outline='white', width=1)
             if self.show_labels.get():
                 canvas.create_text(fx, fy - 8, text=self.label_text(it), anchor='s',
                                    fill=color, font=FONT_MARK)
-        self._render_legend({it.source for it in m.items})
+        self._render_legend()
         self._render_no_coords(no_coords)
 
     def _on_canvas_resize(self, event) -> None:
@@ -375,28 +369,20 @@ class AdminApp:
 def smoke_report(snap: DataSnapshot) -> tuple:
     '''(ascii report text, fatal flag) for the --smoke flag (quickstart S9).'''
     by_origin = Counter(m.origin for m in snap.maps)
-    items = Counter()
-    with_coords = Counter()
-    no_coords = 0
+    total = 0
+    with_coords = 0
     for m in snap.maps:
         for it in m.items:
-            items[it.source] += 1
-            if it.x_pct is None or it.y_pct is None:
-                no_coords += 1
-            else:
-                with_coords[it.source] += 1
+            total += 1
+            if it.x_pct is not None and it.y_pct is not None:
+                with_coords += 1
     lines = [
-        'map-admin --smoke: read-only data summary',
+        'map-admin --smoke: read-only data summary (cards/)',
         'maps: base={} custom={} total={}'.format(by_origin.get(ORIGIN_BASE, 0),
                                                   by_origin.get(ORIGIN_CUSTOM, 0), len(snap.maps)),
-        'items by source: base_file={} override={} learned={} (total {})'.format(
-            items.get(SRC_BASE, 0), items.get(SRC_OVERRIDE, 0),
-            items.get(SRC_LEARNED, 0), sum(items.values())),
-        'items with coords: base_file={} override={} learned={}'.format(
-            with_coords.get(SRC_BASE, 0), with_coords.get(SRC_OVERRIDE, 0),
-            with_coords.get(SRC_LEARNED, 0)),
-        'items without coords: {}'.format(no_coords),
-        'scene PNGs: {}'.format(snap.scene_count),
+        'items total: {} with coords: {} without: {}'.format(
+            total, with_coords, total - with_coords),
+        'scene images: {}'.format(snap.scene_count),
         'ru dictionary entries: {}'.format(snap.ru_dictionary_size),
         'errors: {}'.format(len(snap.errors)) + (
             ' -> ' + '; '.join(snap.errors[:3]) if snap.errors else ''),

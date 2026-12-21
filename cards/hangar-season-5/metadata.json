@@ -1,0 +1,467 @@
+{
+  "id": "hangar-season-5",
+  "name": "Hangar (Season 5)",
+  "season": 5,
+  "coop": false,
+  "origin": "base",
+  "order": 2,
+  "images": [
+    "hangar-season-5.png"
+  ],
+  "stages": [
+    {
+      "file": "stage-01.json",
+      "items": [
+        "clock",
+        "fuel canister",
+        "hook",
+        "medkit",
+        "mop",
+        "oxygen tank",
+        "paper bag",
+        "screwdriver",
+        "seagull",
+        "triangle",
+        "wrench"
+      ]
+    },
+    {
+      "file": "stage-02.json",
+      "items": [
+        "air pump",
+        "clock",
+        "fuel canister",
+        "goggles",
+        "hook",
+        "lighthouse",
+        "lock",
+        "mop",
+        "paint bucket",
+        "screwdriver",
+        "seagull",
+        "triangle",
+        "wrench"
+      ]
+    },
+    {
+      "file": "stage-03.json",
+      "items": [
+        "clock",
+        "fuel canister",
+        "goggles",
+        "hook",
+        "kettle",
+        "key",
+        "lock",
+        "mop",
+        "oxygen tank",
+        "paint bucket",
+        "screwdriver",
+        "seagull",
+        "triangle",
+        "wrench"
+      ]
+    },
+    {
+      "file": "stage-04.json",
+      "items": [
+        "clock",
+        "fuel canister",
+        "hammer",
+        "kettle",
+        "key",
+        "lock",
+        "mop",
+        "oxygen tank",
+        "paint bucket",
+        "projector",
+        "scissors",
+        "screwdriver",
+        "seagull",
+        "searchlight",
+        "tea set",
+        "triangle",
+        "wrench"
+      ]
+    },
+    {
+      "file": "stage-05.json",
+      "items": [
+        "arrow sign",
+        "blueprint",
+        "fire alarm",
+        "fuel canister",
+        "glass bottle",
+        "goggles",
+        "kettle",
+        "lighthouse",
+        "lock",
+        "magnet",
+        "mop",
+        "oil puddle",
+        "oxygen tank",
+        "paint bucket",
+        "projector",
+        "screwdriver",
+        "seagull",
+        "searchlight",
+        "spring",
+        "triangle",
+        "wrench"
+      ]
+    },
+    {
+      "file": "stage-06.json",
+      "items": [
+        "air pump",
+        "clock",
+        "exhaust fan",
+        "fire alarm",
+        "fuel canister",
+        "hammer",
+        "hook",
+        "kettle",
+        "key",
+        "lighthouse",
+        "lock",
+        "mop",
+        "oil puddle",
+        "oxygen tank",
+        "pipe",
+        "scissors",
+        "screwdriver",
+        "seagull",
+        "searchlight",
+        "spring",
+        "tea set",
+        "triangle",
+        "wrench"
+      ]
+    },
+    {
+      "file": "stage-07.json",
+      "items": [
+        "blueprint",
+        "cart",
+        "clock",
+        "exhaust fan",
+        "fuel canister",
+        "goggles",
+        "hook",
+        "lighthouse",
+        "magnet",
+        "medkit",
+        "mop",
+        "oil puddle",
+        "oxygen tank",
+        "paint bucket",
+        "paper bag",
+        "scissors",
+        "screwdriver",
+        "seagull",
+        "searchlight",
+        "tea set",
+        "triangle",
+        "wrench"
+      ]
+    },
+    {
+      "file": "stage-08.json",
+      "items": [
+        "air pump",
+        "blueprint",
+        "cart",
+        "clock",
+        "cogwheel",
+        "exhaust fan",
+        "fuel canister",
+        "glass bottle",
+        "hammer",
+        "hook",
+        "kettle",
+        "key",
+        "lighthouse",
+        "mop",
+        "oil puddle",
+        "paint bucket",
+        "paper bag",
+        "pipe",
+        "screwdriver",
+        "seagull",
+        "searchlight",
+        "spring",
+        "wrench"
+      ]
+    },
+    {
+      "file": "stage-09.json",
+      "items": [
+        "air pump",
+        "barrel",
+        "cart",
+        "exhaust fan",
+        "kettle",
+        "key",
+        "ladder",
+        "lighthouse",
+        "lock",
+        "magnet",
+        "moon",
+        "mouse",
+        "oil puddle",
+        "paper bag",
+        "paw mark",
+        "road cone",
+        "tape",
+        "wrench"
+      ]
+    },
+    {
+      "file": "stage-10.json",
+      "items": [
+        "air pump",
+        "arrow sign",
+        "blackboard",
+        "brush",
+        "chain",
+        "clock",
+        "fire alarm",
+        "kettle",
+        "lock",
+        "magnet",
+        "moon",
+        "oil puddle",
+        "oxygen tank",
+        "paint blob",
+        "paper bag",
+        "plant",
+        "road cone",
+        "scarf",
+        "scissors",
+        "seagull",
+        "tree"
+      ]
+    },
+    {
+      "file": "stage-11.json",
+      "items": [
+        "air pump",
+        "arrow sign",
+        "backpack",
+        "exhaust fan",
+        "lighthouse",
+        "medal",
+        "medkit",
+        "moon",
+        "paper bag",
+        "plant",
+        "scarf",
+        "screwdriver",
+        "searchlight",
+        "spring",
+        "tea set",
+        "tree",
+        "triangle"
+      ]
+    },
+    {
+      "file": "stage-12.json",
+      "items": [
+        "air pump",
+        "backpack",
+        "blueprint",
+        "clock",
+        "cogwheel",
+        "fire alarm",
+        "glass bottle",
+        "goggles",
+        "hammer",
+        "hook",
+        "key",
+        "magnet",
+        "medal",
+        "moon",
+        "paper bag",
+        "pipe",
+        "screwdriver",
+        "tape"
+      ]
+    }
+  ],
+  "items": [
+    "air pump",
+    "arrow sign",
+    "backpack",
+    "barrel",
+    "blackboard",
+    "blueprint",
+    "brush",
+    "cart",
+    "chain",
+    "clock",
+    "cogwheel",
+    "exhaust fan",
+    "fire alarm",
+    "fuel canister",
+    "glass bottle",
+    "goggles",
+    "hacoc",
+    "hammer",
+    "hook",
+    "kettle",
+    "key",
+    "ladder",
+    "lighthouse",
+    "lock",
+    "magnet",
+    "medal",
+    "medkit",
+    "moon",
+    "mop",
+    "mouse",
+    "oil puddle",
+    "oxygen tank",
+    "paint blob",
+    "paint bucket",
+    "paper bag",
+    "paw mark",
+    "pipe",
+    "plant",
+    "projector",
+    "road cone",
+    "scarf",
+    "scissors",
+    "screwdriver",
+    "seagull",
+    "searchlight",
+    "spring",
+    "tape",
+    "tea set",
+    "tree",
+    "triangle",
+    "wrench",
+    "агажная тележка",
+    "бумажный меш"
+  ],
+  "items_without_coords": [],
+  "stats": {
+    "base_file": 47,
+    "override": 3,
+    "learned": 7,
+    "unified": 53,
+    "conflicts": 3,
+    "merged_aliases": 3
+  },
+  "conflicts": [
+    {
+      "item": "medkit",
+      "chosen": {
+        "key": "аптечка",
+        "source": "learned",
+        "x": 21.1155,
+        "y": 41.4297
+      },
+      "rejected": [
+        {
+          "key": "medkit",
+          "source": "base_file",
+          "x": 21.47,
+          "y": 43.1
+        },
+        {
+          "key": "first aid kit",
+          "source": "learned",
+          "x": 16.9987,
+          "y": 82.2908
+        }
+      ],
+      "resolution": "decision",
+      "note": "скрин: аптечка на полке слева (~21, 42); learned-точка «first aid kit» (17.00, 82.29) — фантом (аптечки там нет), отброшена"
+    },
+    {
+      "item": "pipe",
+      "chosen": {
+        "key": "pipe",
+        "source": "learned",
+        "x": 80.8765,
+        "y": 10.8042
+      },
+      "rejected": [
+        {
+          "key": "pipe",
+          "source": "override",
+          "x": 87.37,
+          "y": 7.49
+        }
+      ],
+      "resolution": "priority",
+      "note": "по приоритету learned > override > base"
+    },
+    {
+      "item": "projector",
+      "chosen": {
+        "key": "кинопроектор",
+        "source": "learned",
+        "x": 17.6627,
+        "y": 15.922
+      },
+      "rejected": [
+        {
+          "key": "projector",
+          "source": "base_file",
+          "x": 15.95,
+          "y": 17.64
+        }
+      ],
+      "resolution": "priority",
+      "note": "по приоритету learned > override > base"
+    }
+  ],
+  "merged_aliases": [
+    {
+      "canonical": "medkit",
+      "aliases": [
+        {
+          "key": "first aid kit",
+          "source": "learned",
+          "x": 16.9987,
+          "y": 82.2908
+        },
+        {
+          "key": "аптечка",
+          "source": "learned",
+          "x": 21.1155,
+          "y": 41.4297
+        }
+      ]
+    },
+    {
+      "canonical": "projector",
+      "aliases": [
+        {
+          "key": "кинопроектор",
+          "source": "learned",
+          "x": 17.6627,
+          "y": 15.922
+        }
+      ]
+    }
+  ],
+  "review": [
+    {
+      "item": "pipe",
+      "note": "скрин: обе точки на верхней стене у окна, трубу различить не удалось; оставлена learned (приоритет) — проверить вручную"
+    }
+  ],
+  "generated": {
+    "date": "2026-12-20",
+    "tool": "admin/build_cards.py",
+    "coordinate_system": "percents of the scene region (SCENE_RECT)",
+    "priority": "learned > override > base (runtime), overridden by DECISIONS",
+    "sources": {
+      "base_file": "dreamscape_maps/hangar-season-5/scene.json",
+      "override": "src/dreamscape_bot/maps.py COORD_OVERRIDES",
+      "learned": "dreamscape-learned.json"
+    }
+  }
+}

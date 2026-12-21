@@ -1,0 +1,291 @@
+{
+  "id": "kitchen-season-5",
+  "name": "Kitchen (Season 5)",
+  "season": 5,
+  "coop": false,
+  "origin": "base",
+  "order": 4,
+  "images": [
+    "kitchen-season-5.png"
+  ],
+  "stages": [
+    {
+      "file": "stage-01.json",
+      "items": [
+        "apple pie",
+        "garlic",
+        "hole",
+        "moose antlers",
+        "mouse",
+        "pipe",
+        "spider web",
+        "vase"
+      ]
+    },
+    {
+      "file": "stage-02.json",
+      "items": [
+        "apple pie",
+        "broom",
+        "hole",
+        "moose antlers",
+        "mouse",
+        "pipe",
+        "sausage",
+        "snowflake",
+        "spider web",
+        "turkey"
+      ]
+    },
+    {
+      "file": "stage-03.json",
+      "items": [
+        "apple pie",
+        "barrel",
+        "bird",
+        "flame",
+        "hole",
+        "mouse",
+        "pumpkin",
+        "sausage",
+        "stain",
+        "whisk"
+      ]
+    },
+    {
+      "file": "stage-04.json",
+      "items": [
+        "apple pie",
+        "bird",
+        "broom",
+        "fish bone",
+        "hole",
+        "plant",
+        "snowflake",
+        "spider web",
+        "stain",
+        "tomatoes",
+        "vase"
+      ]
+    },
+    {
+      "file": "stage-05.json",
+      "items": [
+        "apple pie",
+        "barrel",
+        "corn",
+        "flame",
+        "hole",
+        "ladle",
+        "plant",
+        "pouch",
+        "rolling pin",
+        "snowflake",
+        "wood pile"
+      ]
+    },
+    {
+      "file": "stage-06.json",
+      "items": [
+        "barrel",
+        "basket",
+        "bird",
+        "broom",
+        "candles",
+        "cheese",
+        "hole",
+        "pipe",
+        "pouch",
+        "sausage",
+        "scissors",
+        "spatula"
+      ]
+    },
+    {
+      "file": "stage-07.json",
+      "items": [
+        "apple pie",
+        "basket",
+        "bird",
+        "brush",
+        "curtain",
+        "fish bone",
+        "gold coins",
+        "hole",
+        "jam",
+        "pipe",
+        "plant",
+        "rolling pin",
+        "scissors",
+        "snowflake",
+        "tomatoes"
+      ]
+    },
+    {
+      "file": "stage-08.json",
+      "items": [
+        "apple pie",
+        "bread",
+        "candles",
+        "corn",
+        "hole",
+        "ladle",
+        "lamb chops",
+        "lantern",
+        "maple leaf",
+        "milk",
+        "mouse",
+        "pouch",
+        "pumpkin",
+        "tea set",
+        "whisk"
+      ]
+    },
+    {
+      "file": "stage-09.json",
+      "items": [
+        "apple pie",
+        "backpack",
+        "barrel",
+        "candles",
+        "cheese",
+        "curtain",
+        "flame",
+        "footprints",
+        "gloves",
+        "gold coins",
+        "hole",
+        "maple leaf",
+        "mouse",
+        "pouch",
+        "pumpkin",
+        "scissors",
+        "tea set",
+        "tomatoes",
+        "vase"
+      ]
+    },
+    {
+      "file": "stage-10.json",
+      "items": [
+        "apple",
+        "apple pie",
+        "bell",
+        "bird",
+        "book",
+        "brush",
+        "corn",
+        "flame",
+        "footprints",
+        "fork",
+        "gloves",
+        "lantern",
+        "maple leaf",
+        "mouse",
+        "rolling pin",
+        "sausage",
+        "tomatoes",
+        "whisk"
+      ]
+    }
+  ],
+  "items": [
+    "apple",
+    "apple pie",
+    "ba3a",
+    "backpack",
+    "barrel",
+    "basket",
+    "bell",
+    "bird",
+    "book",
+    "bread",
+    "broom",
+    "brush",
+    "candles",
+    "cheese",
+    "corn",
+    "cup",
+    "curtain",
+    "fish bone",
+    "flame",
+    "footprints",
+    "fork",
+    "frying pan",
+    "garlic",
+    "gloves",
+    "gold coins",
+    "hole",
+    "jam",
+    "ladle",
+    "lamb chops",
+    "lantern",
+    "maple leaf",
+    "milk",
+    "moose antlers",
+    "mouse",
+    "pipe",
+    "plant",
+    "pouch",
+    "pumpkin",
+    "rolling pin",
+    "sausage",
+    "scissors",
+    "snowflake",
+    "spatula",
+    "spider web",
+    "stain",
+    "tea set",
+    "tomatoes",
+    "turkey",
+    "vase",
+    "whisk",
+    "wood pile"
+  ],
+  "items_without_coords": [],
+  "stats": {
+    "base_file": 47,
+    "override": 1,
+    "learned": 3,
+    "unified": 51,
+    "conflicts": 0,
+    "merged_aliases": 2
+  },
+  "conflicts": [],
+  "merged_aliases": [
+    {
+      "canonical": "cup",
+      "aliases": [
+        {
+          "key": "чашка",
+          "source": "learned",
+          "x": 15.9151,
+          "y": 60.7636
+        }
+      ]
+    },
+    {
+      "canonical": "frying pan",
+      "aliases": [
+        {
+          "key": "сковорода",
+          "source": "learned",
+          "x": 14.191,
+          "y": 70.593
+        }
+      ]
+    }
+  ],
+  "review": [],
+  "generated": {
+    "date": "2026-12-20",
+    "tool": "admin/build_cards.py",
+    "coordinate_system": "percents of the scene region (SCENE_RECT)",
+    "priority": "learned > override > base (runtime), overridden by DECISIONS",
+    "sources": {
+      "base_file": "dreamscape_maps/kitchen-season-5/scene.json",
+      "override": "src/dreamscape_bot/maps.py COORD_OVERRIDES",
+      "learned": "dreamscape-learned.json"
+    }
+  }
+}

@@ -1,0 +1,304 @@
+{
+  "id": "ferris-wheel",
+  "name": "Ferris Wheel",
+  "season": 4,
+  "coop": false,
+  "origin": "base",
+  "order": 22,
+  "images": [],
+  "stages": [
+    {
+      "file": "stage-01.json",
+      "items": [
+        "airship",
+        "bell",
+        "clock",
+        "deer doll",
+        "kite",
+        "ladder",
+        "megaphone",
+        "pipe",
+        "streetlight",
+        "toy car"
+      ]
+    },
+    {
+      "file": "stage-02.json",
+      "items": [
+        "airship",
+        "barrel",
+        "basket",
+        "exhaust fan",
+        "gift box",
+        "ladder",
+        "streetlight",
+        "umbrella"
+      ]
+    },
+    {
+      "file": "stage-03.json",
+      "items": [
+        "airship",
+        "balloons",
+        "bell",
+        "clock",
+        "gift box",
+        "headwear",
+        "paper crane",
+        "scroll",
+        "spider web",
+        "streetlight",
+        "umbrella"
+      ]
+    },
+    {
+      "file": "stage-04.json",
+      "items": [
+        "balloons",
+        "barrel",
+        "basket",
+        "folding stool",
+        "gift box",
+        "kite",
+        "ladder",
+        "pipe",
+        "spider web",
+        "sunflower",
+        "sunglasses",
+        "umbrella",
+        "wallet"
+      ]
+    },
+    {
+      "file": "stage-05.json",
+      "items": [
+        "balloons",
+        "basket",
+        "camera",
+        "donut",
+        "gift box",
+        "headwear",
+        "ladder",
+        "manhole cover",
+        "notebook",
+        "paper crane",
+        "paper plane",
+        "scroll",
+        "streetlight",
+        "sunglasses",
+        "umbrella"
+      ]
+    },
+    {
+      "file": "stage-06.json",
+      "items": [
+        "barrel",
+        "camera",
+        "deer doll",
+        "donut",
+        "exhaust fan",
+        "gift box",
+        "headwear",
+        "hourglass",
+        "kite",
+        "lollipop",
+        "manhole cover",
+        "notebook",
+        "paper crane",
+        "pipe",
+        "scroll",
+        "spider web",
+        "streetlight",
+        "sunflower",
+        "umbrella"
+      ]
+    },
+    {
+      "file": "stage-07.json",
+      "items": [
+        "banana peel",
+        "butterfly",
+        "canned food",
+        "deer doll",
+        "gift box",
+        "kite",
+        "notebook",
+        "sunflower",
+        "toy car",
+        "umbrella",
+        "wallet"
+      ]
+    },
+    {
+      "file": "stage-08.json",
+      "items": [
+        "arrow sign",
+        "ball",
+        "canned food",
+        "five pointed star",
+        "gift box",
+        "ladder",
+        "notebook",
+        "pipe",
+        "slingshot",
+        "sunflower",
+        "sunglasses",
+        "umbrella"
+      ]
+    },
+    {
+      "file": "stage-09.json",
+      "items": [
+        "airship",
+        "arrow sign",
+        "banana peel",
+        "canteen",
+        "crown",
+        "donut",
+        "eagle",
+        "folding stool",
+        "gift box",
+        "ladder",
+        "mailbox",
+        "paper crane",
+        "scroll",
+        "umbrella"
+      ]
+    },
+    {
+      "file": "stage-10.json",
+      "items": [
+        "airship",
+        "canned food",
+        "crate",
+        "deer doll",
+        "donut",
+        "eagle",
+        "exhaust fan",
+        "five pointed star",
+        "gift box",
+        "pipe",
+        "scarf",
+        "scroll",
+        "spider web",
+        "sunglasses",
+        "toy car",
+        "umbrella"
+      ]
+    },
+    {
+      "file": "stage-11.json",
+      "items": [
+        "ball",
+        "donut",
+        "eagle",
+        "gift box",
+        "kite",
+        "lollipop",
+        "mailbox",
+        "number plate",
+        "scarf",
+        "stain",
+        "toy car",
+        "umbrella",
+        "wallet"
+      ]
+    },
+    {
+      "file": "stage-12.json",
+      "items": [
+        "balloons",
+        "banana peel",
+        "barrel",
+        "bell",
+        "canteen",
+        "folding stool",
+        "gift box",
+        "lightning",
+        "manhole cover",
+        "scroll",
+        "shovel",
+        "spider web",
+        "stain",
+        "sunglasses",
+        "toy car",
+        "umbrella",
+        "wallet"
+      ]
+    }
+  ],
+  "items": [
+    "airship",
+    "arrow sign",
+    "ball",
+    "balloons",
+    "banana peel",
+    "barrel",
+    "basket",
+    "bell",
+    "butterfly",
+    "camera",
+    "canned food",
+    "canteen",
+    "clay jug",
+    "clock",
+    "crate",
+    "crown",
+    "deer doll",
+    "donut",
+    "eagle",
+    "exhaust fan",
+    "five pointed star",
+    "folding stool",
+    "gift box",
+    "headwear",
+    "hourglass",
+    "kite",
+    "ladder",
+    "lightning",
+    "lollipop",
+    "mailbox",
+    "manhole cover",
+    "megaphone",
+    "notebook",
+    "number plate",
+    "paper crane",
+    "paper plane",
+    "pipe",
+    "scarf",
+    "scroll",
+    "shovel",
+    "slingshot",
+    "spider web",
+    "stain",
+    "streetlight",
+    "sunflower",
+    "sunglasses",
+    "toy car",
+    "umbrella",
+    "wallet"
+  ],
+  "items_without_coords": [],
+  "stats": {
+    "base_file": 47,
+    "override": 1,
+    "learned": 1,
+    "unified": 49,
+    "conflicts": 0,
+    "merged_aliases": 0
+  },
+  "conflicts": [],
+  "merged_aliases": [],
+  "review": [],
+  "generated": {
+    "date": "2026-12-20",
+    "tool": "admin/build_cards.py",
+    "coordinate_system": "percents of the scene region (SCENE_RECT)",
+    "priority": "learned > override > base (runtime), overridden by DECISIONS",
+    "sources": {
+      "base_file": "dreamscape_maps/ferris-wheel/scene.json",
+      "override": "src/dreamscape_bot/maps.py COORD_OVERRIDES",
+      "learned": "dreamscape-learned.json"
+    }
+  }
+}

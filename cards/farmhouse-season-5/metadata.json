@@ -1,0 +1,216 @@
+{
+  "id": "farmhouse-season-5",
+  "name": "Farmhouse (Season 5)",
+  "season": 5,
+  "coop": false,
+  "origin": "base",
+  "order": 3,
+  "images": [],
+  "stages": [
+    {
+      "file": "stage-01.json",
+      "items": [
+        "airship",
+        "corn",
+        "fence",
+        "fur mantle",
+        "glass bottle",
+        "pine tree",
+        "shovel"
+      ]
+    },
+    {
+      "file": "stage-02.json",
+      "items": [
+        "airship",
+        "balloons",
+        "corn",
+        "fence",
+        "fur mantle",
+        "glass bottle",
+        "hanging rug",
+        "pine tree",
+        "shovel",
+        "sword"
+      ]
+    },
+    {
+      "file": "stage-03.json",
+      "items": [
+        "balloons",
+        "chimney",
+        "corn",
+        "fence",
+        "fur mantle",
+        "glass bottle",
+        "spiked flail",
+        "sword",
+        "turkey",
+        "yak"
+      ]
+    },
+    {
+      "file": "stage-04.json",
+      "items": [
+        "airship",
+        "balloons",
+        "corn",
+        "earmuffs",
+        "eggs",
+        "fence",
+        "hanging rug",
+        "pine tree",
+        "potatoes",
+        "skylight",
+        "spiked flail",
+        "sword"
+      ]
+    },
+    {
+      "file": "stage-05.json",
+      "items": [
+        "balloons",
+        "chimney",
+        "corn",
+        "earmuffs",
+        "flower basket",
+        "glass bottle",
+        "iron axe",
+        "ladle",
+        "patch",
+        "skylight",
+        "yak"
+      ]
+    },
+    {
+      "file": "stage-06.json",
+      "items": [
+        "airship",
+        "corn",
+        "earmuffs",
+        "fence",
+        "flower basket",
+        "fork knife",
+        "glass bottle",
+        "glove",
+        "hanging rug",
+        "megaphone",
+        "pine tree",
+        "shovel"
+      ]
+    },
+    {
+      "file": "stage-07.json",
+      "items": [
+        "apple",
+        "balloons",
+        "chestplate",
+        "chimney",
+        "crossbow",
+        "earmuffs",
+        "eggs",
+        "fork knife",
+        "fur mantle",
+        "glass bottle",
+        "hanging rug",
+        "ladle",
+        "mushroom",
+        "patch",
+        "pigeon",
+        "pine tree",
+        "potatoes",
+        "pumpkin",
+        "shield",
+        "shovel",
+        "skylight",
+        "yak"
+      ]
+    },
+    {
+      "file": "stage-08.json",
+      "items": [
+        "apple",
+        "chimney",
+        "crossbow",
+        "earmuffs",
+        "eggs",
+        "fish",
+        "fork knife",
+        "fur mantle",
+        "glass bottle",
+        "hanging rug",
+        "iron axe",
+        "iron pot",
+        "ladle",
+        "mushroom",
+        "pigeon",
+        "potatoes",
+        "pumpkin",
+        "shield",
+        "shovel",
+        "spiked flail",
+        "sword",
+        "yak"
+      ]
+    }
+  ],
+  "items": [
+    "airship",
+    "apple",
+    "balloons",
+    "chestplate",
+    "chimney",
+    "corn",
+    "crossbow",
+    "earmuffs",
+    "eggs",
+    "fence",
+    "fish",
+    "flower basket",
+    "fork knife",
+    "fur mantle",
+    "glass bottle",
+    "glove",
+    "hanging rug",
+    "iron axe",
+    "iron pot",
+    "ladle",
+    "megaphone",
+    "mushroom",
+    "patch",
+    "pigeon",
+    "pine tree",
+    "potatoes",
+    "pumpkin",
+    "shield",
+    "shovel",
+    "skylight",
+    "spiked flail",
+    "sword",
+    "turkey",
+    "yak"
+  ],
+  "items_without_coords": [],
+  "stats": {
+    "base_file": 34,
+    "override": 0,
+    "learned": 0,
+    "unified": 34,
+    "conflicts": 0,
+    "merged_aliases": 0
+  },
+  "conflicts": [],
+  "merged_aliases": [],
+  "review": [],
+  "generated": {
+    "date": "2026-12-20",
+    "tool": "admin/build_cards.py",
+    "coordinate_system": "percents of the scene region (SCENE_RECT)",
+    "priority": "learned > override > base (runtime), overridden by DECISIONS",
+    "sources": {
+      "base_file": "dreamscape_maps/farmhouse-season-5/scene.json",
+      "override": "src/dreamscape_bot/maps.py COORD_OVERRIDES",
+      "learned": "dreamscape-learned.json"
+    }
+  }
+}

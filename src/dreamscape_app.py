@@ -33,7 +33,15 @@ BASE = app_dir()
 os.chdir(BASE)
 if str(BASE) not in sys.path:
     sys.path.insert(0, str(BASE))
-import dreamscape_bot as bot
+try:
+    import dreamscape_bot as bot
+except Exception as exc:
+    # A broken/missing cards/ raises DreamscapeError while the package init is
+    # still running (the class name is not bound yet) — catch by name.
+    if type(exc).__name__ == 'DreamscapeError':
+        messagebox.showerror(APP_TITLE, 'Не удалось загрузить данные карт (cards/):\n\n' + str(exc))
+        raise SystemExit(1)
+    raise
 import logging
 
 def _quiet_rapidocr():
@@ -447,12 +455,9 @@ class App:
         self.status.set(f'Запущено ботов: {started}. Открывайте этапы в играх — карты определятся сами.')
 
     def _load_shared_data(self):
-        bot.RU_NAMES.clear()
-        bot.load_custom_maps(BASE / bot.CUSTOM_MAPS_FILENAME)
         words = bot.load_ru_names(BASE / bot.RU_NAMES_FILENAME)
-        refs = bot.load_scene_refs(BASE / bot.SCENES_DIRNAME)
-        learned = bot.load_learned_coordinates(BASE / bot.LEARNED_COORDINATES_FILENAME)
-        self.write_log(None, f'Словарь: {words} названий, картинок карт: {refs}, выученных точек: {learned}.')
+        refs = bot.load_scene_refs(bot.CARDS_DIR)
+        self.write_log(None, f'Словарь: {words} названий, карт: {len(bot.MAPS)}, картинок сцен: {refs}.')
         if bot.TAP_RANDOM_RANGE:
             self.write_log(None, 'Случайная пауза между нажатиями: %.2f–%.2f сек.' % bot.TAP_RANDOM_RANGE)
         self.shared_ready = True
@@ -487,11 +492,10 @@ class App:
             engine = bot.create_ocr_engine(lang)
             _quiet_rapidocr()
             print('Готово. Откройте этап в игре и нажмите старт.')
-            learned_path = BASE / bot.LEARNED_COORDINATES_FILENAME
             work_dir = BASE / 'logs'
             while not worker.stop_event.is_set():
                 try:
-                    bot.run_auto_mode(adb, worker.serial, engine, work_dir / f'live-{worker.tag}.png', work_dir / f'targets-{worker.tag}.png', work_dir / f'preview-{worker.tag}.png', 0.22, 40, None, False, True, False, learned_path, True, False, BASE / bot.SCENES_DIRNAME)
+                    bot.run_auto_mode(adb, worker.serial, engine, work_dir / f'live-{worker.tag}.png', work_dir / f'targets-{worker.tag}.png', work_dir / f'preview-{worker.tag}.png', 0.22, 40, None, False, True, False, bot.CARDS_DIR, True, False)
                 except KeyboardInterrupt:
                     break
                 except bot.DreamscapeError as exc:
@@ -567,7 +571,7 @@ class App:
             win.destroy()
 
         def new_map():
-            choose(bot.create_custom_map(BASE / bot.CUSTOM_MAPS_FILENAME))
+            choose(bot.create_custom_map(bot.CARDS_DIR))
 
         tk.Button(left, text='➕ Это новая карта —\nбот будет учиться', font=('Segoe UI', 11, 'bold'), bg='#ffd84d', relief='raised', padx=8, pady=6, command=new_map).pack(fill='x', pady=4)
         ttk.Button(left, text='Пропустить', command=win.destroy).pack(fill='x', pady=4)

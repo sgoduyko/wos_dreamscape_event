@@ -1,0 +1,310 @@
+{
+  "id": "winter-garden",
+  "name": "Winter Garden",
+  "season": 4,
+  "coop": false,
+  "origin": "base",
+  "order": 13,
+  "images": [],
+  "stages": [
+    {
+      "file": "stage-01.json",
+      "items": [
+        "barrel",
+        "chili peppers",
+        "picnic basket",
+        "pruning shears",
+        "pumpkin",
+        "scroll",
+        "watering can"
+      ]
+    },
+    {
+      "file": "stage-02.json",
+      "items": [
+        "beetle",
+        "bird's nest",
+        "bug net",
+        "clock",
+        "gloves",
+        "mushroom",
+        "rake",
+        "seed bag"
+      ]
+    },
+    {
+      "file": "stage-03.json",
+      "items": [
+        "barrel",
+        "bird's nest",
+        "chili peppers",
+        "clock",
+        "footprints",
+        "glass bottle",
+        "hand shovel",
+        "mouse",
+        "mushroom",
+        "rake",
+        "scroll",
+        "seed bag"
+      ]
+    },
+    {
+      "file": "stage-04.json",
+      "items": [
+        "barrel",
+        "beetle",
+        "bird's nest",
+        "boots",
+        "cat",
+        "chili peppers",
+        "clock",
+        "key",
+        "mouse",
+        "picnic basket",
+        "pruning shears",
+        "rabbit",
+        "snake",
+        "water stain"
+      ]
+    },
+    {
+      "file": "stage-05.json",
+      "items": [
+        "8",
+        "beetle",
+        "bird's nest",
+        "bug net",
+        "chili peppers",
+        "clock",
+        "footprints",
+        "glass bottle",
+        "hand shovel",
+        "hoe",
+        "ladder",
+        "magnifier",
+        "mushroom",
+        "rope",
+        "sunflower",
+        "umbrella"
+      ]
+    },
+    {
+      "file": "stage-06.json",
+      "items": [
+        "barrel",
+        "beetle",
+        "bird's nest",
+        "clock",
+        "gloves",
+        "hoe",
+        "ladder",
+        "mushroom",
+        "picnic basket",
+        "pruning shears",
+        "rabbit",
+        "rake",
+        "saw",
+        "scroll",
+        "seed bag",
+        "sunflower",
+        "water stain"
+      ]
+    },
+    {
+      "file": "stage-07.json",
+      "items": [
+        "beetle",
+        "bird's nest",
+        "bug net",
+        "clock",
+        "hand shovel",
+        "mouse",
+        "mushroom",
+        "pumpkin",
+        "scroll",
+        "scythe",
+        "straw hat",
+        "watering can",
+        "wind chime"
+      ]
+    },
+    {
+      "file": "stage-08.json",
+      "items": [
+        "banner",
+        "beetle",
+        "bird's nest",
+        "boots",
+        "clock",
+        "ladder",
+        "parrot",
+        "picture frame",
+        "rose",
+        "saw",
+        "seed bag"
+      ]
+    },
+    {
+      "file": "stage-09.json",
+      "items": [
+        "banner",
+        "bear",
+        "beetle",
+        "bird's nest",
+        "boots",
+        "bug net",
+        "cactus",
+        "chili peppers",
+        "clock",
+        "glass bottle",
+        "key",
+        "picnic basket",
+        "rabbit",
+        "spider",
+        "spotlight",
+        "watering can"
+      ]
+    },
+    {
+      "file": "stage-10.json",
+      "items": [
+        "barrel",
+        "beetle",
+        "bird's nest",
+        "bug net",
+        "footprints",
+        "ladder",
+        "magnifier",
+        "parrot",
+        "picture frame",
+        "scroll",
+        "seed bag",
+        "spider",
+        "straw hat",
+        "sunflower",
+        "watering can"
+      ]
+    },
+    {
+      "file": "stage-11.json",
+      "items": [
+        "airship",
+        "beetle",
+        "bird's nest",
+        "cactus",
+        "chili peppers",
+        "clock",
+        "footprints",
+        "glass bottle",
+        "globe",
+        "gloves",
+        "hand shovel",
+        "picnic basket",
+        "picture frame",
+        "rope",
+        "snake",
+        "sunflower",
+        "umbrella",
+        "wind chime"
+      ]
+    },
+    {
+      "file": "stage-12.json",
+      "items": [
+        "8",
+        "banner",
+        "bear",
+        "beetle",
+        "bird's nest",
+        "chili peppers",
+        "clock",
+        "key",
+        "ladder",
+        "mouse",
+        "pouch",
+        "saw",
+        "scroll",
+        "spider",
+        "straw hat",
+        "thermometer",
+        "three leaf clover",
+        "watering can"
+      ]
+    }
+  ],
+  "items": [
+    "8",
+    "airship",
+    "banner",
+    "barrel",
+    "bear",
+    "beetle",
+    "bird's nest",
+    "boots",
+    "bug net",
+    "cactus",
+    "cat",
+    "chili peppers",
+    "clock",
+    "footprints",
+    "glass bottle",
+    "globe",
+    "gloves",
+    "hand shovel",
+    "hoe",
+    "key",
+    "ladder",
+    "magnifier",
+    "mouse",
+    "mushroom",
+    "parrot",
+    "picnic basket",
+    "picture frame",
+    "pouch",
+    "pruning shears",
+    "pumpkin",
+    "rabbit",
+    "rake",
+    "rope",
+    "rose",
+    "saw",
+    "scroll",
+    "scythe",
+    "seed bag",
+    "snake",
+    "spider",
+    "spotlight",
+    "straw hat",
+    "sunflower",
+    "thermometer",
+    "three leaf clover",
+    "umbrella",
+    "water stain",
+    "watering can",
+    "wind chime"
+  ],
+  "items_without_coords": [],
+  "stats": {
+    "base_file": 49,
+    "override": 0,
+    "learned": 0,
+    "unified": 49,
+    "conflicts": 0,
+    "merged_aliases": 0
+  },
+  "conflicts": [],
+  "merged_aliases": [],
+  "review": [],
+  "generated": {
+    "date": "2026-12-20",
+    "tool": "admin/build_cards.py",
+    "coordinate_system": "percents of the scene region (SCENE_RECT)",
+    "priority": "learned > override > base (runtime), overridden by DECISIONS",
+    "sources": {
+      "base_file": "dreamscape_maps/winter-garden/scene.json",
+      "override": "src/dreamscape_bot/maps.py COORD_OVERRIDES",
+      "learned": "dreamscape-learned.json"
+    }
+  }
+}

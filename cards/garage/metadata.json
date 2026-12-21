@@ -1,0 +1,298 @@
+{
+  "id": "garage",
+  "name": "Garage",
+  "season": 3,
+  "coop": false,
+  "origin": "base",
+  "order": 31,
+  "images": [],
+  "stages": [
+    {
+      "file": "stage-01.json",
+      "items": [
+        "blackboard",
+        "cat",
+        "cogwheel",
+        "compass",
+        "exhaust pipe",
+        "globe",
+        "hourglass",
+        "lounge chair",
+        "medkit",
+        "oil puddle",
+        "picture frame",
+        "teddy bear"
+      ]
+    },
+    {
+      "file": "stage-02.json",
+      "items": [
+        "blackboard",
+        "cat",
+        "cheese",
+        "cogwheel",
+        "compass",
+        "exhaust pipe",
+        "gloves",
+        "hourglass",
+        "medkit",
+        "oil puddle",
+        "owl",
+        "picture frame",
+        "satchel",
+        "scroll",
+        "teddy bear"
+      ]
+    },
+    {
+      "file": "stage-03.json",
+      "items": [
+        "alarm clock",
+        "bell",
+        "cat",
+        "cheese",
+        "cogwheel",
+        "compass",
+        "globe",
+        "gloves",
+        "hourglass",
+        "medkit",
+        "owl",
+        "picture frame",
+        "satchel",
+        "scarf",
+        "teddy bear"
+      ]
+    },
+    {
+      "file": "stage-04.json",
+      "items": [
+        "alarm clock",
+        "camera",
+        "cheese",
+        "cogwheel",
+        "compass",
+        "cushion",
+        "gloves",
+        "hourglass",
+        "lounge chair",
+        "oil puddle",
+        "owl",
+        "picture frame",
+        "scarf",
+        "scroll",
+        "stone statue",
+        "teddy bear",
+        "telescope",
+        "thermometer"
+      ]
+    },
+    {
+      "file": "stage-05.json",
+      "items": [
+        "alarm clock",
+        "apple",
+        "bell",
+        "cat",
+        "cheese",
+        "coat rack",
+        "cogwheel",
+        "compass",
+        "cushion",
+        "globe",
+        "goggles",
+        "hourglass",
+        "lounge chair",
+        "magnifier",
+        "owl",
+        "picture frame",
+        "scroll",
+        "stone statue",
+        "telescope",
+        "thermometer",
+        "x"
+      ]
+    },
+    {
+      "file": "stage-06.json",
+      "items": [
+        "alarm clock",
+        "bell",
+        "blackboard",
+        "blueprint",
+        "camera",
+        "cheese",
+        "coat rack",
+        "cogwheel",
+        "compass",
+        "cushion",
+        "globe",
+        "goggles",
+        "hourglass",
+        "lounge chair",
+        "magnifier",
+        "owl",
+        "quill",
+        "satchel",
+        "scarf",
+        "scroll",
+        "stone statue",
+        "teddy bear",
+        "telescope",
+        "thermometer"
+      ]
+    },
+    {
+      "file": "stage-07.json",
+      "items": [
+        "alarm clock",
+        "apple",
+        "blueprint",
+        "camera",
+        "cat",
+        "cheese",
+        "cogwheel",
+        "compass",
+        "cushion",
+        "gloves",
+        "goggles",
+        "hammer",
+        "hourglass",
+        "lounge chair",
+        "magnifier",
+        "medkit",
+        "oil puddle",
+        "owl",
+        "picture frame",
+        "quill",
+        "satchel",
+        "scroll",
+        "thermometer",
+        "x"
+      ]
+    },
+    {
+      "file": "stage-08.json",
+      "items": [
+        "broom",
+        "chest",
+        "lightning",
+        "pocket knife",
+        "ruler",
+        "trophy",
+        "wrench"
+      ]
+    },
+    {
+      "file": "stage-09.json",
+      "items": [
+        "6",
+        "barrel",
+        "lightning",
+        "megaphone",
+        "plant",
+        "water cup"
+      ]
+    },
+    {
+      "file": "stage-10.json",
+      "items": [
+        "banner"
+      ]
+    },
+    {
+      "file": "stage-11.json",
+      "items": [
+        "screwdriver"
+      ]
+    },
+    {
+      "file": "stage-12.json",
+      "items": [
+        "broom",
+        "wrench"
+      ]
+    },
+    {
+      "file": "stage-13.json",
+      "items": [
+        "megaphone",
+        "wrench",
+        "wristwatch"
+      ]
+    }
+  ],
+  "items": [
+    "6",
+    "alarm clock",
+    "apple",
+    "banner",
+    "barrel",
+    "bell",
+    "blackboard",
+    "blueprint",
+    "broom",
+    "camera",
+    "cat",
+    "cheese",
+    "chest",
+    "coat rack",
+    "cogwheel",
+    "compass",
+    "cushion",
+    "exhaust pipe",
+    "globe",
+    "gloves",
+    "goggles",
+    "hammer",
+    "hourglass",
+    "lightning",
+    "lounge chair",
+    "magnifier",
+    "medkit",
+    "megaphone",
+    "oil puddle",
+    "owl",
+    "picture frame",
+    "plant",
+    "pocket knife",
+    "quill",
+    "ruler",
+    "satchel",
+    "scarf",
+    "screwdriver",
+    "scroll",
+    "stone statue",
+    "teddy bear",
+    "telescope",
+    "thermometer",
+    "trophy",
+    "water cup",
+    "wrench",
+    "wristwatch",
+    "x"
+  ],
+  "items_without_coords": [],
+  "stats": {
+    "base_file": 47,
+    "override": 1,
+    "learned": 0,
+    "unified": 48,
+    "conflicts": 0,
+    "merged_aliases": 0
+  },
+  "conflicts": [],
+  "merged_aliases": [],
+  "review": [],
+  "generated": {
+    "date": "2026-12-20",
+    "tool": "admin/build_cards.py",
+    "coordinate_system": "percents of the scene region (SCENE_RECT)",
+    "priority": "learned > override > base (runtime), overridden by DECISIONS",
+    "sources": {
+      "base_file": "dreamscape_maps/garage/scene.json",
+      "override": "src/dreamscape_bot/maps.py COORD_OVERRIDES",
+      "learned": "dreamscape-learned.json"
+    }
+  }
+}

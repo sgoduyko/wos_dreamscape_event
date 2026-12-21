@@ -1,6 +1,6 @@
 '''Эмулятор события Dreamscape: фиктивный ADB-устройство для dev-стенда.
 
-Отдаёт карту из dreamscape_maps/ как ADB-устройство на 127.0.0.1:<port>,
+Отдаёт карту из cards/ как ADB-устройство на 127.0.0.1:<port>,
 чтобы неизменённый бот (src/dreamscape_bot, FR-005) прогонялся против него:
 
   * exec:screencap -p      -> PNG 720x1280 текущей сцены (scene_render.py)
@@ -44,9 +44,7 @@ from scene_render import (  # noqa: E402
     SceneData,
     grid_position,
     item_screen_center,
-    load_coord_overrides,
-    load_learned,
-    load_maps,
+    load_cards,
     load_ru_names,
     normalise,
 )
@@ -760,16 +758,14 @@ def main(argv: 'list[str] | None' = None) -> 'int':
         except (OSError, ValueError, AttributeError):
             pass
     args = build_arg_parser().parse_args(argv)
-    # 1. загрузка данных (read-only, FR-005)
+    # 1. загрузка данных (read-only, FR-005): cards/ — единый источник
     try:
-        maps = load_maps(ROOT / 'dreamscape_maps',
-                         load_learned(ROOT / 'dreamscape-learned.json'),
-                         load_coord_overrides(ROOT / 'src' / 'dreamscape_bot' / 'maps.py'))
+        maps = load_cards(ROOT / 'cards')
     except (OSError, ValueError) as exc:
-        print(f'ошибка: не удалось загрузить данные карт: {exc}')
+        print(f'ошибка: не удалось загрузить данные карт (cards/): {exc}')
         return 1
     if not maps:
-        print('ошибка: dreamscape_maps/index.json пуст или не читается')
+        print('ошибка: в cards/ нет ни одной карты')
         return 1
     try:
         scene = resolve_map(maps, args.map)
@@ -786,7 +782,7 @@ def main(argv: 'list[str] | None' = None) -> 'int':
     ru_names = load_ru_names(ROOT / 'dreamscape_ru_names.txt')
     if args.lang == 'ru':
         log.info(f'переводы загружены: {len(ru_names)} имён из dreamscape_ru_names.txt')
-    renderer = Renderer(scene, ROOT, lang=args.lang, ru_names=ru_names)
+    renderer = Renderer(scene, lang=args.lang, ru_names=ru_names)
     state = EventState(scene, renderer, log, ghost=args.ghost)
     # 2. bind + listen
     server = AdbServer(args.port, state, log)

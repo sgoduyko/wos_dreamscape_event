@@ -1,0 +1,408 @@
+{
+  "id": "stable",
+  "name": "Stable",
+  "season": 2,
+  "coop": false,
+  "origin": "base",
+  "order": 45,
+  "images": [
+    "stable.png"
+  ],
+  "stages": [
+    {
+      "file": "stage-01.json",
+      "items": [
+        "barrel",
+        "bell",
+        "boots",
+        "broom",
+        "ladder",
+        "paper windmill",
+        "parrot",
+        "pitchfork",
+        "saddle",
+        "sign post",
+        "straw hat",
+        "wind vane"
+      ]
+    },
+    {
+      "file": "stage-02.json",
+      "items": [
+        "barrel",
+        "bell",
+        "boots",
+        "broom",
+        "cat",
+        "ladder",
+        "paper windmill",
+        "parrot",
+        "pitchfork",
+        "rabbit",
+        "rubber duck",
+        "saddle",
+        "shovel",
+        "wind vane",
+        "wooden stake"
+      ]
+    },
+    {
+      "file": "stage-03.json",
+      "items": [
+        "basket",
+        "broom",
+        "cat",
+        "fish bone",
+        "ladder",
+        "paper windmill",
+        "parrot",
+        "rabbit",
+        "rubber duck",
+        "saddle",
+        "shovel",
+        "sign post",
+        "water stain",
+        "wind vane",
+        "wooden stake"
+      ]
+    },
+    {
+      "file": "stage-04.json",
+      "items": [
+        "barrel",
+        "basket",
+        "beast trap",
+        "boots",
+        "broom",
+        "brush",
+        "fish bone",
+        "ladder",
+        "ladle",
+        "parrot",
+        "pitchfork",
+        "pouch",
+        "rubber duck",
+        "saddle",
+        "water stain",
+        "wind vane"
+      ]
+    },
+    {
+      "file": "stage-05.json",
+      "items": [
+        "beast trap",
+        "bell",
+        "boots",
+        "bowl",
+        "broom",
+        "brush",
+        "butterfly",
+        "cat",
+        "eagle",
+        "gloves",
+        "key",
+        "ladder",
+        "ladle",
+        "paper windmill",
+        "parrot",
+        "pitchfork",
+        "rubber duck",
+        "saddle",
+        "straw hat",
+        "water stain",
+        "wooden cart"
+      ]
+    },
+    {
+      "file": "stage-06.json",
+      "items": [
+        "apron",
+        "beast trap",
+        "bell",
+        "boots",
+        "broom",
+        "cat",
+        "fish bone",
+        "giant elk",
+        "gloves",
+        "key",
+        "ladle",
+        "paper windmill",
+        "parrot",
+        "pouch",
+        "rabbit",
+        "rubber duck",
+        "saddle",
+        "shovel",
+        "sign post",
+        "straw hat",
+        "water stain",
+        "wind vane",
+        "wooden cart",
+        "wooden stake"
+      ]
+    },
+    {
+      "file": "stage-07.json",
+      "items": [
+        "apron",
+        "barrel",
+        "basket",
+        "beast trap",
+        "bell",
+        "bowl",
+        "broom",
+        "brush",
+        "butterfly",
+        "cat",
+        "fish bone",
+        "footprint",
+        "giant elk",
+        "parrot",
+        "pitchfork",
+        "pouch",
+        "rabbit",
+        "rubber duck",
+        "saddle",
+        "sign post",
+        "straw hat",
+        "water stain",
+        "wind vane",
+        "wooden stake"
+      ]
+    },
+    {
+      "file": "stage-08.json",
+      "items": [
+        "apron",
+        "boots",
+        "brush",
+        "butterfly",
+        "feather",
+        "giant elk",
+        "horseshoe",
+        "key",
+        "lock",
+        "ostrich egg",
+        "parrot",
+        "rabbit",
+        "rubber duck",
+        "squirrel",
+        "wind vane"
+      ]
+    },
+    {
+      "file": "stage-09.json",
+      "items": [
+        "bowl",
+        "brush",
+        "cat",
+        "clay jug",
+        "collar",
+        "gloves",
+        "horseshoe",
+        "l",
+        "lock",
+        "ostrich egg",
+        "pitchfork",
+        "rubber duck",
+        "squirrel",
+        "whip",
+        "yak"
+      ]
+    },
+    {
+      "file": "stage-10.json",
+      "items": [
+        "basket",
+        "bell",
+        "bucket",
+        "butterfly",
+        "cat",
+        "chain",
+        "chameleon",
+        "clay jug",
+        "feather",
+        "gloves",
+        "horseshoe",
+        "pitchfork",
+        "pouch",
+        "rubber duck",
+        "sign post",
+        "squirrel",
+        "yak"
+      ]
+    },
+    {
+      "file": "stage-11.json",
+      "items": [
+        "barrel",
+        "boots",
+        "broom",
+        "carrot",
+        "collar",
+        "fish bone",
+        "giant elk",
+        "horseshoe",
+        "key",
+        "lantern",
+        "pouch",
+        "rabbit",
+        "rubber duck",
+        "squirrel",
+        "straw hat",
+        "wind vane",
+        "yak"
+      ]
+    },
+    {
+      "file": "stage-12.json",
+      "items": [
+        "apron",
+        "beast trap",
+        "bell",
+        "brush",
+        "bucket",
+        "carrot",
+        "cat",
+        "eagle",
+        "fish bone",
+        "gloves",
+        "heart",
+        "lantern",
+        "lock",
+        "owl",
+        "paper windmill",
+        "pouch",
+        "sign post",
+        "straw hat",
+        "water stain",
+        "yak"
+      ]
+    }
+  ],
+  "items": [
+    "apron",
+    "barrel",
+    "basket",
+    "beast trap",
+    "bell",
+    "boots",
+    "bowl",
+    "broom",
+    "brush",
+    "bucket",
+    "butterfly",
+    "carrot",
+    "cat",
+    "chain",
+    "chameleon",
+    "clay jug",
+    "collar",
+    "eagle",
+    "feather",
+    "fish bone",
+    "footprint",
+    "giant elk",
+    "gloves",
+    "heart",
+    "horseshoe",
+    "key",
+    "l",
+    "ladder",
+    "ladle",
+    "lantern",
+    "lock",
+    "notice board",
+    "ostrich egg",
+    "owl",
+    "paper windmill",
+    "parrot",
+    "pitchfork",
+    "pouch",
+    "rabbit",
+    "rubber duck",
+    "saddle",
+    "shovel",
+    "sign post",
+    "squirrel",
+    "straw hat",
+    "water stain",
+    "whip",
+    "wind vane",
+    "wooden cart",
+    "wooden stake",
+    "yak",
+    "глиняный сосу",
+    "деревянная тачк",
+    "лужа",
+    "огромный олев",
+    "пень"
+  ],
+  "items_without_coords": [],
+  "stats": {
+    "base_file": 50,
+    "override": 0,
+    "learned": 7,
+    "unified": 56,
+    "conflicts": 1,
+    "merged_aliases": 2
+  },
+  "conflicts": [
+    {
+      "item": "l",
+      "chosen": {
+        "key": "буква l",
+        "source": "learned",
+        "x": 24.7788,
+        "y": 30.4465
+      },
+      "rejected": [
+        {
+          "key": "l",
+          "source": "base_file",
+          "x": 25.28,
+          "y": 28.62
+        }
+      ],
+      "resolution": "priority",
+      "note": "по приоритету learned > override > base"
+    }
+  ],
+  "merged_aliases": [
+    {
+      "canonical": "l",
+      "aliases": [
+        {
+          "key": "буква l",
+          "source": "learned",
+          "x": 24.7788,
+          "y": 30.4465
+        }
+      ]
+    },
+    {
+      "canonical": "notice board",
+      "aliases": [
+        {
+          "key": "доска объявлений",
+          "source": "learned",
+          "x": 16.8142,
+          "y": 44.3843
+        }
+      ]
+    }
+  ],
+  "review": [],
+  "generated": {
+    "date": "2026-12-20",
+    "tool": "admin/build_cards.py",
+    "coordinate_system": "percents of the scene region (SCENE_RECT)",
+    "priority": "learned > override > base (runtime), overridden by DECISIONS",
+    "sources": {
+      "base_file": "dreamscape_maps/stable/scene.json",
+      "override": "src/dreamscape_bot/maps.py COORD_OVERRIDES",
+      "learned": "dreamscape-learned.json"
+    }
+  }
+}

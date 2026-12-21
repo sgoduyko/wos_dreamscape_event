@@ -1,0 +1,236 @@
+{
+  "id": "chinese-temple",
+  "name": "Chinese Temple",
+  "season": 4,
+  "coop": false,
+  "origin": "base",
+  "order": 18,
+  "images": [],
+  "stages": [
+    {
+      "file": "stage-01.json",
+      "items": [
+        "fishing rod",
+        "paper fan",
+        "rabbit",
+        "steamed bun",
+        "wooden horse"
+      ]
+    },
+    {
+      "file": "stage-02.json",
+      "items": [
+        "clay bust",
+        "fishing rod",
+        "lotus",
+        "rabbit",
+        "sheathed sword",
+        "steamed bun",
+        "wooden horse"
+      ]
+    },
+    {
+      "file": "stage-03.json",
+      "items": [
+        "chain",
+        "chinese knot",
+        "fish",
+        "fishing rod",
+        "paper fan",
+        "paper umbrella",
+        "rabbit",
+        "water jar"
+      ]
+    },
+    {
+      "file": "stage-04.json",
+      "items": [
+        "chain",
+        "monkey",
+        "paper umbrella",
+        "rabbit",
+        "sheathed sword",
+        "steamed bun",
+        "wooden horse"
+      ]
+    },
+    {
+      "file": "stage-05.json",
+      "items": [
+        "firecracker",
+        "fish",
+        "paper umbrella",
+        "pouch",
+        "rabbit",
+        "sailboat",
+        "sheathed sword",
+        "steamed bun",
+        "water jar"
+      ]
+    },
+    {
+      "file": "stage-06.json",
+      "items": [
+        "clay bust",
+        "firecracker",
+        "fish",
+        "game board",
+        "hot air balloon",
+        "ladder",
+        "paper fan",
+        "paper umbrella",
+        "stone lion",
+        "wooden horse"
+      ]
+    },
+    {
+      "file": "stage-07.json",
+      "items": [
+        "basket",
+        "fish",
+        "fishing rod",
+        "game board",
+        "ladder",
+        "lotus",
+        "rabbit",
+        "sailboat",
+        "vase"
+      ]
+    },
+    {
+      "file": "stage-08.json",
+      "items": [
+        "basket",
+        "bell",
+        "bench",
+        "butterfly",
+        "calligraphy brush",
+        "chain",
+        "clay bust",
+        "game board",
+        "hot air balloon",
+        "lotus",
+        "monkey",
+        "plant",
+        "pouch",
+        "water jar"
+      ]
+    },
+    {
+      "file": "stage-09.json",
+      "items": [
+        "broom",
+        "flute"
+      ]
+    },
+    {
+      "file": "stage-10.json",
+      "items": [
+        "book",
+        "chinese drum",
+        "fishing net",
+        "flute",
+        "gourd",
+        "ink painting",
+        "lotus leaf",
+        "red triangle flag",
+        "tea set"
+      ]
+    },
+    {
+      "file": "stage-11.json",
+      "items": [
+        "crate",
+        "flute",
+        "ink painting",
+        "plum blossom",
+        "red crowned crane",
+        "snake"
+      ]
+    },
+    {
+      "file": "stage-12.json",
+      "items": [
+        "bamboo carving",
+        "birdcage",
+        "crate",
+        "ink painting",
+        "kite",
+        "mask",
+        "panda"
+      ]
+    }
+  ],
+  "items": [
+    "bamboo carving",
+    "basket",
+    "bell",
+    "bench",
+    "birdcage",
+    "book",
+    "broom",
+    "butterfly",
+    "calligraphy brush",
+    "chain",
+    "chinese drum",
+    "chinese knot",
+    "clay bust",
+    "crate",
+    "firecracker",
+    "fish",
+    "fishing net",
+    "fishing rod",
+    "flute",
+    "game board",
+    "gourd",
+    "hot air balloon",
+    "ink painting",
+    "kite",
+    "ladder",
+    "lotus",
+    "lotus leaf",
+    "mask",
+    "monkey",
+    "panda",
+    "paper fan",
+    "paper umbrella",
+    "plant",
+    "plum blossom",
+    "pouch",
+    "rabbit",
+    "red crowned crane",
+    "red triangle flag",
+    "sailboat",
+    "sheathed sword",
+    "snake",
+    "steamed bun",
+    "stone lion",
+    "tea set",
+    "vase",
+    "water jar",
+    "wooden horse"
+  ],
+  "items_without_coords": [],
+  "stats": {
+    "base_file": 47,
+    "override": 0,
+    "learned": 0,
+    "unified": 47,
+    "conflicts": 0,
+    "merged_aliases": 0
+  },
+  "conflicts": [],
+  "merged_aliases": [],
+  "review": [],
+  "generated": {
+    "date": "2026-12-20",
+    "tool": "admin/build_cards.py",
+    "coordinate_system": "percents of the scene region (SCENE_RECT)",
+    "priority": "learned > override > base (runtime), overridden by DECISIONS",
+    "sources": {
+      "base_file": "dreamscape_maps/chinese-temple/scene.json",
+      "override": "src/dreamscape_bot/maps.py COORD_OVERRIDES",
+      "learned": "dreamscape-learned.json"
+    }
+  }
+}

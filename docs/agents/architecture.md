@@ -1,6 +1,6 @@
 # Архитектура
 
-Все факты в этом документе проверены по байт-коду, извлечённому из `Dreamscape.exe` (PyInstaller CArchive + PYZ, дизассемблирование на CPython 3.14.9); восстановленные исходники — в `src/` (см. `src/README.md`). Метод проверки — в конце.
+Все факты об эталонном `Dreamscape.exe` проверены по байт-коду (PyInstaller CArchive + PYZ, дизассемблирование на CPython 3.14.9); восстановленные исходники — в `src/` (см. `src/README.md`). Метод проверки — в конце. Факты о `src/` после feature 003 (2026-12-20, `cards/` — единый источник данных карт, конституция v2.0.0) сверены с текущими исходниками.
 
 ## Что в exe
 
@@ -17,9 +17,9 @@
 - `dreamscape_bot`: «Dreamscape Memory bot: Russian labels + automatic map detection by picture… Without --auto it only creates an annotated preview. With --auto it recognises the scene and taps targets continuously. If WoSTools has no coordinate for an item, the next manual touch teaches it.» Устаревшие упоминания «Python 3.12» и «WoSTools» — это бывшее название встроенной базы карт.
 - `dreamscape_app`: «Dreamscape — window application for the Whiteout Survival Dreamscape bot. No console needed: choose BlueStacks, press Start, open a stage in the game.»
 
-## Встроенная база карт (MAPS)
+## База карт (MAPS)
 
-Данные карт вшиты в константу `MAP_DATA_B85` — base85 (стандартный алфавит) поверх zlib-сжатого JSON. Точная формула декодирования (так делает `load_map_data`):
+В эталонном exe данные карт вшиты в константу `MAP_DATA_B85` — base85 (стандартный алфавит) поверх zlib-сжатого JSON. Точная формула декодирования (так делает `load_map_data`):
 
 ```python
 maps = json.loads(zlib.decompress(base64.b85decode("".join(MAP_DATA_B85.split()))).decode())
@@ -27,15 +27,22 @@ maps = json.loads(zlib.decompress(base64.b85decode("".join(MAP_DATA_B85.split())
 
 - **52 карты: 40 solo + 12 co-op**, сезоны 2–5 (в каждом сезоне: 10 solo + 3 co-op). Полный список id — в `modules.md`.
 - Запись карты: `id` (kebab-case), `name`, `season`, `coop`, `items` (dict: предмет → [x%, y%]), `stages` (группы предметов по стадиям; есть у 51 из 52 карт).
-- Координаты — **проценты экрана (0–100)**, не пиксели.
+- Координаты — **проценты области сцены (0–100)**, не пиксели: `item_pixel` применяет их к `SCENE_RECT` (не ко всему экрану).
 - `COORD_OVERRIDES` — dict `{map_id: {item: (x%, y%)}}` (22 карты / 42 координаты) — точечные правки, которые при импорте сливаются поверх встроенной БД. Пример: `garden-season-5 → camera (5.59, 90.03)` (встроенной БД координаты для `camera` не хватает).
 
-> В `src/` (и новых сборках из `make build`) встроенной БД **нет**: карта
-> декодирована в файлы `dreamscape_maps/` в корне репо (папка на сцену:
-> `scene.json` + `stage-NN.json` + `index.json` — порядок карт). Загружает
-> `dreamscape_bot/maps.py` при старте; поиск: CWD → `sys._MEIPASS` (frozen,
-> в onedir это `_internal/`) → папка рядом с exe → каталоги вокруг
-> `__file__`. Смысл полей и `COORD_OVERRIDES` — как описано выше.
+> **В `src/` (и новых сборках из `make build`) база — `cards/`** (feature 003,
+> 2026-12-20; конституция v2.0.0): папка на карту `cards/<id>/` =
+> `metadata.json` (описание карты) + `cords/coords.json` (**единый** набор
+> координат — в него при миграции смещены встроенная БД, `COORD_OVERRIDES`
+> и `dreamscape-learned.json`) + `*.png` (картинки сцен, до 3 вариантов).
+> `MAP_DATA_B85` и `COORD_OVERRIDES` в исходнике отсутствуют. Порядок карт —
+> `metadata.order` (0–52, от него — номера `--map N` и нумерация
+> `--list-maps`). Загружает `dreamscape_bot/maps.py` (`load_cards`) при
+> старте; поиск: CWD → `sys._MEIPASS` (frozen, в onedir это `_internal/`) →
+> папка рядом с exe → каталоги вокруг `__file__`. `cards/` отсутствует или
+> карта битая — явная `DreamscapeError` со списком просмотренных путей /
+> имен файлов, **без fallback** на старые файлы (FR-007). Схема полей —
+> `specs/003-cards-single-source/data-model.md`, форматы — `modules.md`.
 
 ## Ключевые константы (значения проверены)
 
@@ -53,22 +60,21 @@ maps = json.loads(zlib.decompress(base64.b85decode("".join(MAP_DATA_B85.split())
 | `IMAGE_MATCH_MIN` / `IMAGE_MATCH_MARGIN` | 0.8 / 0.06 | мин. сходство сцены + запас над вторым кандидатом |
 | `SCENE_CHANGE_LIMIT` | 0.55 | сходство с текущей картой упало ниже — «сцена сменилась» |
 | `SIGNATURE_SIZE` | (60, 96) | размер сигнатуры сцены |
-| `SCENE_REFS` | {} | референсы сцен в памяти (из `dreamscape_scenes/*.png`) |
+| `SCENE_REFS` | {} | референсы сцен в памяти (из PNG карт `cards/<id>/*.png`) |
 | `POST_TAP_SETTLE_SECONDS` | 1.15 | ожидание после каждого тапа |
 | `TRANSITION_SCAN_DELAY_SECONDS` | 0.4 | пауза между сканами в момент перехода |
 | `STAGE_END_EMPTY_SCANS` | 6 | 6 пустых сканов подряд = стадия завершена |
 | `MAX_REFS_PER_MAP` | 3 | не более 3 референсных скриншотов на карту |
 | `LEARN_TOUCH_TIMEOUT_SECONDS` | 25.0 | тайм-аут ожидания касания при заучивании |
 | `TAP_RANDOM_RANGE` | `None` по умолчанию | случайный доп. разброс тапа; задаётся `--tap-random MIN MAX` (мин 0.05) |
-| `SCENES_DIRNAME` | `dreamscape_scenes` | папка референсов карт |
-| `ALIASES` | 5 пар | синонимы: mouse→motse, broken glass→glass, gift box→gift, bird's nest→bird nest, sailboat→boat |
+| `ALIASES` | 8 пар | синонимы (алиас → канон): motse→mouse, glass→broken glass, gift/present/present box→gift box, boat/sailing boat→sailboat, bird nest→bird's nest |
 | `_RU_ENDINGS` | 34 окончания | для `ru_stem` — отсечение русских окончаний |
 
 ## Пайплайн авто-режима (`run_auto_mode`)
 
 1. **Скриншот.** ADB `exec-out screencap -p` → PNG → `cv2.imdecode`.
 2. **Калибровка вёрстки.** `detect_scene_rect` находит белую рамку сцены по четырём краям — единый преобразователь из эталона 930×2048 в текущий экран (документация функции: вёрстка BlueStacks 720×1280 не масштабирует X/Y независимо от эталона). `detect_layout_y_offset` — вертикальный сдвиг верхней границы относительно `REFERENCE_SCENE_TOP_BORDER_Y`. Лог: `Screen layout calibrated: vertical offset -46px`.
-3. **Карта.** Кроп сцены → `scene_signature`: resize 60×96 (INTER_AREA) → GaussianBlur → BGR2LAB → вектор из средних/стд-отклонений каналов. `match_scene_by_image` сравнивает со всеми `dreamscape_scenes/*.png` (имя файла = id карты, варианты `__2`/`__3`): лучший счёт ≥ 0.8 и минимум на 0.06 выше второго. Лог: `Карта определена по картинке (NN%): <Сцена>; экран W x H. Автоклик включён.`
+3. **Карта.** Кроп сцены → `scene_signature`: resize 60×96 (INTER_AREA) → GaussianBlur → BGR2LAB → вектор из средних/стд-отклонений каналов. `match_scene_by_image` сравнивает со всеми PNG карт `cards/<id>/*.png` (папка = id карты; варианты `<id>.png`, `<id>__2.png`, `<id>__3.png`, до `MAX_REFS_PER_MAP`=3): лучший счёт ≥ 0.8 и минимум на 0.06 выше второго. Лог: `Карта определена по картинке (NN%): <Сцена>; экран W x H. Автоклик включён.`
    - Фолбэк **по названиям предметов**: распознанные подписи сверяются с предметами каждой известной карты; если ровно одна карта имеет ≥2 совпадений — карта определена (лог: `Карта определена по названиям предметов: ...`).
    - Ничего не совпало → `ask_user_for_scene` (диалог GUI с фото и кандидатами или терминал): выбрать карту или создать `custom-N`.
 4. **Цели.** `read_image_targets`: кроп панели (`TARGET_TEXT_RECT`, у co-op `COOP_...`) → `active_target_slots`: сетка 1×3 (solo) / 2×3 (co-op), слот активен, если средний красный канал < 115 → `fast_target_entries`: upscale ×2.0, RapidOCR `recognize_txt`, conf ≥ 0.45. Фолбэк — полный OCR панели (`extract_ocr_entries`) + частичные совпадения.
@@ -79,9 +85,9 @@ maps = json.loads(zlib.decompress(base64.b85decode("".join(MAP_DATA_B85.split())
 
 ## Заучивание
 
-- **Предмет** (`learn_item_coordinate`): нет координаты → бот спрашивает: «Откроется снимок сцены. Кликни мышью по предмету…» или «Ткни по предмету на телефоне…» (реальное касание через `getevent -pl`/`-l -t`, ABS_MT_POSITION_X/Y, тайм-аут 25 с). Касание вне игровой картинки → «Касание (x, y) вне игровой картинки. Попробуй ещё раз.»; **три таких касания → `Learning cancelled after three taps outside the picture.`** Сохранение: `save_learned_coordinate` → `dreamscape-learned.json` (атомарно, через `.tmp`) + предмет добавляется в `ALL_ITEMS`. Лог: `Новый предмет 'X' сохранён по месту клика (x, y).`
-- **Карта** (`ask_user_for_scene` → `create_custom_map`): неизвестная сцена → `custom-N` в `dreamscape_custom_maps.json` + `save_scene_ref` → `dreamscape_scenes/custom-N.png` (не более `MAX_REFS_PER_MAP`=3 референсов на карту).
-- Заученные координаты (`load_learned_coordinates`) при загрузке перекрывают встроенные; ключ — **сырая OCR-строка**.
+- **Предмет** (`learn_item_coordinate`): нет координаты → бот спрашивает: «Откроется снимок сцены. Кликни мышью по предмету…» или «Ткни по предмету на телефоне…» (реальное касание через `getevent -pl`/`-l -t`, ABS_MT_POSITION_X/Y, тайм-аут 25 с). Касание вне игровой картинки → «Касание (x, y) вне игровой картинки. Попробуй ещё раз.»; **три таких касания → `Learning cancelled after three taps outside the picture.`** Сохранение: `save_learned_coordinate` → `cards/<id>/cords/coords.json` (атомарно, через `.tmp`; новый предмет добавляется в `metadata.items`, обновляются `stats.unified`/`stats.learned`) + предмет добавляется в `ALL_ITEMS`. Лог: `Новый предмет 'X' сохранён по месту клика (x, y).`
+- **Карта** (`ask_user_for_scene` → `create_custom_map`): неизвестная сцена → папка `cards/custom-N/` (`metadata.json` + пустой `cords/coords.json`, `order` = max(order)+1) + `save_scene_ref` → `cards/custom-N/custom-N.png` (не более `MAX_REFS_PER_MAP`=3 PNG на карту).
+- Отдельного файла «заученных координат» больше нет: все координаты (встроенная БД, overrides и заученные) живут в едином `cards/<id>/cords/coords.json`. Ключ — **сырая OCR-строка**.
 
 ## CLI (`dreamscape_bot.main`)
 
@@ -119,12 +125,12 @@ maps = json.loads(zlib.decompress(base64.b85decode("".join(MAP_DATA_B85.split())
 
 ```
 adb screencap → рамка сцены (detect_scene_rect) + вертикальная калибровка (offset px)
-  → карта: сигнатура 60×96 vs dreamscape_scenes/*.png (≥0.8, запас 0.06)
+  → карта: сигнатура 60×96 vs PNG карт cards/<id>/ (≥0.8, запас 0.06)
            | фолбэк: совпадения подписей предметов | иначе: диалог / custom-N
   → цели: панель 1×3 (solo) / 2×3 (co-op); активные слоты (красный < 115)
            → OCR ×2.0, conf ≥ 0.45 → fuzzy-сопоставление (EN + ALIASES + RU-словарь,
              cyrillize, ru_stem), надёжное совпадение ≥ 0.82
-  → координата: dreamscape-learned.json (проценты) → пиксели (вёрстка + offset)
+  → координата: cards/<id>/cords/coords.json (проценты области сцены) → пиксели (вёрстка + offset)
            → adb input tap (delay 0.22 + разброс, settle 1.15 с)
            → проверка: 2 тапа → коррекция; 3 раунда → сброс счётчика
   → стадия: read_stage_number; завершение = экран complete или 6 пустых сканов
@@ -133,4 +139,4 @@ adb screencap → рамка сцены (detect_scene_rect) + вертикаль
 ## Как проверялось (метод)
 
 - Чтение exe только для чтения: PyInstaller-куки в конце файла (`archive_start=369664`), CArchive (13 записей, тип `s` — raw marshal), PYZ на смещении 423848 (1210 модулей, свои — только `dreamscape_bot`; `dreamscape_app` — отдельная запись CArchive).
-- Разбор на CPython 3.14.9 (`uv`), совпадающем со сборкой (`python314.dll`): `marshal` + `dis`. Топ-уровневые константы восстановлены статическим прогонем байт-кода мини-стек-машиной + точечными `dis`-окнами; база карт декодирована формулой `load_map_data` и сверена с фактическими данными (`dreamscape_scenes/`, `dreamscape_custom_maps.json`, `dreamscape-learned.json`).
+- Разбор на CPython 3.14.9 (`uv`), совпадающем со сборкой (`python314.dll`): `marshal` + `dis`. Топ-уровневые константы восстановлены статическим прогонем байт-кода мини-стек-машиной + точечными `dis`-окнами; база карт декодирована формулой `load_map_data` и сверена с фактическими данными (тогдашние файлы `dreamscape_scenes/`, `dreamscape_custom_maps.json`, `dreamscape-learned.json` — легаси, в репо остаются только для эталонного exe).

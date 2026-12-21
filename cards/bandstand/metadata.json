@@ -1,0 +1,142 @@
+{
+  "id": "bandstand",
+  "name": "Bandstand",
+  "season": 3,
+  "coop": false,
+  "origin": "base",
+  "order": 26,
+  "images": [],
+  "stages": [
+    {
+      "file": "stage-01.json",
+      "items": [
+        "basket",
+        "gift box",
+        "harp",
+        "ladder",
+        "lighthouse",
+        "sailboat",
+        "telescope"
+      ]
+    },
+    {
+      "file": "stage-02.json",
+      "items": [
+        "basket",
+        "bird's nest",
+        "gift box",
+        "harp",
+        "ladder",
+        "lighthouse",
+        "mushroom",
+        "pine tree",
+        "sailboat",
+        "telescope"
+      ]
+    },
+    {
+      "file": "stage-03.json",
+      "items": [
+        "bird's nest",
+        "gift box",
+        "harp",
+        "headwear",
+        "ladder",
+        "lighthouse",
+        "mushroom",
+        "pine tree",
+        "sailboat",
+        "statue"
+      ]
+    },
+    {
+      "file": "stage-04.json",
+      "items": [
+        "drain",
+        "footprints",
+        "harp",
+        "headwear",
+        "ladder",
+        "lighthouse",
+        "mushroom",
+        "pine tree",
+        "sailboat",
+        "umbrella"
+      ]
+    },
+    {
+      "file": "stage-05.json",
+      "items": [
+        "basket",
+        "bird's nest",
+        "drain",
+        "gift box",
+        "harp",
+        "headwear",
+        "ladder",
+        "lighthouse",
+        "mushroom",
+        "pine tree",
+        "sailboat",
+        "telescope",
+        "umbrella"
+      ]
+    },
+    {
+      "file": "stage-06.json",
+      "items": [
+        "basket",
+        "bird's nest",
+        "gift box",
+        "headwear",
+        "ladder",
+        "lighthouse",
+        "mushroom",
+        "pine tree",
+        "shovel",
+        "statue"
+      ]
+    }
+  ],
+  "items": [
+    "basket",
+    "bird's nest",
+    "drain",
+    "footprints",
+    "gift box",
+    "harp",
+    "headwear",
+    "ladder",
+    "lighthouse",
+    "mushroom",
+    "pine tree",
+    "sailboat",
+    "shovel",
+    "statue",
+    "telescope",
+    "umbrella"
+  ],
+  "items_without_coords": [],
+  "stats": {
+    "base_file": 16,
+    "override": 0,
+    "learned": 0,
+    "unified": 16,
+    "conflicts": 0,
+    "merged_aliases": 0
+  },
+  "conflicts": [],
+  "merged_aliases": [],
+  "review": [],
+  "generated": {
+    "date": "2026-12-20",
+    "tool": "admin/build_cards.py",
+    "coordinate_system": "percents of the scene region (SCENE_RECT)",
+    "priority": "learned > override > base (runtime), overridden by DECISIONS",
+    "sources": {
+      "base_file": "dreamscape_maps/bandstand/scene.json",
+      "override": "src/dreamscape_bot/maps.py COORD_OVERRIDES",
+      "learned": "dreamscape-learned.json"
+    }
+  }
+}

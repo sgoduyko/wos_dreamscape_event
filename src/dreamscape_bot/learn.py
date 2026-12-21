@@ -9,77 +9,49 @@ import cv2
 import dreamscape_bot as _bot
 from .constants import POST_TAP_SETTLE_SECONDS, SCENE_RECT
 from .errors import DreamscapeError
-from .maps import ALL_ITEMS, MAPS
-from .names import normalise
+from .maps import ALL_ITEMS
 from .adb import discover_touchscreen, pixel_to_scene_percent, tap_screen, wait_for_touch
 from .targets import scaled_rect
 
 
-def load_learned_coordinates(path: 'Path') -> 'int':
-    '''Merge user-taught item coordinates into the bundled map snapshot.'''
-
-    if not path.exists():
-        return 0
+def _atomic_write_json(path: 'Path', payload: 'dict'):
+    temporary = path.with_name(path.name + '.tmp')
     try:
-        payload = json.loads(path.read_text(encoding='utf-8'))
-    except (OSError, UnicodeError, json.JSONDecodeError) as exc:
-        raise DreamscapeError(f'Unable to read {path.name}: {exc}') from exc
-    maps_payload = payload.get('maps', {}) if isinstance(payload, dict) else {}
-    if not isinstance(maps_payload, dict):
-        raise DreamscapeError(f'Invalid learned-coordinate file: {path.name}')
-    scenes_by_id = {scene['id']: scene for scene in MAPS}
-    loaded = 0
-    for map_id, item_coords in maps_payload.items():
-        scene = scenes_by_id.get(str(map_id))
-        if scene is not None:
-            if not isinstance(item_coords, dict):
-                continue
-            for item_name, value in item_coords.items():
-                item = normalise(str(item_name))
-                if item and isinstance(value, (list, tuple)):
-                    if len(value) != 2:
-                        continue
-                    try:
-                        px, py = float(value[0]), float(value[1])
-                    except (TypeError, ValueError):
-                        continue
-                    if 0.0 <= px <= 100.0:
-                        if not 0.0 <= py <= 100.0:
-                            continue
-                    scene['coords'][item] = px, py
-                    scene['items'].add(item)
-                    loaded += 1
-        continue
-    ALL_ITEMS[:] = sorted({item for scene in MAPS for item in scene['items']})
-    return loaded
-
-def save_learned_coordinate(path: 'Path', scene: 'dict', item: 'str', percent: 'tuple[float, float]'):
-    '''Persist one coordinate without modifying the Python program itself.'''
-
-    payload = {'version': 1, 'maps': {}}
-    if path.exists():
-        try:
-            existing = json.loads(path.read_text(encoding='utf-8'))
-            if isinstance(existing, dict):
-                payload = existing
-        except (OSError, UnicodeError, json.JSONDecodeError):
-            pass
-    maps_payload = payload.setdefault('maps', {})
-    if not isinstance(maps_payload, dict):
-        maps_payload = {}
-        payload['maps'] = maps_payload
-    scene_payload = maps_payload.setdefault(scene['id'], {})
-    if not isinstance(scene_payload, dict):
-        scene_payload = {}
-        maps_payload[scene['id']] = scene_payload
-    scene_payload[item] = [round(percent[0], 4), round(percent[1], 4)]
-    payload['version'] = 1
-    temporary = path.with_suffix(path.suffix + '.tmp')
-    try:
-        temporary.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+        with open(temporary, 'w', encoding='utf-8') as handle:
+            handle.write(json.dumps(payload, ensure_ascii=False, indent=2) + '\n')
         temporary.replace(path)
     except OSError as exc:
         raise DreamscapeError(f'Unable to save {path.name}: {exc}') from exc
+
+def save_learned_coordinate(cards_dir: 'Path', scene: 'dict', item: 'str', percent: 'tuple[float, float]'):
+    '''Persist one coordinate into the single source: cards/<id>/cords/coords.json (+ metadata).'''
+
+    scene_dir = cards_dir / scene['id']
+    coords_path = scene_dir / 'cords' / 'coords.json'
+    try:
+        coords = json.loads(coords_path.read_text(encoding='utf-8-sig'))
+    except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+        raise DreamscapeError(f'Не читается {coords_path}: {exc}') from exc
+    if not isinstance(coords, dict):
+        raise DreamscapeError(f'{coords_path}: ожидался объект {{предмет: [x, y]}}')
+    is_new = item not in coords
+    coords[item] = [round(float(percent[0]), 4), round(float(percent[1]), 4)]
+    _atomic_write_json(coords_path, coords)
+    meta_path = scene_dir / 'metadata.json'
+    try:
+        metadata = json.loads(meta_path.read_text(encoding='utf-8-sig'))
+    except (OSError, UnicodeError, json.JSONDecodeError):
+        metadata = None  # defensive: without readable metadata only the coordinate is persisted
+    if isinstance(metadata, dict):
+        items = metadata.get('items')
+        if isinstance(items, list) and is_new and item not in items:
+            items.append(item)
+        stats = metadata.get('stats')
+        if isinstance(stats, dict):
+            stats['unified'] = len(coords)
+            if is_new:
+                stats['learned'] = int(stats.get('learned', 0)) + 1
+        _atomic_write_json(meta_path, metadata)
 def _enable_dpi_awareness():
     try:
         import ctypes
@@ -151,7 +123,7 @@ def choose_point_on_screenshot(image, item: 'str', layout_y_offset) -> 'tuple[in
         raise DreamscapeError('Coordinate learning was cancelled.')
     return left + point[0], top + point[1]
 
-def learn_item_coordinate(adb: 'str', serial: 'str', scene: 'dict', item: 'str', image, width: 'int', height: 'int', layout_y_offset: 'int', learned_path: 'Path', touch_profile: 'dict | None') -> 'dict | None':
+def learn_item_coordinate(adb: 'str', serial: 'str', scene: 'dict', item: 'str', image, width: 'int', height: 'int', layout_y_offset: 'int', cards_dir: 'Path', touch_profile: 'dict | None') -> 'dict | None':
     '''Teach one missing item using a phone touch or clickable screenshot.'''
 
     display_name = item if re.search('[а-я]', item) else item.title()
@@ -178,7 +150,7 @@ def learn_item_coordinate(adb: 'str', serial: 'str', scene: 'dict', item: 'str',
         if percent is None:
             print(f'  Касание ({point[0]}, {point[1]}) вне игровой картинки. Попробуй ещё раз.')
             continue
-        _bot.save_learned_coordinate(learned_path, scene, item, percent)
+        _bot.save_learned_coordinate(cards_dir, scene, item, percent)
         scene['coords'][item] = percent
         scene['items'].add(item)
         if item not in ALL_ITEMS:

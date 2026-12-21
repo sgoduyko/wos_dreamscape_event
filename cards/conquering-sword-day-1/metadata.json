@@ -1,0 +1,120 @@
+{
+  "id": "conquering-sword-day-1",
+  "name": "Conquering Sword (Day 1)",
+  "season": 4,
+  "coop": true,
+  "origin": "base",
+  "order": 25,
+  "images": [],
+  "stages": [
+    {
+      "file": "stage-01.json",
+      "items": [
+        "backpack",
+        "barrel",
+        "bedroll",
+        "book",
+        "boomerang",
+        "butterfly",
+        "canned food",
+        "clock tower",
+        "compass",
+        "crown",
+        "flame",
+        "flare",
+        "gloves",
+        "handgun",
+        "headwear",
+        "horn",
+        "horse",
+        "kite",
+        "mounted lion head",
+        "mushroom",
+        "poster",
+        "pouch",
+        "scroll",
+        "snowman",
+        "spiked flail",
+        "telescope",
+        "tent",
+        "tulips",
+        "water bag"
+      ]
+    },
+    {
+      "file": "stage-02.json",
+      "items": [
+        "apple",
+        "beast trap",
+        "goggles",
+        "pine tree"
+      ]
+    },
+    {
+      "file": "stage-03.json",
+      "items": []
+    },
+    {
+      "file": "stage-04.json",
+      "items": []
+    }
+  ],
+  "items": [
+    "apple",
+    "backpack",
+    "barrel",
+    "beast trap",
+    "bedroll",
+    "book",
+    "boomerang",
+    "butterfly",
+    "canned food",
+    "clock tower",
+    "compass",
+    "crown",
+    "flame",
+    "flare",
+    "gloves",
+    "goggles",
+    "handgun",
+    "headwear",
+    "horn",
+    "horse",
+    "kite",
+    "mounted lion head",
+    "mushroom",
+    "pine tree",
+    "poster",
+    "pouch",
+    "scroll",
+    "snowman",
+    "spiked flail",
+    "telescope",
+    "tent",
+    "tulips",
+    "water bag"
+  ],
+  "items_without_coords": [],
+  "stats": {
+    "base_file": 33,
+    "override": 0,
+    "learned": 0,
+    "unified": 33,
+    "conflicts": 0,
+    "merged_aliases": 0
+  },
+  "conflicts": [],
+  "merged_aliases": [],
+  "review": [],
+  "generated": {
+    "date": "2026-12-20",
+    "tool": "admin/build_cards.py",
+    "coordinate_system": "percents of the scene region (SCENE_RECT)",
+    "priority": "learned > override > base (runtime), overridden by DECISIONS",
+    "sources": {
+      "base_file": "dreamscape_maps/conquering-sword-day-1/scene.json",
+      "override": "src/dreamscape_bot/maps.py COORD_OVERRIDES",
+      "learned": "dreamscape-learned.json"
+    }
+  }
+}

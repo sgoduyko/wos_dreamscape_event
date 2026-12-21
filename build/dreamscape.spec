@@ -15,9 +15,10 @@ REPO = Path(os.environ.get('DREAMSCAPE_REPO') or Path(__file__).resolve().parent
 # rapidocr подгружает движки и подмодули через importlib.import_module,
 # модели (.onnx) и конфиги лежат в самом пакете — собираем явно.
 datas = collect_data_files('rapidocr')
-# Карты вынесены в отдельные файлы: dreamscape_maps/ (папка на сцену + index.json)
-# кладём в корень onedir-архива, рядом с exe.
-datas += [(str(REPO / 'dreamscape_maps'), 'dreamscape_maps')]
+# Карты вынесены в отдельную папку cards/ (единый источник данных бота,
+# 003-cards-single-source): cards/<id>/metadata.json + cords/coords.json +
+# картинки сцен. Кладём в корень onedir-архива, рядом с exe.
+datas += [(str(REPO / 'cards'), 'cards')]
 hiddenimports = collect_submodules('rapidocr')
 # ch_ppocr_det/utils.py тянет pyclipper и shapely, но пакет может не
 # попасть в граф импортов (ленивая подгрузка) — указываем явно.

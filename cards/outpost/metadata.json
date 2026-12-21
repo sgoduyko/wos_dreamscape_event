@@ -1,0 +1,463 @@
+{
+  "id": "outpost",
+  "name": "Outpost",
+  "season": 2,
+  "coop": false,
+  "origin": "base",
+  "order": 47,
+  "images": [
+    "outpost.png",
+    "outpost__2.png"
+  ],
+  "stages": [
+    {
+      "file": "stage-01.json",
+      "items": [
+        "barrel",
+        "bench",
+        "candle",
+        "cave",
+        "chain",
+        "cup",
+        "headwear",
+        "kite",
+        "lantern",
+        "pinecone"
+      ]
+    },
+    {
+      "file": "stage-02.json",
+      "items": [
+        "barrel",
+        "bench",
+        "candle",
+        "cave",
+        "chain",
+        "compass",
+        "cup",
+        "flag",
+        "headwear",
+        "horn",
+        "kite",
+        "lantern",
+        "pinecone"
+      ]
+    },
+    {
+      "file": "stage-03.json",
+      "items": [
+        "aurora",
+        "barrel",
+        "bench",
+        "bird",
+        "candle",
+        "cave",
+        "compass",
+        "earmuffs",
+        "flag",
+        "footprint",
+        "headwear",
+        "horn",
+        "lantern"
+      ]
+    },
+    {
+      "file": "stage-04.json",
+      "items": [
+        "aurora",
+        "barrel",
+        "bench",
+        "candle",
+        "compass",
+        "earmuffs",
+        "flag",
+        "headwear",
+        "horn",
+        "kite",
+        "lantern",
+        "moon",
+        "pinecone",
+        "pocket knife",
+        "shotgun",
+        "snow boots"
+      ]
+    },
+    {
+      "file": "stage-05.json",
+      "items": [
+        "aurora",
+        "barrel",
+        "beast trap",
+        "bench",
+        "candle",
+        "chain",
+        "flag",
+        "horn",
+        "lantern",
+        "mailbox",
+        "moon",
+        "pinecone",
+        "pocket knife",
+        "scarf",
+        "shotgun",
+        "wheel"
+      ]
+    },
+    {
+      "file": "stage-06.json",
+      "items": [
+        "animal hide",
+        "aurora",
+        "barrel",
+        "bench",
+        "bird",
+        "candle",
+        "cave",
+        "frozen waterfall",
+        "hammer",
+        "headwear",
+        "kennel",
+        "kite",
+        "lantern",
+        "pinecone",
+        "pocket knife",
+        "snow boots"
+      ]
+    },
+    {
+      "file": "stage-07.json",
+      "items": [
+        "aurora",
+        "beast trap",
+        "bench",
+        "bird",
+        "cave",
+        "compass",
+        "footprint",
+        "haystack",
+        "iron axe",
+        "iron pot",
+        "lantern",
+        "mailbox",
+        "moon",
+        "pocket knife",
+        "scarf",
+        "shotgun",
+        "snow boots",
+        "telescope",
+        "wheel"
+      ]
+    },
+    {
+      "file": "stage-08.json",
+      "items": [
+        "animal hide",
+        "aurora",
+        "backpack",
+        "beast trap",
+        "bird",
+        "candle",
+        "cave",
+        "chain",
+        "compass",
+        "cup",
+        "earmuffs",
+        "frozen waterfall",
+        "headwear",
+        "iron pot",
+        "kennel",
+        "lantern",
+        "moon",
+        "pocket knife",
+        "scarf",
+        "wheel",
+        "wind vane"
+      ]
+    },
+    {
+      "file": "stage-09.json",
+      "items": [
+        "aurora",
+        "backpack",
+        "bird",
+        "cup",
+        "earmuffs",
+        "haystack",
+        "iron axe",
+        "kennel",
+        "lantern",
+        "pinecone",
+        "rabbit",
+        "rope ladder",
+        "scarf",
+        "shovel",
+        "snow boots",
+        "stone statue",
+        "wind vane"
+      ]
+    },
+    {
+      "file": "stage-10.json",
+      "items": [
+        "aurora",
+        "backpack",
+        "bag",
+        "barrel",
+        "beast trap",
+        "footprint",
+        "frozen waterfall",
+        "horn",
+        "kennel",
+        "lantern",
+        "mailbox",
+        "rabbit",
+        "saw",
+        "shotgun",
+        "snow boots",
+        "snowman",
+        "wind vane",
+        "windmill"
+      ]
+    },
+    {
+      "file": "stage-11.json",
+      "items": [
+        "animal hide",
+        "aurora",
+        "backpack",
+        "chain",
+        "compass",
+        "cup",
+        "flag",
+        "footprint",
+        "frozen waterfall",
+        "iron axe",
+        "lantern",
+        "lighthouse",
+        "rabbit",
+        "scarf",
+        "shovel",
+        "skis",
+        "snowman",
+        "stone statue",
+        "telescope",
+        "wheel",
+        "windmill",
+        "x"
+      ]
+    },
+    {
+      "file": "stage-12.json",
+      "items": [
+        "aurora",
+        "backpack",
+        "balloon",
+        "bench",
+        "candle",
+        "compass",
+        "fish",
+        "frozen waterfall",
+        "headwear",
+        "horn",
+        "iron axe",
+        "iron pot",
+        "kite",
+        "lantern",
+        "pocket knife",
+        "rabbit",
+        "shotgun",
+        "skis",
+        "tent",
+        "windmill",
+        "wooden boat"
+      ]
+    },
+    {
+      "file": "stage-13.json",
+      "items": [
+        "animal hide",
+        "aurora",
+        "bag",
+        "balloon",
+        "barrel",
+        "beast trap",
+        "footprint",
+        "iron pot",
+        "lantern",
+        "lighthouse",
+        "pinecone",
+        "rabbit",
+        "saw",
+        "shotgun",
+        "shovel",
+        "smile",
+        "snow boots",
+        "stone statue",
+        "telescope",
+        "wheel",
+        "wooden boat"
+      ]
+    }
+  ],
+  "items": [
+    "animal hide",
+    "aurora",
+    "backpack",
+    "bag",
+    "balloon",
+    "barrel",
+    "beast trap",
+    "bench",
+    "bird",
+    "candle",
+    "cave",
+    "chain",
+    "compass",
+    "cup",
+    "earmuffs",
+    "fish",
+    "flag",
+    "footprint",
+    "frozen waterfall",
+    "hammer",
+    "haystack",
+    "headwear",
+    "horn",
+    "iron axe",
+    "iron pot",
+    "kennel",
+    "kite",
+    "lantern",
+    "lighthouse",
+    "mailbox",
+    "moon",
+    "pinecone",
+    "pocket knife",
+    "rabbit",
+    "rope ladder",
+    "saw",
+    "scarf",
+    "shotgun",
+    "shovel",
+    "skis",
+    "smile",
+    "snow boots",
+    "snowman",
+    "stone statue",
+    "telescope",
+    "tent",
+    "wheel",
+    "wind vane",
+    "windmill",
+    "wooden boat",
+    "x",
+    "буква х",
+    "железный котелс",
+    "конура",
+    "пень",
+    "соломенная",
+    "стяг"
+  ],
+  "items_without_coords": [],
+  "stats": {
+    "base_file": 51,
+    "override": 0,
+    "learned": 9,
+    "unified": 57,
+    "conflicts": 3,
+    "merged_aliases": 1
+  },
+  "conflicts": [
+    {
+      "item": "chain",
+      "chosen": {
+        "key": "chain",
+        "source": "base_file",
+        "x": 52.47,
+        "y": 64.66
+      },
+      "rejected": [
+        {
+          "key": "chain",
+          "source": "learned",
+          "x": 57.0796,
+          "y": 73.207
+        }
+      ],
+      "resolution": "decision",
+      "note": "скрин (outpost__2): base (52.47, 64.66) на цепи у венка; learned (57.08, 73.21) — пустой снег"
+    },
+    {
+      "item": "moon",
+      "chosen": {
+        "key": "луna",
+        "source": "learned",
+        "x": 87.8319,
+        "y": 13.2612
+      },
+      "rejected": [
+        {
+          "key": "moon",
+          "source": "base_file",
+          "x": 87.15,
+          "y": 12.75
+        }
+      ],
+      "resolution": "priority",
+      "note": "по приоритету learned > override > base"
+    },
+    {
+      "item": "wind vane",
+      "chosen": {
+        "key": "wind vane",
+        "source": "learned",
+        "x": 61.0619,
+        "y": 25.8457
+      },
+      "rejected": [
+        {
+          "key": "wind vane",
+          "source": "base_file",
+          "x": 67.42,
+          "y": 28.23
+        }
+      ],
+      "resolution": "priority",
+      "note": "по приоритету learned > override > base"
+    }
+  ],
+  "merged_aliases": [
+    {
+      "canonical": "moon",
+      "aliases": [
+        {
+          "key": "луna",
+          "source": "learned",
+          "x": 87.8319,
+          "y": 13.2612
+        }
+      ]
+    }
+  ],
+  "review": [
+    {
+      "item": "moon",
+      "note": "learned-ключ «луna» (OCR-микс «луна») объединён в moon; точки (87.83, 13.26) и base (87.15, 12.75) — одна луна"
+    },
+    {
+      "item": "wind vane",
+      "note": "скрин: обе точки на коньке крыши (флаг рядом); оставлена learned (приоритет) — проверить вручную"
+    }
+  ],
+  "generated": {
+    "date": "2026-12-20",
+    "tool": "admin/build_cards.py",
+    "coordinate_system": "percents of the scene region (SCENE_RECT)",
+    "priority": "learned > override > base (runtime), overridden by DECISIONS",
+    "sources": {
+      "base_file": "dreamscape_maps/outpost/scene.json",
+      "override": "src/dreamscape_bot/maps.py COORD_OVERRIDES",
+      "learned": "dreamscape-learned.json"
+    }
+  }
+}

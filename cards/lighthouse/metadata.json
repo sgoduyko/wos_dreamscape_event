@@ -1,0 +1,306 @@
+{
+  "id": "lighthouse",
+  "name": "Lighthouse",
+  "season": 4,
+  "coop": false,
+  "origin": "base",
+  "order": 14,
+  "images": [],
+  "stages": [
+    {
+      "file": "stage-01.json",
+      "items": [
+        "barrel",
+        "bench",
+        "boots",
+        "conch",
+        "crane",
+        "fake limb",
+        "kite",
+        "ladder",
+        "oar",
+        "sun"
+      ]
+    },
+    {
+      "file": "stage-02.json",
+      "items": [
+        "basket",
+        "boots",
+        "diving mask",
+        "fake limb",
+        "kite",
+        "ladder",
+        "oar",
+        "snowman",
+        "statue"
+      ]
+    },
+    {
+      "file": "stage-03.json",
+      "items": [
+        "bench",
+        "boots",
+        "broom",
+        "diving mask",
+        "fake limb",
+        "headwear",
+        "kite",
+        "ladder",
+        "oar",
+        "starfish",
+        "statue"
+      ]
+    },
+    {
+      "file": "stage-04.json",
+      "items": [
+        "anchor",
+        "boots",
+        "conch",
+        "diving mask",
+        "fish",
+        "glass bottle",
+        "ladder",
+        "oar",
+        "statue",
+        "sunflower",
+        "withered branch"
+      ]
+    },
+    {
+      "file": "stage-05.json",
+      "items": [
+        "ball",
+        "boots",
+        "broom",
+        "cannon barrel",
+        "compass",
+        "crane",
+        "diving mask",
+        "fake limb",
+        "fish",
+        "headwear",
+        "lifebuoy",
+        "rag",
+        "snowman",
+        "statue",
+        "telescope",
+        "vines"
+      ]
+    },
+    {
+      "file": "stage-06.json",
+      "items": [
+        "basket",
+        "bench",
+        "birdcage",
+        "boots",
+        "broom",
+        "clock tower",
+        "conch",
+        "diving mask",
+        "glass bottle",
+        "ladder",
+        "plane",
+        "rag",
+        "statue",
+        "sunflower",
+        "telescope",
+        "trident"
+      ]
+    },
+    {
+      "file": "stage-07.json",
+      "items": [
+        "cannon barrel",
+        "cogwheel",
+        "compass",
+        "diving mask",
+        "fish",
+        "headwear",
+        "oar",
+        "plane",
+        "seagull",
+        "statue",
+        "sunflower",
+        "windsock"
+      ]
+    },
+    {
+      "file": "stage-08.json",
+      "items": [
+        "barrel",
+        "crate",
+        "diving mask",
+        "glass bottle",
+        "hot air balloon",
+        "seagull",
+        "seahorse",
+        "snowman",
+        "statue",
+        "telescope"
+      ]
+    },
+    {
+      "file": "stage-09.json",
+      "items": [
+        "bench",
+        "clock tower",
+        "cogwheel",
+        "crack",
+        "crane",
+        "diving mask",
+        "fish",
+        "flag garland",
+        "glass bottle",
+        "hot air balloon",
+        "m",
+        "windsock"
+      ]
+    },
+    {
+      "file": "stage-10.json",
+      "items": [
+        "basket",
+        "broom",
+        "cannon barrel",
+        "cogwheel",
+        "compass",
+        "crate",
+        "diving mask",
+        "fake limb",
+        "headwear",
+        "oar",
+        "seahorse",
+        "starfish",
+        "statue",
+        "water stain",
+        "withered branch"
+      ]
+    },
+    {
+      "file": "stage-11.json",
+      "items": [
+        "barrel",
+        "clock tower",
+        "compass",
+        "crane",
+        "diving mask",
+        "fake limb",
+        "flag garland",
+        "kite",
+        "ladder",
+        "lifebuoy",
+        "shield",
+        "starfish",
+        "statue",
+        "sunflower",
+        "telescope"
+      ]
+    },
+    {
+      "file": "stage-12.json",
+      "items": [
+        "ball",
+        "barrel",
+        "birdcage",
+        "bone",
+        "clock tower",
+        "crack",
+        "diving mask",
+        "fishing net",
+        "lifebuoy",
+        "plane",
+        "rag",
+        "seagull",
+        "statue",
+        "sunflower"
+      ]
+    }
+  ],
+  "items": [
+    "anchor",
+    "ball",
+    "barrel",
+    "basket",
+    "bell",
+    "bench",
+    "birdcage",
+    "bone",
+    "boots",
+    "broom",
+    "cannon barrel",
+    "clock tower",
+    "cogwheel",
+    "compass",
+    "conch",
+    "crack",
+    "crane",
+    "crate",
+    "diving mask",
+    "fake limb",
+    "fish",
+    "fishing net",
+    "flag garland",
+    "glass bottle",
+    "headwear",
+    "hot air balloon",
+    "kite",
+    "ladder",
+    "lifebuoy",
+    "m",
+    "oar",
+    "parcel",
+    "plane",
+    "rag",
+    "seagull",
+    "seahorse",
+    "searchlight",
+    "shield",
+    "snowman",
+    "starfish",
+    "statue",
+    "sun",
+    "sunflower",
+    "telescope",
+    "triangle",
+    "trident",
+    "vines",
+    "water stain",
+    "windsock",
+    "withered branch"
+  ],
+  "items_without_coords": [],
+  "stats": {
+    "base_file": 46,
+    "override": 0,
+    "learned": 4,
+    "unified": 50,
+    "conflicts": 0,
+    "merged_aliases": 0
+  },
+  "conflicts": [],
+  "merged_aliases": [],
+  "review": [
+    {
+      "item": "barrel",
+      "note": "fuzzy-кандидат с «parcel» [learned] (d=2) НЕ объединён; скрина нет — проверить, один ли это предмет"
+    },
+    {
+      "item": "parcel",
+      "note": "fuzzy-кандидат с «barrel» [base] (d=2) НЕ объединён; скрина нет — проверить, один ли это предмет"
+    }
+  ],
+  "generated": {
+    "date": "2026-12-20",
+    "tool": "admin/build_cards.py",
+    "coordinate_system": "percents of the scene region (SCENE_RECT)",
+    "priority": "learned > override > base (runtime), overridden by DECISIONS",
+    "sources": {
+      "base_file": "dreamscape_maps/lighthouse/scene.json",
+      "override": "src/dreamscape_bot/maps.py COORD_OVERRIDES",
+      "learned": "dreamscape-learned.json"
+    }
+  }
+}

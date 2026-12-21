@@ -1,0 +1,100 @@
+{
+  "id": "custom-1",
+  "name": "Новая карта 1",
+  "season": null,
+  "coop": null,
+  "origin": "custom",
+  "order": 52,
+  "images": [
+    "custom-1.png"
+  ],
+  "stages": [],
+  "items": [
+    "basket",
+    "broom",
+    "dustpan",
+    "statue",
+    "wood pile",
+    "ловной убор",
+    "ручные часы"
+  ],
+  "items_without_coords": [],
+  "stats": {
+    "base_file": 0,
+    "override": 0,
+    "learned": 7,
+    "unified": 7,
+    "conflicts": 0,
+    "merged_aliases": 5
+  },
+  "conflicts": [],
+  "merged_aliases": [
+    {
+      "canonical": "basket",
+      "aliases": [
+        {
+          "key": "корзина",
+          "source": "learned",
+          "x": 23.6726,
+          "y": 68.4709
+        }
+      ]
+    },
+    {
+      "canonical": "broom",
+      "aliases": [
+        {
+          "key": "метла",
+          "source": "learned",
+          "x": 71.4602,
+          "y": 65.2233
+        }
+      ]
+    },
+    {
+      "canonical": "dustpan",
+      "aliases": [
+        {
+          "key": "совок",
+          "source": "learned",
+          "x": 87.1681,
+          "y": 92.5575
+        }
+      ]
+    },
+    {
+      "canonical": "statue",
+      "aliases": [
+        {
+          "key": "статуя",
+          "source": "learned",
+          "x": 68.8053,
+          "y": 53.8566
+        }
+      ]
+    },
+    {
+      "canonical": "wood pile",
+      "aliases": [
+        {
+          "key": "дрова",
+          "source": "learned",
+          "x": 82.0796,
+          "y": 66.5765
+        }
+      ]
+    }
+  ],
+  "review": [],
+  "generated": {
+    "date": "2026-12-20",
+    "tool": "admin/build_cards.py",
+    "coordinate_system": "percents of the scene region (SCENE_RECT)",
+    "priority": "learned > override > base (runtime), overridden by DECISIONS",
+    "sources": {
+      "base_file": null,
+      "override": "src/dreamscape_bot/maps.py COORD_OVERRIDES",
+      "learned": "dreamscape-learned.json"
+    }
+  }
+}

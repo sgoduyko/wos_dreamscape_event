@@ -11,7 +11,6 @@ from .maps import MAPS, SOLO_MAPS
 from .names import normalise
 from .targets import detect_scene_rect, scaled_rect
 
-SCENES_DIRNAME = 'dreamscape_scenes'
 SIGNATURE_SIZE = (60, 96)
 IMAGE_MATCH_MIN = 0.8
 IMAGE_MATCH_MARGIN = 0.06
@@ -19,42 +18,51 @@ SCENE_CHANGE_LIMIT = 0.55
 MAX_REFS_PER_MAP = 3
 SCENE_REFS: dict[str, list] = {}
 SCENE_REF_FILES: dict[str, list] = {}
-CUSTOM_MAPS_FILENAME = 'dreamscape_custom_maps.json'
-def _custom_scene(entry: 'dict') -> 'dict':
-    return {'id': entry['id'], 'name': entry.get('name', entry['id']), 'season': 0, 'coop': False, 'coords': {}, 'stages': [], 'items': set()}
+IMAGE_SUFFIXES = ('.png', '.jpg', '.jpeg', '.webp', '.bmp')
+def create_custom_map(cards_dir: 'Path', name: 'str | None'=None) -> 'dict':
+    '''Create cards/custom-N/ (metadata.json + empty cords/coords.json) and add the scene to MAPS.'''
 
-def load_custom_maps(path: 'Path') -> 'int':
-    '''Maps the user created for scenes that WoSTools does not know yet.'''
-
-    try:
-        entries = json.loads(path.read_text(encoding='utf-8'))
-    except (OSError, ValueError):
-        return 0
-    known = {scene['id'] for scene in MAPS}
-    added = 0
-    for entry in entries if isinstance(entries, list) else []:
-        if isinstance(entry, dict) and entry.get('id') and entry['id'] not in known:
-            MAPS.append(_custom_scene(entry))
-            known.add(entry['id'])
-            added += 1
-    return added
-
-def create_custom_map(path: 'Path', name: 'str | None'=None) -> 'dict':
-    entries = []
-    try:
-        entries = json.loads(path.read_text(encoding='utf-8'))
-    except (OSError, ValueError):
-        pass
-    if not isinstance(entries, list):
-        entries = []
+    from datetime import date
+    cards_dir.mkdir(parents=True, exist_ok=True)
     used = {scene['id'] for scene in MAPS}
+    try:
+        used.update(entry.name for entry in cards_dir.iterdir() if entry.is_dir())
+    except OSError:
+        pass
     number = 1
     while f'custom-{number}' in used:
         number += 1
-    entry = {'id': f'custom-{number}', 'name': name or f'Новая карта {number}'}
-    entries.append(entry)
-    path.write_text(json.dumps(entries, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
-    scene = _custom_scene(entry)
+    map_id = f'custom-{number}'
+    scene_dir = cards_dir / map_id
+    (scene_dir / 'cords').mkdir(parents=True)
+    next_order = 0
+    for entry in sorted(cards_dir.iterdir()):
+        if not entry.is_dir():
+            continue
+        try:
+            order = json.loads((entry / 'metadata.json').read_text(encoding='utf-8-sig')).get('order')
+        except (OSError, ValueError):
+            continue
+        if isinstance(order, int):
+            next_order = max(next_order, order + 1)
+    metadata = {'id': map_id,
+                'name': name or f'Новая карта {number}',
+                'season': None,
+                'coop': None,
+                'origin': 'custom',
+                'order': next_order,
+                'images': [],
+                'stages': [],
+                'items': [],
+                'items_without_coords': [],
+                'stats': {'base_file': 0, 'override': 0, 'learned': 0, 'unified': 0, 'conflicts': 0, 'merged_aliases': 0},
+                'conflicts': [],
+                'merged_aliases': [],
+                'review': [],
+                'generated': {'date': date.today().isoformat(), 'tool': 'manual', 'coordinate_system': 'percents of the scene region (SCENE_RECT)'}}
+    (scene_dir / 'metadata.json').write_text(json.dumps(metadata, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    (scene_dir / 'cords' / 'coords.json').write_text(json.dumps({}, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    scene = {'id': map_id, 'name': metadata['name'], 'season': 0, 'coop': False, 'coords': {}, 'stages': [], 'items': set()}
     MAPS.append(scene)
     return scene
 
@@ -85,51 +93,59 @@ def signature_similarity(a, b) -> 'float':
     weights = (0.6, 0.2, 0.2)
     return float(sum((w * float(np.mean(a[:, :, i] * b[:, :, i])) for i, w in enumerate(weights))))
 
-def load_scene_refs(directory: 'Path') -> 'int':
+def load_scene_refs(cards_dir: 'Path') -> 'int':
+    '''Scene pictures live in the map's own folder: cards/<id>/*.png (the folder is the id).'''
+
     SCENE_REFS.clear()
     SCENE_REF_FILES.clear()
-    directory.mkdir(exist_ok=True)
-    scenes_by_id = {scene['id']: scene for scene in MAPS}
     loaded = 0
-    for path in sorted(directory.iterdir()):
-        if path.suffix.lower() not in ('.png', '.jpg', '.jpeg', '.webp', '.bmp'):
+    for scene in MAPS:
+        scene_dir = cards_dir / scene['id']
+        if not scene_dir.is_dir():
             continue
-        stem = path.stem.split('__')[0]
-        scene = scenes_by_id.get(stem)
-        if scene is None:
-            try:
-                scene = resolve_map_hint(stem)
-            except DreamscapeError:
-                print(f'  Картинка {path.name}: не понял, какая это карта (переименуйте в id карты).')
-        image = cv2.imdecode(np.fromfile(str(path), dtype=np.uint8), cv2.IMREAD_COLOR)
-        if image is None:
+        for path in sorted(scene_dir.iterdir()):
+            if path.suffix.lower() not in IMAGE_SUFFIXES:
+                continue
+            image = cv2.imdecode(np.fromfile(str(path), dtype=np.uint8), cv2.IMREAD_COLOR)
+            if image is None:
+                continue
+            rect = detect_scene_rect(image)
+            crop = scene_crop(image, rect) if rect is not None else image
+            if crop is None:
+                continue
+            SCENE_REFS.setdefault(scene['id'], []).append(scene_signature(crop))
+            SCENE_REF_FILES.setdefault(scene['id'], []).append(path)
+            loaded += 1
             continue
-        rect = detect_scene_rect(image)
-        crop = scene_crop(image, rect) if rect is not None else image
-        if crop is None:
-            continue
-        SCENE_REFS.setdefault(scene['id'], []).append(scene_signature(crop))
-        SCENE_REF_FILES.setdefault(scene['id'], []).append(path)
-        loaded += 1
-        continue
     return loaded
 
-def save_scene_ref(directory: 'Path', scene: 'dict', crop) -> 'bool':
-    refs = SCENE_REFS.setdefault(scene['id'], [])
-    if crop is None or len(refs) >= MAX_REFS_PER_MAP:
+def save_scene_ref(cards_dir: 'Path', scene: 'dict', crop) -> 'bool':
+    '''Save a scene picture into the map folder: <id>.png, then <id>__2.png, <id>__3.png (limit counted by files on disk).'''
+
+    if crop is None:
         return False
-    directory.mkdir(exist_ok=True)
-    name = scene['id'] + (f'__{len(refs) + 1}' if refs else '') + '.png'
+    scene_dir = cards_dir / scene['id']
+    try:
+        existing = [path.name for path in scene_dir.iterdir() if path.suffix.lower() in IMAGE_SUFFIXES]
+    except OSError:
+        return False
+    if len(existing) >= MAX_REFS_PER_MAP:
+        return False
+    number = len(existing) + 1
+    name = scene['id'] + (f'__{number}' if existing else '') + '.png'
+    while (scene_dir / name).exists():
+        number += 1
+        name = f'{scene['id']}__{number}.png'
     ok, encoded = cv2.imencode('.png', crop)
     if not ok:
         return False
     try:
-        (directory / name).write_bytes(encoded.tobytes())
+        (scene_dir / name).write_bytes(encoded.tobytes())
     except OSError:
         return False
-    refs.append(scene_signature(crop))
-    SCENE_REF_FILES.setdefault(scene['id'], []).append(directory / name)
-    print(f'  Картинка карты сохранена: {SCENES_DIRNAME}\\{name}')
+    SCENE_REFS.setdefault(scene['id'], []).append(scene_signature(crop))
+    SCENE_REF_FILES.setdefault(scene['id'], []).append(scene_dir / name)
+    print(f'  Картинка карты сохранена: cards\\{scene['id']}\\{name}')
     return True
 
 def match_scene_by_image(crop) -> 'tuple[dict | None, float, float]':

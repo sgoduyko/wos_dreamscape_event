@@ -1,0 +1,310 @@
+{
+  "id": "city-hall-season-5",
+  "name": "City Hall (Season 5)",
+  "season": 5,
+  "coop": false,
+  "origin": "base",
+  "order": 5,
+  "images": [],
+  "stages": [
+    {
+      "file": "stage-01.json",
+      "items": [
+        "air drop",
+        "airship",
+        "chandelier",
+        "envelope",
+        "medal",
+        "pipe",
+        "scarf",
+        "shield",
+        "spring"
+      ]
+    },
+    {
+      "file": "stage-02.json",
+      "items": [
+        "8",
+        "air drop",
+        "airship",
+        "chandelier",
+        "diamond",
+        "envelope",
+        "flowers",
+        "medal",
+        "shield",
+        "spring"
+      ]
+    },
+    {
+      "file": "stage-03.json",
+      "items": [
+        "8",
+        "air drop",
+        "chandelier",
+        "clock",
+        "envelope",
+        "medal",
+        "newspaper",
+        "scarf",
+        "shield",
+        "spring",
+        "sun",
+        "swan"
+      ]
+    },
+    {
+      "file": "stage-04.json",
+      "items": [
+        "8",
+        "air drop",
+        "chandelier",
+        "clock",
+        "compass",
+        "diamond",
+        "flowers",
+        "globe",
+        "keys",
+        "paper windmill",
+        "scarf",
+        "spring",
+        "swan"
+      ]
+    },
+    {
+      "file": "stage-05.json",
+      "items": [
+        "8",
+        "airship",
+        "balloons",
+        "bowknot",
+        "chandelier",
+        "envelope",
+        "flowers",
+        "globe",
+        "harp",
+        "medal",
+        "number plate",
+        "scarf",
+        "shield",
+        "spring",
+        "sun"
+      ]
+    },
+    {
+      "file": "stage-06.json",
+      "items": [
+        "balloons",
+        "butterfly",
+        "chandelier",
+        "diamond",
+        "flag garland",
+        "flowers",
+        "keys",
+        "lightning",
+        "medal",
+        "n",
+        "newspaper",
+        "number plate",
+        "pipe",
+        "scarf",
+        "swan"
+      ]
+    },
+    {
+      "file": "stage-07.json",
+      "items": [
+        "balloons",
+        "camera",
+        "cat",
+        "chimney",
+        "compass",
+        "giftbox",
+        "number plate",
+        "pine tree",
+        "scroll",
+        "spring",
+        "swan",
+        "vines",
+        "walking stick"
+      ]
+    },
+    {
+      "file": "stage-08.json",
+      "items": [
+        "bowknot",
+        "cat",
+        "flag garland",
+        "giftbox",
+        "motorcycle",
+        "n",
+        "number plate",
+        "scarf",
+        "spring",
+        "star",
+        "twin swords",
+        "vines",
+        "wrench"
+      ]
+    },
+    {
+      "file": "stage-09.json",
+      "items": [
+        "balloons",
+        "cat",
+        "chandelier",
+        "cogwheel",
+        "envelope",
+        "goggles",
+        "keys",
+        "lightning",
+        "number plate",
+        "pine tree",
+        "tower",
+        "twin swords",
+        "walking stick"
+      ]
+    },
+    {
+      "file": "stage-10.json",
+      "items": [
+        "8",
+        "airship",
+        "butterfly",
+        "chimney",
+        "flag garland",
+        "flowers",
+        "goggles",
+        "lightning",
+        "medal",
+        "motorcycle",
+        "n",
+        "number plate",
+        "paper windmill",
+        "pipe",
+        "scarf",
+        "shield",
+        "spring",
+        "swan",
+        "tower"
+      ]
+    },
+    {
+      "file": "stage-11.json",
+      "items": [
+        "airship",
+        "balloons",
+        "bowknot",
+        "cat",
+        "clock",
+        "crow",
+        "diamond",
+        "giftbox",
+        "globe",
+        "goggles",
+        "medal",
+        "number plate",
+        "searchlight",
+        "tower",
+        "vines",
+        "walking stick"
+      ]
+    },
+    {
+      "file": "stage-12.json",
+      "items": [
+        "8",
+        "airship",
+        "bowknot",
+        "chimney",
+        "crack",
+        "diamond",
+        "four leaf clover",
+        "globe",
+        "goggles",
+        "keys",
+        "ladder",
+        "medal",
+        "number plate",
+        "pine tree",
+        "scroll",
+        "shield",
+        "twin swords",
+        "walking stick"
+      ]
+    }
+  ],
+  "items": [
+    "8",
+    "air drop",
+    "airship",
+    "balloons",
+    "bowknot",
+    "butterfly",
+    "camera",
+    "cat",
+    "chandelier",
+    "chimney",
+    "clock",
+    "cogwheel",
+    "compass",
+    "crack",
+    "crow",
+    "diamond",
+    "envelope",
+    "flag garland",
+    "flowers",
+    "four leaf clover",
+    "giftbox",
+    "globe",
+    "goggles",
+    "harp",
+    "keys",
+    "ladder",
+    "lightning",
+    "medal",
+    "motorcycle",
+    "n",
+    "newspaper",
+    "number plate",
+    "paper windmill",
+    "pine tree",
+    "pipe",
+    "scarf",
+    "scroll",
+    "searchlight",
+    "shield",
+    "spring",
+    "star",
+    "sun",
+    "swan",
+    "tower",
+    "twin swords",
+    "vines",
+    "walking stick",
+    "wrench"
+  ],
+  "items_without_coords": [],
+  "stats": {
+    "base_file": 46,
+    "override": 2,
+    "learned": 0,
+    "unified": 48,
+    "conflicts": 0,
+    "merged_aliases": 0
+  },
+  "conflicts": [],
+  "merged_aliases": [],
+  "review": [],
+  "generated": {
+    "date": "2026-12-20",
+    "tool": "admin/build_cards.py",
+    "coordinate_system": "percents of the scene region (SCENE_RECT)",
+    "priority": "learned > override > base (runtime), overridden by DECISIONS",
+    "sources": {
+      "base_file": "dreamscape_maps/city-hall-season-5/scene.json",
+      "override": "src/dreamscape_bot/maps.py COORD_OVERRIDES",
+      "learned": "dreamscape-learned.json"
+    }
+  }
+}

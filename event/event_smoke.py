@@ -35,9 +35,7 @@ sys.path.insert(0, str(ROOT / 'src'))
 from scene_render import (  # noqa: E402
     grid_position,
     item_screen_center,
-    load_coord_overrides,
-    load_learned,
-    load_maps,
+    load_cards,
     normalise,
 )
 
@@ -152,9 +150,7 @@ def main() -> 'int':
 
     # --- данные: карта с 3+ предметами (та же загрузка, что у стенда) ---
     try:
-        maps = load_maps(ROOT / 'dreamscape_maps',
-                         load_learned(ROOT / 'dreamscape-learned.json'),
-                         load_coord_overrides(ROOT / 'src' / 'dreamscape_bot' / 'maps.py'))
+        maps = load_cards(ROOT / 'cards')
     except (OSError, ValueError) as exc:
         safe_print(f'ошибка: данные карт: {exc}')
         return 1

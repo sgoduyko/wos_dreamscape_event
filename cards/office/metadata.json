@@ -1,0 +1,412 @@
+{
+  "id": "office",
+  "name": "Office",
+  "season": 2,
+  "coop": false,
+  "origin": "base",
+  "order": 48,
+  "images": [
+    "office.png"
+  ],
+  "stages": [
+    {
+      "file": "stage-01.json",
+      "items": [
+        "clock",
+        "compass",
+        "envelope",
+        "key",
+        "lantern",
+        "magnet",
+        "magnifier",
+        "microscope",
+        "tweezers",
+        "typewriter"
+      ]
+    },
+    {
+      "file": "stage-02.json",
+      "items": [
+        "clock",
+        "compass",
+        "envelope",
+        "key",
+        "lantern",
+        "magnet",
+        "magnifier",
+        "microscope",
+        "plant",
+        "quill",
+        "tweezers",
+        "typewriter",
+        "weighing scale"
+      ]
+    },
+    {
+      "file": "stage-03.json",
+      "items": [
+        "book",
+        "compass",
+        "envelope",
+        "gold coins",
+        "key",
+        "lantern",
+        "magnet",
+        "magnifier",
+        "microscope",
+        "pestle",
+        "plant",
+        "typewriter",
+        "umbrella"
+      ]
+    },
+    {
+      "file": "stage-04.json",
+      "items": [
+        "book",
+        "clock",
+        "envelope",
+        "goggles",
+        "gold coins",
+        "key",
+        "lantern",
+        "microscope",
+        "paper ball",
+        "pestle",
+        "scroll",
+        "stamp",
+        "typewriter",
+        "weighing scale"
+      ]
+    },
+    {
+      "file": "stage-05.json",
+      "items": [
+        "blackboard eraser",
+        "clock",
+        "compass",
+        "envelope",
+        "goggles",
+        "lantern",
+        "magnifier",
+        "microscope",
+        "paper plane",
+        "pestle",
+        "quill",
+        "scissors",
+        "stamp",
+        "test tubes",
+        "typewriter"
+      ]
+    },
+    {
+      "file": "stage-06.json",
+      "items": [
+        "blackboard eraser",
+        "book",
+        "chest",
+        "envelope",
+        "lantern",
+        "magnifier",
+        "microscope",
+        "n",
+        "paper ball",
+        "pestle",
+        "scroll",
+        "throwing knife",
+        "towel",
+        "typewriter",
+        "umbrella",
+        "weighing scale"
+      ]
+    },
+    {
+      "file": "stage-07.json",
+      "items": [
+        "clock",
+        "compass",
+        "glass bottle",
+        "gold coins",
+        "h2o",
+        "key",
+        "lantern",
+        "magnet",
+        "mouse",
+        "paper plane",
+        "plant",
+        "scissors",
+        "scroll",
+        "stamp",
+        "syringe",
+        "test tubes",
+        "triangle",
+        "tweezers",
+        "typewriter"
+      ]
+    },
+    {
+      "file": "stage-08.json",
+      "items": [
+        "book",
+        "butterfly",
+        "clock",
+        "compass",
+        "glass bottle",
+        "globe",
+        "gold coins",
+        "h2o",
+        "lantern",
+        "magnet",
+        "magnifier",
+        "n",
+        "pestle",
+        "plant",
+        "quill",
+        "scroll",
+        "syringe",
+        "throwing knife",
+        "towel",
+        "triangle",
+        "typewriter",
+        "umbrella"
+      ]
+    },
+    {
+      "file": "stage-09.json",
+      "items": [
+        "chest",
+        "envelope",
+        "glass bottle",
+        "globe",
+        "goggles",
+        "hourglass",
+        "key",
+        "lantern",
+        "magnet",
+        "magnifier",
+        "mouse",
+        "paper plane",
+        "pestle",
+        "plant",
+        "quill",
+        "sailboat",
+        "scissors",
+        "telescope",
+        "test tubes",
+        "throwing knife",
+        "weighing scale"
+      ]
+    },
+    {
+      "file": "stage-10.json",
+      "items": [
+        "butterfly",
+        "chest",
+        "clock",
+        "envelope",
+        "facemask",
+        "flag",
+        "gold coins",
+        "hourglass",
+        "lantern",
+        "paper ball",
+        "paper plane",
+        "plant",
+        "scroll",
+        "test tubes",
+        "thermometer",
+        "trophy"
+      ]
+    },
+    {
+      "file": "stage-11.json",
+      "items": [
+        "book",
+        "branch",
+        "butterfly",
+        "calendar",
+        "compass",
+        "envelope",
+        "glass bottle",
+        "globe",
+        "hourglass",
+        "lantern",
+        "magnet",
+        "magnifier",
+        "plant",
+        "ruler",
+        "scroll",
+        "throwing knife",
+        "towel",
+        "tweezers",
+        "wheat"
+      ]
+    },
+    {
+      "file": "stage-12.json",
+      "items": [
+        "branch",
+        "candle",
+        "chest",
+        "envelope",
+        "footprint",
+        "glass bottle",
+        "gold coins",
+        "hourglass",
+        "key",
+        "lantern",
+        "magnet",
+        "pestle",
+        "plant",
+        "quill",
+        "sailboat",
+        "syringe",
+        "triangle",
+        "umbrella",
+        "water stain"
+      ]
+    },
+    {
+      "file": "stage-13.json",
+      "items": [
+        "a",
+        "blackboard eraser",
+        "book",
+        "branch",
+        "clock",
+        "duffle bag",
+        "envelope",
+        "facemask",
+        "footprint",
+        "goggles",
+        "h2o",
+        "hourglass",
+        "magnifier",
+        "paper plane",
+        "plant",
+        "quill",
+        "ruler",
+        "test tubes",
+        "triangle",
+        "typewriter",
+        "weighing scale"
+      ]
+    }
+  ],
+  "items": [
+    "a",
+    "blackboard eraser",
+    "book",
+    "branch",
+    "butterfly",
+    "calendar",
+    "candle",
+    "chest",
+    "clock",
+    "compass",
+    "duffle bag",
+    "envelope",
+    "facemask",
+    "flag",
+    "footprint",
+    "glass bottle",
+    "globe",
+    "goggles",
+    "gold coins",
+    "h2o",
+    "hourglass",
+    "key",
+    "lantern",
+    "magnet",
+    "magnifier",
+    "microscope",
+    "mouse",
+    "n",
+    "paper ball",
+    "paper plane",
+    "pestle",
+    "plant",
+    "quill",
+    "ruler",
+    "sailboat",
+    "scissors",
+    "scroll",
+    "stamp",
+    "syringe",
+    "telescope",
+    "test tubes",
+    "thermometer",
+    "throwing knife",
+    "towel",
+    "triangle",
+    "trophy",
+    "tweezers",
+    "typewriter",
+    "umbrella",
+    "water stain",
+    "weighing scale",
+    "wheat",
+    "астик для доски",
+    "ступа и пестик"
+  ],
+  "items_without_coords": [],
+  "stats": {
+    "base_file": 52,
+    "override": 0,
+    "learned": 3,
+    "unified": 54,
+    "conflicts": 1,
+    "merged_aliases": 1
+  },
+  "conflicts": [
+    {
+      "item": "n",
+      "chosen": {
+        "key": "буква n",
+        "source": "learned",
+        "x": 35.177,
+        "y": 26.2517
+      },
+      "rejected": [
+        {
+          "key": "n",
+          "source": "base_file",
+          "x": 35.75,
+          "y": 26.43
+        }
+      ],
+      "resolution": "priority",
+      "note": "по приоритету learned > override > base"
+    }
+  ],
+  "merged_aliases": [
+    {
+      "canonical": "n",
+      "aliases": [
+        {
+          "key": "буква n",
+          "source": "learned",
+          "x": 35.177,
+          "y": 26.2517
+        }
+      ]
+    }
+  ],
+  "review": [
+    {
+      "item": "n",
+      "note": "скрин: обе точки на окне; карточка с буквой видна на правом шкафу (~75, 30); оставлена learned (приоритет) — проверить вручную"
+    }
+  ],
+  "generated": {
+    "date": "2026-12-20",
+    "tool": "admin/build_cards.py",
+    "coordinate_system": "percents of the scene region (SCENE_RECT)",
+    "priority": "learned > override > base (runtime), overridden by DECISIONS",
+    "sources": {
+      "base_file": "dreamscape_maps/office/scene.json",
+      "override": "src/dreamscape_bot/maps.py COORD_OVERRIDES",
+      "learned": "dreamscape-learned.json"
+    }
+  }
+}

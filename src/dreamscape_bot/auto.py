@@ -11,15 +11,14 @@ from .maps import MAPS, SOLO_MAP_COUNT
 from .names import normalise
 from .ocr import match_targets
 from .targets import (annotate, detect_layout_y_offset, detect_scene_rect, item_pixel, read_image_targets, read_stage_number, show_matches, stage_completion_visible)
-from .scenes import (IMAGE_MATCH_MARGIN, IMAGE_MATCH_MIN, SCENE_CHANGE_LIMIT, SCENE_REFS, SCENES_DIRNAME, ask_user_for_scene, match_scene_by_image, resolve_map_hint, scene_crop, scene_label, scene_similarity)
+from .scenes import (IMAGE_MATCH_MARGIN, IMAGE_MATCH_MIN, SCENE_CHANGE_LIMIT, SCENE_REFS, ask_user_for_scene, match_scene_by_image, resolve_map_hint, scene_crop, scene_label, scene_similarity)
 from .adb import capture_screen, tap_sequence
 from .learn import learn_item_coordinate
 
-def run_auto_mode(adb: 'str', serial: 'str', engine: 'RapidOCR', screenshot_path: 'Path', crop_path: 'Path', preview_path: 'Path', tap_delay: 'float', max_rounds: 'int', map_hint: 'str | None', debug: 'bool', fast_ocr: 'bool', timing: 'bool', learned_path: 'Path', learning_enabled: 'bool', one_stage: 'bool', scenes_dir: 'Path | None'=None) -> 'int':
-    scenes_dir = scenes_dir or screenshot_path.parent / SCENES_DIRNAME
+def run_auto_mode(adb: 'str', serial: 'str', engine: 'RapidOCR', screenshot_path: 'Path', crop_path: 'Path', preview_path: 'Path', tap_delay: 'float', max_rounds: 'int', map_hint: 'str | None', debug: 'bool', fast_ocr: 'bool', timing: 'bool', cards_dir: 'Path', learning_enabled: 'bool', one_stage: 'bool') -> 'int':
     print(f'AUTO MODE: {len(MAPS)} maps loaded ({SOLO_MAP_COUNT} solo, {len(MAPS) - SOLO_MAP_COUNT} co-op). Press Ctrl+C to stop.')
     if learning_enabled:
-        print(f'Learning enabled: an unknown target on a selected map will open a clickable screenshot and be saved to {learned_path.name}.')
+        print('Learning enabled: an unknown target on a selected map will open a clickable screenshot and be saved to the map card (cards/<map id>/cords/coords.json).')
     wait_started = time.monotonic()
     active_scene = resolve_map_hint(map_hint) if map_hint else None
     armed = active_scene is not None
@@ -66,7 +65,7 @@ def run_auto_mode(adb: 'str', serial: 'str', engine: 'RapidOCR', screenshot_path
                     label = normalise(wanted)
                     matched_item = next((item for raw, item, _ in matches if raw == wanted), None)
                     try:
-                        touch_profile = learn_item_coordinate(adb, serial, active_scene, matched_item or label, image, width, height, layout_transform, learned_path, touch_profile)
+                        touch_profile = learn_item_coordinate(adb, serial, active_scene, matched_item or label, image, width, height, layout_transform, cards_dir, touch_profile)
                     except DreamscapeError as exc:
                         print(f'  Обучение отменено: {exc}')
                     attempts.clear()
@@ -87,7 +86,7 @@ def run_auto_mode(adb: 'str', serial: 'str', engine: 'RapidOCR', screenshot_path
                 active_scene = image_scene
                 how = f'по картинке ({best_score:.0%})'
                 if best_score < 0.9:
-                    _bot.save_scene_ref(scenes_dir, active_scene, crop)
+                    _bot.save_scene_ref(cards_dir, active_scene, crop)
             else:
                 if not panel_ready or not frame_visible:
                     if time.monotonic() - last_wait_notice > 90:
@@ -119,7 +118,7 @@ def run_auto_mode(adb: 'str', serial: 'str', engine: 'RapidOCR', screenshot_path
                         time.sleep(1.0)
                         continue
                     how = 'выбрана вручную'
-                _bot.save_scene_ref(scenes_dir, active_scene, crop)
+                _bot.save_scene_ref(cards_dir, active_scene, crop)
             armed = True
             scene_locked = True
             targets_seen = True
@@ -144,7 +143,7 @@ def run_auto_mode(adb: 'str', serial: 'str', engine: 'RapidOCR', screenshot_path
             else:
                 low_similarity_scans = 0
         elif map_hint is not None and panel_ready and detected_scene_rect is not None and not SCENE_REFS.get(active_scene['id']):
-            _bot.save_scene_ref(scenes_dir, active_scene, scene_crop(image, layout_transform))
+            _bot.save_scene_ref(cards_dir, active_scene, scene_crop(image, layout_transform))
         assert active_scene is not None
         expected_slots = 6 if active_scene['coop'] else 3
         unknown_names = []
@@ -158,7 +157,7 @@ def run_auto_mode(adb: 'str', serial: 'str', engine: 'RapidOCR', screenshot_path
             new_item = unknown_names[0]
             print(f'New target recognised on {scene_label(active_scene)}: {new_item.title()!r}. Starting coordinate learning.')
             try:
-                touch_profile = learn_item_coordinate(adb, serial, active_scene, new_item, image, width, height, layout_transform, learned_path, touch_profile)
+                touch_profile = learn_item_coordinate(adb, serial, active_scene, new_item, image, width, height, layout_transform, cards_dir, touch_profile)
             except DreamscapeError as exc:
                 print(f'  Learning failed: {exc}. Continuing to watch the stage.')
                 time.sleep(1.0)
@@ -220,7 +219,7 @@ def run_auto_mode(adb: 'str', serial: 'str', engine: 'RapidOCR', screenshot_path
                     correction_item = safe_matches[0][1]
                     print(f'  Two taps did not remove the target {correction_item.title()!r}. Opening coordinate correction.')
                     try:
-                        touch_profile = learn_item_coordinate(adb, serial, active_scene, correction_item, image, width, height, layout_transform, learned_path, touch_profile)
+                        touch_profile = learn_item_coordinate(adb, serial, active_scene, correction_item, image, width, height, layout_transform, cards_dir, touch_profile)
                     except DreamscapeError as exc:
                         print(f'  Learning failed: {exc}. Continuing to watch the stage.')
                         time.sleep(1.0)
@@ -242,7 +241,7 @@ def run_auto_mode(adb: 'str', serial: 'str', engine: 'RapidOCR', screenshot_path
             if not learning_enabled:
                 raise DreamscapeError(f'No coordinates in {scene_label(active_scene)} for: ' + ', '.join(missing))
             try:
-                touch_profile = learn_item_coordinate(adb, serial, active_scene, missing[0], image, width, height, layout_transform, learned_path, touch_profile)
+                touch_profile = learn_item_coordinate(adb, serial, active_scene, missing[0], image, width, height, layout_transform, cards_dir, touch_profile)
             except DreamscapeError as exc:
                 print(f'  Learning failed: {exc}. Continuing to watch the stage.')
                 time.sleep(1.0)

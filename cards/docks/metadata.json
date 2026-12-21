@@ -1,0 +1,114 @@
+{
+  "id": "docks",
+  "name": "Docks",
+  "season": 4,
+  "coop": false,
+  "origin": "base",
+  "order": 16,
+  "images": [],
+  "stages": [
+    {
+      "file": "stage-01.json",
+      "items": [
+        "basket",
+        "carrot",
+        "mouse",
+        "oar",
+        "rubber duck",
+        "sausage"
+      ]
+    },
+    {
+      "file": "stage-02.json",
+      "items": [
+        "basket",
+        "fresh fish",
+        "machete",
+        "oar",
+        "sausage",
+        "starfish"
+      ]
+    },
+    {
+      "file": "stage-03.json",
+      "items": [
+        "mushroom",
+        "oar",
+        "rubber duck",
+        "sausage",
+        "stain"
+      ]
+    },
+    {
+      "file": "stage-04.json",
+      "items": [
+        "clock",
+        "footprints",
+        "lifebuoy",
+        "mouse",
+        "mushroom",
+        "stain",
+        "starfish",
+        "wheat"
+      ]
+    },
+    {
+      "file": "stage-05.json",
+      "items": [
+        "basket",
+        "lifebuoy",
+        "sausage",
+        "wheat"
+      ]
+    },
+    {
+      "file": "stage-06.json",
+      "items": [
+        "apple",
+        "cheese"
+      ]
+    }
+  ],
+  "items": [
+    "apple",
+    "basket",
+    "carrot",
+    "cheese",
+    "clock",
+    "footprints",
+    "fresh fish",
+    "lifebuoy",
+    "machete",
+    "mouse",
+    "mushroom",
+    "oar",
+    "rubber duck",
+    "sausage",
+    "stain",
+    "starfish",
+    "wheat"
+  ],
+  "items_without_coords": [],
+  "stats": {
+    "base_file": 17,
+    "override": 0,
+    "learned": 0,
+    "unified": 17,
+    "conflicts": 0,
+    "merged_aliases": 0
+  },
+  "conflicts": [],
+  "merged_aliases": [],
+  "review": [],
+  "generated": {
+    "date": "2026-12-20",
+    "tool": "admin/build_cards.py",
+    "coordinate_system": "percents of the scene region (SCENE_RECT)",
+    "priority": "learned > override > base (runtime), overridden by DECISIONS",
+    "sources": {
+      "base_file": "dreamscape_maps/docks/scene.json",
+      "override": "src/dreamscape_bot/maps.py COORD_OVERRIDES",
+      "learned": "dreamscape-learned.json"
+    }
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "id": "snow-lodge",
+  "name": "Snow Lodge",
+  "season": 4,
+  "coop": false,
+  "origin": "base",
+  "order": 19,
+  "images": [],
+  "stages": [
+    {
+      "file": "stage-01.json",
+      "items": [
+        "apple",
+        "arrow sign",
+        "backpack",
+        "bread",
+        "radio",
+        "sailboat",
+        "shovel"
+      ]
+    },
+    {
+      "file": "stage-02.json",
+      "items": [
+        "camera",
+        "rabbit"
+      ]
+    },
+    {
+      "file": "stage-03.json",
+      "items": [
+        "earmuffs",
+        "five pointed star",
+        "gloves",
+        "goggles",
+        "gold coins",
+        "heart",
+        "helmet",
+        "hot air balloon",
+        "medkit",
+        "megaphone",
+        "pine tree",
+        "pinecone",
+        "plane",
+        "snow cannon",
+        "snowman",
+        "squirrel",
+        "tent",
+        "wind vane"
+      ]
+    },
+    {
+      "file": "stage-04.json",
+      "items": []
+    },
+    {
+      "file": "stage-05.json",
+      "items": []
+    },
+    {
+      "file": "stage-06.json",
+      "items": []
+    },
+    {
+      "file": "stage-07.json",
+      "items": [
+        "flag garland",
+        "ice pickaxe"
+      ]
+    },
+    {
+      "file": "stage-08.json",
+      "items": [
+        "flag garland",
+        "penguin",
+        "water cup"
+      ]
+    }
+  ],
+  "items": [
+    "apple",
+    "arrow sign",
+    "backpack",
+    "bread",
+    "camera",
+    "earmuffs",
+    "five pointed star",
+    "flag garland",
+    "gloves",
+    "goggles",
+    "gold coins",
+    "heart",
+    "helmet",
+    "hot air balloon",
+    "ice pickaxe",
+    "knee pads",
+    "medkit",
+    "megaphone",
+    "penguin",
+    "pine tree",
+    "pinecone",
+    "plane",
+    "rabbit",
+    "radio",
+    "sailboat",
+    "shovel",
+    "snow cannon",
+    "snowman",
+    "socks",
+    "squirrel",
+    "tent",
+    "water cup",
+    "wind vane"
+  ],
+  "items_without_coords": [],
+  "stats": {
+    "base_file": 31,
+    "override": 0,
+    "learned": 2,
+    "unified": 33,
+    "conflicts": 0,
+    "merged_aliases": 0
+  },
+  "conflicts": [],
+  "merged_aliases": [],
+  "review": [],
+  "generated": {
+    "date": "2026-12-20",
+    "tool": "admin/build_cards.py",
+    "coordinate_system": "percents of the scene region (SCENE_RECT)",
+    "priority": "learned > override > base (runtime), overridden by DECISIONS",
+    "sources": {
+      "base_file": "dreamscape_maps/snow-lodge/scene.json",
+      "override": "src/dreamscape_bot/maps.py COORD_OVERRIDES",
+      "learned": "dreamscape-learned.json"
+    }
+  }
+}

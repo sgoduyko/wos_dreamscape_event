@@ -1,0 +1,270 @@
+{
+  "id": "amusement-park",
+  "name": "Amusement Park",
+  "season": 4,
+  "coop": false,
+  "origin": "base",
+  "order": 20,
+  "images": [
+    "amusement-park.png"
+  ],
+  "stages": [
+    {
+      "file": "stage-01.json",
+      "items": [
+        "glass bottle",
+        "guitar",
+        "music note",
+        "teddy"
+      ]
+    },
+    {
+      "file": "stage-02.json",
+      "items": [
+        "balloons",
+        "glass bottle",
+        "guitar",
+        "megaphone",
+        "music note",
+        "snowman",
+        "socks",
+        "teddy"
+      ]
+    },
+    {
+      "file": "stage-03.json",
+      "items": [
+        "balloons",
+        "headwear",
+        "mask",
+        "music note",
+        "popcorn",
+        "snowman",
+        "teddy"
+      ]
+    },
+    {
+      "file": "stage-04.json",
+      "items": [
+        "bubbles",
+        "headwear",
+        "ice cream plaque",
+        "kite",
+        "marching drum",
+        "mask",
+        "megaphone",
+        "plant",
+        "snowman",
+        "sun"
+      ]
+    },
+    {
+      "file": "stage-05.json",
+      "items": [
+        "blocks",
+        "bubbles",
+        "flag garland",
+        "ice cream plaque",
+        "marching drum",
+        "music note",
+        "socks",
+        "spring",
+        "teddy",
+        "toy figure"
+      ]
+    },
+    {
+      "file": "stage-06.json",
+      "items": [
+        "bird's nest",
+        "flag garland",
+        "heart",
+        "megaphone",
+        "poster",
+        "spring"
+      ]
+    },
+    {
+      "file": "stage-07.json",
+      "items": [
+        "ball",
+        "bucket",
+        "mushroom",
+        "paper plane"
+      ]
+    },
+    {
+      "file": "stage-08.json",
+      "items": [
+        "bell",
+        "crate",
+        "gift box",
+        "paper plane",
+        "rose",
+        "rubber duck"
+      ]
+    },
+    {
+      "file": "stage-09.json",
+      "items": [
+        "apple",
+        "arrow sign",
+        "cogwheel",
+        "ladder",
+        "rose",
+        "smile",
+        "toy train"
+      ]
+    },
+    {
+      "file": "stage-10.json",
+      "items": [
+        "apple",
+        "bell",
+        "bucket",
+        "camera",
+        "crate",
+        "fireworks",
+        "gloves",
+        "ladder",
+        "rose",
+        "rubber duck",
+        "smile",
+        "toy train"
+      ]
+    },
+    {
+      "file": "stage-11.json",
+      "items": [
+        "crate",
+        "crown",
+        "folding fan",
+        "gloves",
+        "pouch"
+      ]
+    },
+    {
+      "file": "stage-12.json",
+      "items": [
+        "ladder",
+        "lightning",
+        "rose",
+        "smile",
+        "x"
+      ]
+    }
+  ],
+  "items": [
+    "apple",
+    "arrow sign",
+    "ball",
+    "balloons",
+    "bell",
+    "bird's nest",
+    "blocks",
+    "bowknot",
+    "btbtes",
+    "bubbles",
+    "bucket",
+    "camera",
+    "cogwheel",
+    "crate",
+    "crown",
+    "fireworks",
+    "flag garland",
+    "folding fan",
+    "gift box",
+    "glass bottle",
+    "gloves",
+    "guitar",
+    "headwear",
+    "heart",
+    "ice cream plaque",
+    "kite",
+    "ladder",
+    "lightning",
+    "marching drum",
+    "mask",
+    "megaphone",
+    "mushroom",
+    "music note",
+    "paper plane",
+    "plant",
+    "popcorn",
+    "poster",
+    "pouch",
+    "rose",
+    "rubber duck",
+    "smile",
+    "snowman",
+    "socks",
+    "spring",
+    "sun",
+    "teddy",
+    "toy figure",
+    "toy train",
+    "vase",
+    "x",
+    "еховой воротник"
+  ],
+  "items_without_coords": [],
+  "stats": {
+    "base_file": 45,
+    "override": 2,
+    "learned": 5,
+    "unified": 51,
+    "conflicts": 1,
+    "merged_aliases": 1
+  },
+  "conflicts": [
+    {
+      "item": "crate",
+      "chosen": {
+        "key": "erate",
+        "source": "learned",
+        "x": 12.5828,
+        "y": 64.126
+      },
+      "rejected": [
+        {
+          "key": "crate",
+          "source": "base_file",
+          "x": 17.4,
+          "y": 75.07
+        }
+      ],
+      "resolution": "priority",
+      "note": "по приоритету learned > override > base"
+    }
+  ],
+  "merged_aliases": [
+    {
+      "canonical": "crate",
+      "aliases": [
+        {
+          "key": "erate",
+          "source": "learned",
+          "x": 12.5828,
+          "y": 64.126
+        }
+      ]
+    }
+  ],
+  "review": [
+    {
+      "item": "crate",
+      "note": "скрин: ящик не виден ни по одной из точек (base — тропа, learned «erate» — край скамьи); оставлена learned (приоритет) — проверить вручную"
+    }
+  ],
+  "generated": {
+    "date": "2026-12-20",
+    "tool": "admin/build_cards.py",
+    "coordinate_system": "percents of the scene region (SCENE_RECT)",
+    "priority": "learned > override > base (runtime), overridden by DECISIONS",
+    "sources": {
+      "base_file": "dreamscape_maps/amusement-park/scene.json",
+      "override": "src/dreamscape_bot/maps.py COORD_OVERRIDES",
+      "learned": "dreamscape-learned.json"
+    }
+  }
+}

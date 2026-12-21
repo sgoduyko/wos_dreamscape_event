@@ -1,0 +1,123 @@
+{
+  "id": "barracks",
+  "name": "Barracks",
+  "season": 2,
+  "coop": false,
+  "origin": "base",
+  "order": 39,
+  "images": [
+    "barracks.png"
+  ],
+  "stages": [
+    {
+      "file": "stage-01.json",
+      "items": [
+        "hot air balloon",
+        "ladder",
+        "medkit",
+        "paint blob",
+        "pulley",
+        "sandbag",
+        "seagull",
+        "skis",
+        "stool",
+        "streetlight",
+        "training dummy",
+        "watchtower"
+      ]
+    },
+    {
+      "file": "stage-02.json",
+      "items": [
+        "canteen",
+        "medkit",
+        "paint blob",
+        "sandbag",
+        "skis",
+        "streetlight",
+        "training dummy",
+        "watchtower",
+        "window"
+      ]
+    },
+    {
+      "file": "stage-03.json",
+      "items": [
+        "canteen",
+        "exhaust fan",
+        "hot air balloon",
+        "ladder",
+        "medkit",
+        "pulley",
+        "saddle",
+        "sandbag",
+        "seagull",
+        "skis",
+        "stool",
+        "training dummy",
+        "watchtower",
+        "window"
+      ]
+    },
+    {
+      "file": "stage-04.json",
+      "items": [
+        "exhaust fan",
+        "kettlebell",
+        "paint blob",
+        "saddle",
+        "sandbag",
+        "seagull",
+        "skis",
+        "stool",
+        "streetlight",
+        "training dummy",
+        "watchtower",
+        "window"
+      ]
+    }
+  ],
+  "items": [
+    "canteen",
+    "exhaust fan",
+    "hot air balloon",
+    "kettlebell",
+    "ladder",
+    "medkit",
+    "paint blob",
+    "pulley",
+    "saddle",
+    "sandbag",
+    "seagull",
+    "skis",
+    "stool",
+    "streetlight",
+    "training dummy",
+    "watchtower",
+    "window",
+    "мешок песка"
+  ],
+  "items_without_coords": [],
+  "stats": {
+    "base_file": 17,
+    "override": 0,
+    "learned": 1,
+    "unified": 18,
+    "conflicts": 0,
+    "merged_aliases": 0
+  },
+  "conflicts": [],
+  "merged_aliases": [],
+  "review": [],
+  "generated": {
+    "date": "2026-12-20",
+    "tool": "admin/build_cards.py",
+    "coordinate_system": "percents of the scene region (SCENE_RECT)",
+    "priority": "learned > override > base (runtime), overridden by DECISIONS",
+    "sources": {
+      "base_file": "dreamscape_maps/barracks/scene.json",
+      "override": "src/dreamscape_bot/maps.py COORD_OVERRIDES",
+      "learned": "dreamscape-learned.json"
+    }
+  }
+}

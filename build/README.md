@@ -43,16 +43,19 @@ make help           # список целей
    `collect_data_files('rapidocr')` (модели .onnx, конфиги) и
    `collect_submodules('rapidocr')` (движок подгружается через
    `importlib.import_module`), явно `shapely`/`pyclipper`. Плюс
-   `dreamscape_maps/` из корня репо в `_internal/dreamscape_maps/`
-   (PyInstaller 6 кладёт datas в `_internal/`; бот находит её через
-   `sys._MEIPASS`).
+   `cards/` (единый источник данных карт) из корня репо в
+   `_internal/cards/` (PyInstaller 6 кладёт datas в `_internal/`;
+   замороженный бот находит её через `sys._MEIPASS`; порядок поиска
+   бота: CWD → `_internal/` → папка exe).
 5. **adb**: Windows — копируются `adb.exe` + `AdbWin*.dll` из корня репо;
    macOS/Linux — бинарник `adb` из `vendor/adb/<platform>` или из PATH,
    кладётся как `adb.exe` (имя файла — то, что ищет `find_adb()`).
 6. **Архив** в `build-result/installers/`: содержимое onedir лежит в корне
-   архива —
-   распакуйте рядом с игровыми данными (`dreamscape_scenes/`,
-   `dreamscape-learned.json` и т.д.), как оригинальный `Dreamscape.exe`.
+   архива. `cards/` уже внутри архива (`_internal/cards/`); свеже скопированная
+   `cards/` рядом с `Dreamscape.exe` читается приоритетно (поиск CWD →
+   `_internal/` → папка exe) — обновления данных делайте там, как у
+   оригинала. `dreamscape_ru_names.txt` (словарь имён) в архив **не**
+   входит — скопируйте рядом с exe, как для оригинального `Dreamscape.exe`.
 
 ## Кросс-компиляции нет
 
@@ -67,8 +70,8 @@ Windows — `--icon build/icon.ico` в EXE-секции спека, macOS — `i
 ## Примечания
 
 - `dreamscape_app.py` при старте делает `chdir` в папку с исполняемым файлом:
-  настройки, `logs/`, превью и все игровые данные читаются/пишутся рядом с
-  приложением.
+  настройки, `logs/`, превью и игровые данные читаются/пишутся рядом с
+  приложением; `cards/` — рядом с exe (приоритет) либо в `_internal/cards/`.
 - Установщик в классическом смысле (Inno Setup/NSIS для Windows, .pkg для
   macOS, .deb/.rpm для Linux) поверх архива собирается стандартными
   утилитами; в репо заготовка под них не ведётся.
